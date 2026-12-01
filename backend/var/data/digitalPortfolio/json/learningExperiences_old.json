@@ -1,0 +1,40 @@
+[ {
+  "id" : "le1",
+  "workFor" : "Udemy - Self Development",
+  "courseName" : "The complete guide to angular",
+  "courseDescription" : "AXxX",
+  "category" : "Training",
+  "start" : "2021",
+  "end" : "2026",
+  "certInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "skills" : [ "Angular", "TypeScript", "HTML5 / CSS3 / SCSS", "Responsive Design" ]
+}, {
+  "id" : "a81d4428-3cc4-42b2-96dc-f2f7599f8473",
+  "workFor" : "Self Learning",
+  "courseName" : "Python 1 & 2",
+  "courseDescription" : "HS course",
+  "category" : "Training",
+  "start" : "2014",
+  "end" : "2016",
+  "certInfo" : {
+    "id" : "2a79eaf5-1476-4cc2-b27e-23af66f22d69",
+    "path" : "/images/2a79eaf5-1476-4cc2-b27e-23af66f22d69-Main-Image-10.jpg"
+  },
+  "skills" : [ "Python", "Block coding", "test skill" ]
+}, {
+  "id" : "le2",
+  "workFor" : "Self Development",
+  "courseName" : "Continuous Learning",
+  "courseDescription" : "I’m committed to continuously expanding my technical knowledge and exploring emerging technologies. Recently, my focus has shifted toward Generative AI development, where I’ve been studying Retrieval-Augmented Generation (RAG), vector databases, graph-based retrieval, and the integration of large language models. Through hands-on experimentation with different AI models, frameworks, and architectures, I’m learning how these technologies work together to build more intelligent and reliable systems. What excites me most is exploring how new technologies can be applied to real-world challenges, turning what I learn into practical, meaningful software solutions.",
+  "category" : "Training",
+  "start" : "Ongoing",
+  "end" : "",
+  "certInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "skills" : [ "Angular", "TypeScript", "HTML5 / CSS3 / SCSS", "Gen AI", "RAG Archit" ]
+} ]

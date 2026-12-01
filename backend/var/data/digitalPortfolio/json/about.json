@@ -1,0 +1,188 @@
+[
+  {
+    "id": "about1",
+    "name": "Josette Rivera",
+    "firstName": "Josette",
+    "lastName": "Rivera",
+    "greeting": "Hi, my name is",
+    "role": "Software Engineer",
+    "yearsOfExperience": "5",
+    "startWorkingDate": "2021",
+    "desiredRole": "Full-Stack Software Engineer | AI-Focused Developer",
+    "tagline": "I combine enterprise software engineering experience with hands-on development of web applications, AI assistants, and retrieval-based systems.",
+    "shortTagline": "Building reliable software and practical AI-powered applications.",
+    "introImgPath": "assets/home/intro_bg.png",
+    "email": "josetterivera17@gmail.com",
+    "aboutDescription": "I’m a Software Engineer with 5 years of experience at a Consultancy company, where I worked across application modernization, document-processing systems, Java and Spring Boot services, and production support for financial applications. My work has included developing and validating REST APIs, investigating incidents through logs and production data, monitoring batch workflows, and collaborating with teams to restore critical services. I earned a B.S. in Computer Engineering from the University of New Haven in 2020. More recently, I’ve been building independent projects in web development and AI, exploring Retrieval-Augmented Generation (RAG), graph-based modeling, local language models, and ways to apply these technologies to real operational problems.",
+    "aboutMeFeatures": [
+      {
+        "id": "abfeat1",
+        "title": "Practical Problem Solver",
+        "text": "I use logs, data, testing, and system behavior to understand issues before choosing a solution.",
+        "icon": "bi bi-bullseye"
+      },
+      {
+        "id": "abfeat2",
+        "title": "Detail-Oriented Engineer",
+        "text": "I value clear requirements, careful validation, useful documentation, and maintainable code.",
+        "icon": "bi bi-ui-checks-grid"
+      },
+      {
+        "id": "abfeat3",
+        "title": "Curious & Always Learning",
+        "text": "I actively explore how to adapt AI to every day soultion models.  RAG, vector and graph retrieval",
+        "icon": "bi bi-lightbulb"
+      },
+      {
+        "id": "abfeat4",
+        "title": "Collaborative & Supportive",
+        "text": "I enjoy supporting teammates, sharing knowledge, and helping groups move forward",
+        "icon": "bi bi-people"
+      }
+    ],
+    "metrics": [
+      {
+        "id": "metfeat1",
+        "title": "Projects",
+        "text": "9",
+        "icon": "bi bi-box"
+      },
+      {
+        "id": "metfeat2",
+        "title": "Years of Experience",
+        "text": "5",
+        "icon": "bi bi-briefcase"
+      },
+      {
+        "id": "metfeat3",
+        "title": "Technical Skill Areas",
+        "text": "5",
+        "icon": "bi bi-code-square"
+      },
+      {
+        "id": "metfeat4",
+        "title": "Engineering Capstones",
+        "text": "2",
+        "icon": "bi bi-mortarboard"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill1",
+        "categoryTitle": "Full Stack Development",
+        "categoryIcon": "bi bi-display",
+        "skills": [
+           "Angular",
+          "React",
+          "TypeScript",
+          "HTML5",
+          "CSS3 / SCSS",
+          "Bootstrap",
+          "Responsive Design",
+          "Java 17 / 21",
+          "Spring Boot",
+          "REST APIs",
+          "Microservices",
+          "Python 3",
+          "C / C++"
+        ]
+      },
+      {
+        "id": "skill3",
+        "categoryTitle": "AI & Data Systems",
+        "categoryIcon": "bi bi-cpu",
+        "skills": [
+          "Retrieval-Augmented Generation (RAG)",
+          "LangChain",
+          "LLM Integration",
+          "Vector Databases / ChromaDB",
+          "Embeddings & Semantic Search",
+          "Graph-Based Modeling",
+          "PyTorch / PyTorch Geometric",
+          "Pandas / NumPy",
+          "Ollama / Local Models"
+        ]
+      },
+      {
+        "id": "skill4",
+        "categoryTitle": "Production Engineering",
+        "categoryIcon": "bi bi-headset",
+        "skills": [
+          "Splunk",
+          "Unix / Linux",
+          "PuTTY / SSH",
+          "Incident Investigation",
+          "Production Monitoring",
+          "Batch Job Operations",
+          "Cassandra",
+          "Deployment Validation"
+        ]
+      },
+      {
+        "id": "skill5",
+        "categoryTitle": "Development Tools & Platforms",
+        "categoryIcon": "bi bi-tools",
+        "skills": [
+          "Git",
+          "Maven",
+          "Tauri / Vite",
+          "PostgreSQL / Flyway",
+          "Data Pipelines",
+          "REST Integration"
+        ]
+      },
+      {
+        "id": "skill6",
+        "categoryTitle": "Embedded & Systems Engineering",
+        "categoryIcon": "bi bi-cpu-fill",
+        "skills": [
+          "Embedded C",
+          "Firmware Development",
+          "Circuit Design",
+          "PCB Layout",
+          "Hardware Test Software",
+          "LabVIEW",
+          "Microsoft Excel"
+        ]
+      }
+    ],
+    "engineeringProcess": [
+      {
+        "id": "ep01",
+        "title": "Understand",
+        "text": "I define the problem, gather requirements, and examine the systems or data involved before choosing an approach.",
+        "icon": "bi bi-search"
+      },
+      {
+        "id": "ep02",
+        "title": "Design & Document",
+        "text": "I outline workflows, architecture, interfaces, and key decisions so the implementation has a clear direction.",
+        "icon": "bi bi-diagram-3"
+      },
+      {
+        "id": "ep03",
+        "title": "Build & Validate",
+        "text": "I implement in manageable stages, connect components, and test behavior against the intended requirements.",
+        "icon": "bi bi-code-square"
+      },
+      {
+        "id": "ep04",
+        "title": "Investigate & Improve",
+        "text": "I trace failures through logs, code, and data, then refine functionality, reliability, or performance.",
+        "icon": "bi bi-bug"
+      },
+      {
+        "id": "ep05",
+        "title": "Release & Learn",
+        "text": "I validate changes in their target environment, monitor results, and use feedback to guide the next iteration.",
+        "icon": "bi bi-rocket-takeoff"
+      }
+    ],
+    "funFacts": [
+      "Python was the first programming language I learned.",
+      "I started programming while I was in high school.",
+      "Teaching engineering students helped me reinforce my own technical foundations.",
+      "My projects have taken me from embedded systems and web development to AI and graph-based models."
+    ]
+  }
+]

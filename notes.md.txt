@@ -1,0 +1,68 @@
+Recommended Palette
+Backgrounds
+#060816
+#0B1020
+#111827
+Main Text
+#F3F4F6
+#D1D5DB
+Accent Gradient
+#7C3AED (violet)
+#EC4899 (pink)
+#3B82F6 (blue)
+Optional Highlight
+#F97316 (orange)
+
+
+final color palette: Midnight Neon
+Base:
+-near-black
+-deep navy
+-dark charcoal
+
+Dominant accent:
+-blue/purple
+
+Supporting accents:
+-pink/magenta
+-small orange highlights only when needed
+
+Gradient style (Blue/purple should lead):
+- electric blue → violet → magenta
+
+## Experience Timeline
+Use a vertical interactive timeline with a gradient line.
+
+Include:
+-jobs highlighted most strongly
+-internships/training/AI learning as smaller supporting timeline items
+
+So visually:
+-job cards = larger/brighter
+-training/learning = smaller/subtle cards
+
+## Featured Projects
+
+Use tabs, not a grid.
+
+Example tabs:
+
+AI Projects | Full Stack Apps | Frontend/UI | Support/Automation
+
+Inside each tab:
+
+one larger featured project card
+maybe 2 smaller related cards
+
+Each project card includes:
+
+title
+short summary
+tech stack
+role
+problem solved
+Live Demo button
+GitHub button
+Case Study button
+
+Case Study = dedicated project detail page.

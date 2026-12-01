@@ -1,0 +1,27 @@
+[ {
+  "id" : "je1",
+  "role" : "Software Engineer",
+  "category" : "Full Time",
+  "tagLine" : "",
+  "company" : "Tata Consultancy Services",
+  "start" : "2021",
+  "end" : "2026",
+  "shortDescription" : "Investigated and evaluated root causes of production issues, collaborating with teams to restore services efficiently",
+  "companyDescription" : "",
+  "fullRoleDescription" : [ ],
+  "skills" : [ "Angular", "TypeScript", "HTML5 / CSS3 / SCSS", "Bootstrap", "Responsive Design" ],
+  "lessonLearned" : [ ]
+}, {
+  "id" : "je2",
+  "role" : "Production Support Engineer222",
+  "category" : "Full Time",
+  "tagLine" : "Supported critical financial data applications by troubleshooting production issues, monitoring system health, analyzing logs, and collaborating across teams to restore services efficiently.",
+  "company" : "Tata Consultancy Services",
+  "start" : "2021",
+  "end" : "2026",
+  "shortDescription" : "Investigated and evaluated root causes of production issues, collaborating with teams to restore services efficiently.",
+  "companyDescription" : "Tata Consultancy Services is a global IT services, consulting, and business solutions company that partners with organizations across industries to support technology, operations, digital transformation, and enterprise application services.",
+  "fullRoleDescription" : [ "Supported MPX and MAX applications in a production support environment, working with critical financial and data-heavy systems.", "Monitored production alerts, application health, service routes, batch jobs, and system behavior to identify issues early and reduce service impact.", "Investigated mortgage, credit, wire, fee, and file-related issues by analyzing logs, Splunk alerts, service activity, and production data.", "Joined bridge calls during incidents and collaborated with cross-functional teams to troubleshoot issues, communicate updates, and support recovery steps.", "Performed server health checks, reviewed logs, validated service status, and helped restart services when needed to restore application functionality.", "Used Splunk to trace errors, review logs, and identify root causes during production incidents.", "Worked with Cassandra NoSQL queries to review and validate production data when investigating application issues.", "Supported batch processing by holding, triggering, monitoring, and validating batch jobs and generated output files.", "Assisted with deployment validation by confirming application behavior, monitoring post-deployment logs, and helping identify issues after releases.", "Trained and supported teammates by sharing production knowledge, troubleshooting steps, application context, and support processes." ],
+  "skills" : [ "Production Support", "Incident Management", "Root Cause Analysis", "Splunk", "Unix / Linux", "Shell Commands", "Batch Monitoring", "Service Restarts", "Server Health Checks", "Cassandra", "NoSQL Queries", "Java", "Spring Boot Exposure", "REST API Exposure", "Microservices Exposure", "Maven", "Git", "Terraform Exposure", "Agile / Scrum", "Cross-Team Collaboration", "Bridge Calls", "Deployment Validation" ],
+  "lessonLearned" : [ "Strengthened my ability to troubleshoot production issues under pressure while staying organized and calm.", "Learned how to investigate issues by combining logs, alerts, system behavior, data checks, and team communication.", "Built a stronger understanding of how enterprise applications behave in real production environments.", "Improved my ability to communicate clearly during incidents, especially when working with multiple teams on bridge calls.", "Learned the importance of monitoring, validation, documentation, and follow-through after production fixes.", "Gained practical exposure to backend systems, APIs, batch jobs, databases, deployments, and operational workflows.", "Developed confidence training teammates and sharing application knowledge across the team." ]
+} ]

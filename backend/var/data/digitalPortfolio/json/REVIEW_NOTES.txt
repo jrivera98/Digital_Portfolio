@@ -1,0 +1,26 @@
+PORTFOLIO JSON REVISION — 2026-11-23
+
+Edited: about.json, jobExperiences.json, learningExperiences.json, projects.json.
+Preserved unchanged: admin.json (account credential hash), emails.json (stored contact form records), resource.json (media resource references).
+
+Compatibility:
+- All original root types remain arrays; existing records keep their IDs.
+- Existing JSON property names are preserved, including `problemStatment` and `tagLine`.
+- New jobs/projects/learning records match the existing structure.
+- Existing media paths were retained, although image assets were not available to verify.
+- External project URL and demo fields are intentionally blank for the owner to fill.
+- In-progress/planned project work is labeled in descriptions, not falsely described as shipped.
+- Added SPG Protect, Interview Helper, two engineering capstones, university freelance work, Honeywell, teaching assistant, and five-session GenAI course.
+- Separated the content for the original unpublished Digital Portfolio V1 from the 2026 rebuild V2.
+
+Confirm before publication:
+1) Digital Portfolio V1: source JSON lists 2022 for both start/end; please confirm this year and its technology stack. No V1 stack was invented.
+2) Production Support Engineer assignment at TCS: the exact start year within the 2021–2026 TCS tenure is unknown; start is left blank.
+3) Engineering Teaching Assistant: start year within undergraduate years was not supplied; start is blank.
+4) University freelance research software assignment: end year not provided; end is blank.
+5) Five-session GenAI course: training dates/provider and certificate details not supplied; dates/certificate are blank.
+6) Project imageUrl and sysFlowDiagramPath values from existing files were preserved but the assets themselves were not supplied. Check before deploying.
+
+Security: admin.json contains an account password hash; emails.json contains stored submissions. Do not serve them as public Angular assets. Keep them in the private backend data area, with access controls.
+
+No internet searches were performed.

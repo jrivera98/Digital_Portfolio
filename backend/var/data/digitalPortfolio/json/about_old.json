@@ -1,0 +1,111 @@
+[ {
+  "id" : "about1",
+  "name" : "Josette Rivera",
+  "firstName" : "Josette",
+  "lastName" : "Rivera",
+  "greeting" : "Hi, my name is",
+  "role" : "Software Engineer",
+  "yearsOfExperience" : "5",
+  "startWorkingDate" : "2021",
+  "desiredRole" : "Full Stack Developer & AI Focused Software Developer",
+  "tagline" : "I build modern web applications, intelligent systems, and practical AI-powered tools that solve real problems.",
+  "shortTagline" : "Building modern web experiences and AI-powered solutions.",
+  "introImgPath" : "assets/home/intro_bg.png",
+  "email" : "josetterivera17@gmail.com",
+  "aboutDescription" : "supporting and developing enterprise-level applications in production environments. Strong background in Java-based systems, production support, and full-stack development, with hands-on experience monitoring critical financial platforms, troubleshooting incidents, and ensuring system stability. With a proven ability to collaborate across teams to resolve issues efficiently and improve operational reliability.",
+  "aboutMeFeatures" : [ {
+    "id" : "abfeat1",
+    "title" : "Problem Solver",
+    "text" : "I love breaking complex problems down and finding elegant solutions.",
+    "icon" : "bi bi-bullseye"
+  }, {
+    "id" : "abfeat2",
+    "title" : "Detail Oriented",
+    "text" : "I focus on writing clean, maintainable, and efficient code.",
+    "icon" : "bi bi-ui-checks-grid"
+  }, {
+    "id" : "abfeat3",
+    "title" : "Always Learning",
+    "text" : "I’m always exploring new technologies and improving my skills.",
+    "icon" : "bi bi-lightbulb"
+  }, {
+    "id" : "abfeat4",
+    "title" : "Collaborative Leader",
+    "text" : "I enjoy supporting teammates, sharing knowledge, and helping groups move forward.",
+    "icon" : "bi bi-people"
+  } ],
+  "metrics" : [ {
+    "id" : "metfeat1",
+    "title" : "Projects Completed",
+    "text" : "5+",
+    "icon" : "bi bi-box"
+  }, {
+    "id" : "metfeat2",
+    "title" : "Years of Experience",
+    "text" : "5",
+    "icon" : "bi bi-briefcase"
+  }, {
+    "id" : "metfeat3",
+    "title" : "Technology",
+    "text" : "#+",
+    "icon" : "bi bi-code-square"
+  }, {
+    "id" : "metfeat4",
+    "title" : "Commitment",
+    "text" : "100%",
+    "icon" : "bi bi-star"
+  } ],
+  "skills" : [ {
+    "id" : "skill1",
+    "categoryTitle" : "Frontend Development",
+    "categoryIcon" : "bi bi-display",
+    "skills" : [ "Angular", "TypeScript", "HTML5 / CSS3 / SCSS", "Bootstrap", "Responsive Design" ]
+  }, {
+    "id" : "skill2",
+    "categoryTitle" : "Backend Development",
+    "categoryIcon" : "bi bi-hdd-stack",
+    "skills" : [ "Java", "Spring Boot", "REST APIs", "Microservices", "Maven / Gradle" ]
+  }, {
+    "id" : "skill3",
+    "categoryTitle" : "AI & Data Systems",
+    "categoryIcon" : "bi bi-cpu",
+    "skills" : [ "Python", "RAG Systems", "Machine Learning", "LangChain", "Vector Databases", "PyTorch Geometric" ]
+  }, {
+    "id" : "skill4",
+    "categoryTitle" : "Production Support",
+    "categoryIcon" : "bi bi-headset",
+    "skills" : [ "Splunk", "Unix", "Incident Management", "Batch Monitoring", "Cassandra" ]
+  }, {
+    "id" : "skill5",
+    "categoryTitle" : "Tools & Workflow",
+    "categoryIcon" : "bi bi-tools",
+    "skills" : [ "Git / GitHub", "Agile / Scrum", "Waterfall", "Postman", "Docker basics", "CI/CD basics" ]
+  } ],
+  "engineeringProcess" : [ {
+    "id" : "ep01",
+    "title" : "Understand",
+    "text" : "I analyze requirements, research context, and define the problem clearly.",
+    "icon" : "bi bi-search"
+  }, {
+    "id" : "ep02",
+    "title" : "Design",
+    "text" : "I plan the architecture, choose the right technologies, and design the solution. Document Everything!",
+    "icon" : "bi bi-diagram-3"
+  }, {
+    "id" : "ep03",
+    "title" : "Build",
+    "text" : "I develop iteratively, test constantly, and focus on clean, scalable code.",
+    "icon" : "bi bi-code-square"
+  }, {
+    "id" : "ep04",
+    "title" : "Debug & Optimize",
+    "text" : "I identify issues, optimize performance, and improve reliability.",
+    "icon" : "bi bi-bug"
+  }, {
+    "id" : "ep05",
+    "title" : "Deploy & Improve",
+    "text" : "I deploy the solution, monitor it, and continuously improve based on feedback.",
+    "icon" : "bi bi-rocket-takeoff"
+  } ],
+  "funFacts" : [ "The fist programming langues I learned was python", "First started programming in High School", "Test ff 1", "Test " ]
+} ]

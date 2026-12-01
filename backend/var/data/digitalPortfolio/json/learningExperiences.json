@@ -1,0 +1,27 @@
+[ {
+  "id" : "le2",
+  "workFor" : "Independent Professional Development",
+  "courseName" : "Continuous Learning",
+  "courseDescription" : "I continuously seek out technologies that expand what I can build and how I approach problems. Recently, I’ve focused on Generative AI development—studying Retrieval-Augmented Generation (RAG), vector databases, graph-based retrieval, embeddings, and how different local language models behave. I experiment with frameworks and architectures through independent projects, with an emphasis on connecting new concepts to practical problems such as operational analysis, routing, and interview preparation.",
+  "category" : "Training",
+  "start" : "Ongoing",
+  "end" : "",
+  "certInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "skills" : [ "Generative AI", "Retrieval-Augmented Generation (RAG)", "Vector & Graph Retrieval", "Embeddings", "LLM Integration", "LangChain", "Ollama", "Python", "Angular / TypeScript" ]
+}, {
+  "id" : "le3",
+  "workFor" : "Professional Development",
+  "courseName" : "Generative AI Training — RAG, Vector Databases & Cloud Scaling",
+  "courseDescription" : "Participated in a five-session Generative AI course covering vector databases, retrieval-augmented generation, combined vector and graph retrieval, and approaches to scaling AI applications in the cloud.",
+  "category" : "Training",
+  "start" : "2025",
+  "end" : "Present",
+  "certInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "skills" : [ "Generative AI", "Vector Databases", "RAG", "Vector & Graph Retrieval", "Cloud Scaling Concepts" ]
+} ]
