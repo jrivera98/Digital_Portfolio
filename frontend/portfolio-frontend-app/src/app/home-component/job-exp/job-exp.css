@@ -1,0 +1,591 @@
+/* =========================================================
+   JOB EXPERIENCE DETAIL DIALOG
+   File: job-exp.css
+   Theme: Midnight Neon
+   ========================================================= */
+
+/* =========================================================
+   BACKDROP / PAGE OVERLAY
+   ========================================================= */
+
+.job-detail-section {
+  position: relative;
+  z-index: 1000;
+}
+
+.job-detail-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  min-height: 100vh;
+  overflow-y: auto;
+  padding: 3.25rem 0 4rem;
+  background:
+    /* radial-gradient(circle at 18% 12%, rgba(59, 130, 246, 0.16), transparent 22rem),
+    radial-gradient(circle at 88% 16%, rgba(236, 72, 153, 0.14), transparent 24rem),
+    radial-gradient(circle at 52% 48%, rgba(124, 58, 237, 0.16), transparent 34rem),
+    rgba(2, 6, 23, 0.82); */
+    radial-gradient(circle at 18% 88%, rgba(59, 130, 246, 0.16), transparent 22rem),
+    radial-gradient(circle at 88% 16%, rgba(236, 72, 153, 0.14), transparent 24rem),
+    radial-gradient(circle at 52% 48%, rgba(124, 58, 237, 0.16), transparent 34rem),
+    rgba(2, 6, 23, 0.82);
+  backdrop-filter: blur(12px);
+}
+
+.job-detail-backdrop::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 85%);
+  pointer-events: none;
+}
+
+/* =========================================================
+   DIALOG SHELL
+   ========================================================= */
+
+.job-detail-dialog {
+  position: relative;
+  width: 100vw;
+  max-width: none;
+  min-height: calc(100vh - 4rem);
+  margin: 0 auto;
+  padding: 0;
+  overflow: visible;
+  border: none;
+  border-radius: 0;
+  color: var(--pf-text-primary);
+  background:
+    /* radial-gradient(circle at 10% 0%, rgba(59, 130, 246, 0.16), transparent 26rem),
+    radial-gradient(circle at 100% 8%, rgba(236, 72, 153, 0.14), transparent 28rem),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.052), rgba(255, 255, 255, 0.024)),
+    rgba(6, 8, 22, 0.94); */
+    radial-gradient(circle at 10% 100%, rgba(59, 130, 246, 0.16), transparent 26rem),
+    radial-gradient(circle at 100% 8%, rgba(236, 72, 153, 0.14), transparent 28rem),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.052), rgba(255, 255, 255, 0.024)),
+    rgba(6, 8, 22, 0.94);
+  box-shadow:
+    0 40px 110px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(59, 130, 246, 0.22),
+    0 0 55px rgba(59, 130, 246, 0.12),
+    0 0 90px rgba(124, 58, 237, 0.1),
+    0 0 120px rgba(236, 72, 153, 0.09);
+}
+
+.job-detail-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(12px);
+}
+
+.job-detail-container {
+  width: min(100%, 1320px);
+  margin: 0 auto;
+  padding: 4.25rem 2rem 4.5rem;
+}
+
+/* =========================================================
+   CLOSE BUTTON
+   ========================================================= */
+
+.job-detail-dialog-close-btn {
+  position: fixed;
+  top: 4.15rem;
+  right: 2rem;
+  z-index: 1010;
+}
+
+.job-detail-dialog-close-btn .pf-btn {
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border-radius: var(--pf-radius-pill);
+  color: var(--pf-text-secondary);
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow:
+    var(--pf-shadow-card),
+    0 0 22px rgba(124, 58, 237, 0.18);
+}
+
+.job-detail-dialog-close-btn .pf-btn i {
+  font-size: 1.45rem;
+}
+
+.job-detail-dialog-close-btn .pf-btn:hover {
+  color: var(--pf-text-primary);
+  background: var(--pf-hover-violet-surface);
+  box-shadow:
+    var(--pf-shadow-card),
+    0 0 26px rgba(124, 58, 237, 0.24);
+}
+
+/* =========================================================
+   TITLE AREA
+   ========================================================= */
+
+.job-detail-title-area {
+  max-width: 980px;
+  margin-bottom: 3.25rem;
+}
+
+.job-detail-category {
+  width: fit-content;
+  margin-bottom: 1.05rem;
+  padding: 0.42rem 0.82rem;
+  border-radius: var(--pf-radius-pill);
+  color: #c4b5fd;
+  font-family: var(--pf-font-mono);
+  font-size: 0.74rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(124, 58, 237, 0.14);
+  box-shadow:
+    inset 0 0 0 1px rgba(124, 58, 237, 0.34),
+    0 0 22px rgba(124, 58, 237, 0.15);
+}
+
+.job-detail-title {
+  margin-bottom: 1.1rem;
+  font-size: clamp(3rem, 6.5vw, 5.3rem);
+  font-weight: 830;
+  line-height: 0.95;
+  letter-spacing: -0.075em;
+  background: var(--pf-gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.job-detail-subtitle {
+  max-width: 760px;
+  margin: 0;
+  color: var(--pf-text-secondary);
+  font-size: clamp(0.96rem, 1.35vw, 1.08rem);
+  line-height: 1.75;
+}
+
+/* =========================================================
+   SUMMARY ROW
+   ========================================================= */
+
+.summary-row {
+  position: relative;
+  margin: 0 0 3.5rem;
+  padding: 0.5rem 0;
+  row-gap: 1.5rem;
+}
+
+.summary-row::before {
+  content: "";
+  position: absolute;
+  top: -1.15rem;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(59, 130, 246, 0.22),
+    rgba(124, 58, 237, 0.24),
+    rgba(236, 72, 153, 0.16),
+    transparent
+  );
+  box-shadow:
+    0 0 18px rgba(59, 130, 246, 0.14),
+    0 0 24px rgba(124, 58, 237, 0.12);
+}
+
+.job-detail-sum-col,
+.job-detail-links-col {
+  min-height: 4.6rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.job-summary-icon,
+.job-link-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--pf-radius-pill);
+  background: rgba(59, 130, 246, 0.11);
+  box-shadow:
+    0 0 28px rgba(59, 130, 246, 0.13),
+    inset 0 0 0 1px rgba(59, 130, 246, 0.12);
+}
+
+.job-summary-icon i,
+.job-link-icon i {
+  font-size: 1.35rem;
+  line-height: 1;
+  background: var(--pf-gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.job-detail-sum-col:nth-child(2) .job-summary-icon {
+  background: rgba(124, 58, 237, 0.13);
+}
+
+.job-detail-sum-col:nth-child(3) .job-summary-icon {
+  background: rgba(236, 72, 153, 0.1);
+}
+
+.job-link-icon {
+  background: rgba(20, 184, 166, 0.11);
+}
+
+.job-link-icon i {
+  color: #2dd4bf;
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+}
+
+.job-summary-content,
+.job-detail-btn-row {
+  min-width: 0;
+}
+
+.job-summary-content > p:first-child,
+.job-detail-btn-row > p {
+  margin-bottom: 0.28rem;
+  color: var(--pf-text-muted);
+  font-family: var(--pf-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.job-detail-sum-text {
+  margin: 0;
+  color: var(--pf-text-primary);
+  font-size: 0.92rem;
+  font-weight: 730;
+  line-height: 1.35;
+}
+
+.job-duration {
+  margin: 0.18rem 0 0;
+  color: var(--pf-terminal-green);
+  font-size: 0.82rem;
+  font-weight: 680;
+}
+
+.job-social-link {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.35rem;
+  padding: 0.62rem 0.9rem;
+  border-radius: var(--pf-radius-sm);
+  color: var(--pf-electric-blue);
+  font-size: 0.82rem;
+  font-weight: 750;
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow:
+    inset 0 0 0 1px rgba(59, 130, 246, 0.34),
+    0 0 24px rgba(59, 130, 246, 0.11);
+  transition:
+    transform var(--pf-transition-fast),
+    color var(--pf-transition-base),
+    background var(--pf-transition-base),
+    box-shadow var(--pf-transition-base);
+}
+
+.job-social-link:hover {
+  color: white;
+  transform: translateY(-2px);
+  background: var(--pf-hover-violet-surface);
+  box-shadow:
+    inset 0 0 0 1px rgba(124, 58, 237, 0.38),
+    0 0 28px rgba(124, 58, 237, 0.2);
+}
+
+/* vertical separators on desktop */
+@media (min-width: 992px) {
+  .job-detail-sum-col,
+  .job-detail-links-col {
+    position: relative;
+  }
+
+  .job-detail-sum-col:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0.6rem;
+    top: 50%;
+    width: 1px;
+    height: 3.1rem;
+    transform: translateY(-50%);
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
+  }
+}
+
+/* =========================================================
+   CONTENT ROWS
+   Plain background, no card/shadow/border
+   ========================================================= */
+
+.job-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+  margin: 0 0 2.75rem;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.job-content-col {
+  min-width: 0;
+}
+
+.icon-col {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.15rem;
+}
+
+.icon-col i {
+  width: 3.2rem;
+  height: 3.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--pf-radius-pill);
+  font-size: 1.45rem;
+  line-height: 1;
+  background: rgba(124, 58, 237, 0.13);
+  color: #a78bfa;
+  box-shadow:
+    0 0 28px rgba(124, 58, 237, 0.16),
+    inset 0 0 0 1px rgba(124, 58, 237, 0.12);
+}
+
+.job-row:nth-of-type(4) .icon-col i {
+  color: #60a5fa;
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.job-row:nth-of-type(5) .icon-col i {
+  color: #c084fc;
+  background: rgba(124, 58, 237, 0.14);
+}
+
+.job-row:nth-of-type(6) .icon-col i {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.11);
+}
+
+.text-col h5 {
+  margin-bottom: 0.85rem;
+  color: var(--pf-text-primary);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 760;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.text-col p {
+  max-width: 1000px;
+  margin: 0;
+  color: var(--pf-text-secondary);
+  font-size: 0.93rem;
+  line-height: 1.78;
+}
+
+.text-col ul {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.text-col li {
+  color: var(--pf-text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin-bottom: 0.45rem;
+  padding-left: 0.2rem;
+}
+
+.text-col li::marker {
+  color: var(--pf-electric-blue);
+}
+
+/* =========================================================
+   TECH TAGS
+   ========================================================= */
+
+.skill-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.3rem;
+  padding: 0.55rem 0.82rem;
+  border-radius: var(--pf-radius-sm);
+  color: var(--pf-text-secondary);
+  background: rgba(255, 255, 255, 0.038);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.055),
+    0 0 18px rgba(59, 130, 246, 0.045);
+}
+
+.skill-tag span {
+  width: 0.48rem;
+  height: 0.48rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--pf-electric-blue);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.55);
+}
+
+.skill-tag:nth-child(3n + 2) span {
+  background: var(--pf-neon-violet);
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.55);
+}
+
+.skill-tag:nth-child(3n + 3) span {
+  background: var(--pf-magenta);
+  box-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
+}
+
+.skill-tag p {
+  margin: 0;
+  color: var(--pf-text-secondary);
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1199.98px) {
+  .job-detail-container {
+    padding: 4rem 1.5rem 4rem;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .job-detail-backdrop {
+    padding: 2.75rem 0 3.5rem;
+  }
+
+  .job-detail-dialog {
+    width: 100vw;
+  }
+
+  .job-detail-container {
+    padding: 4rem 1.25rem 3.5rem;
+  }
+
+  .job-detail-title-area {
+    margin-bottom: 2.5rem;
+  }
+
+  .summary-row {
+    gap: 1.25rem;
+  }
+
+  .job-detail-sum-col,
+  .job-detail-links-col {
+    min-height: auto;
+  }
+
+  .job-row {
+    grid-template-columns: 3.75rem minmax(0, 1fr);
+    margin-bottom: 2.4rem;
+  }
+
+  .icon-col i {
+    width: 2.8rem;
+    height: 2.8rem;
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .job-detail-backdrop {
+    padding: 2.5rem 0 3rem;
+  }
+
+  .job-detail-dialog {
+    width: 100vw;
+    min-height: calc(100vh - 3rem);
+    border-radius: 0;
+  }
+
+  .job-detail-container {
+    padding: 4rem 1rem 3rem;
+  }
+
+  .job-detail-dialog-close-btn {
+    top: 3.25rem;
+    right: 1rem;
+  }
+
+  .job-detail-title {
+    font-size: clamp(2.75rem, 13vw, 4.2rem);
+  }
+
+  .job-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .icon-col {
+    justify-content: flex-start;
+  }
+
+  .skill-tag {
+    width: 100%;
+  }
+
+  .job-social-link {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 430px) {
+  .job-detail-title {
+    letter-spacing: -0.055em;
+  }
+
+  .job-detail-subtitle,
+  .text-col p,
+  .text-col li {
+    font-size: 0.86rem;
+  }
+
+  .job-detail-sum-col,
+  .job-detail-links-col {
+    align-items: flex-start;
+  }
+}

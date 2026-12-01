@@ -1,0 +1,55 @@
+<section id="intro" class="about-me-section">
+    <div class="container-fluid about-me-container">
+        <div class="row align-items-center justify-content-between about-me-row">
+            
+            <!-- about me text -->
+            <div class="col-12 col-lg-6 about-me-content">
+                <h2 class="about-me-title">About Me</h2>
+                <p class="about-me-text">{{aboutMeText}}</p>
+            </div>
+
+            <!-- about me features -->
+            <div class="col-12 col-lg-6 about-me-features">
+                 <div class="grid text-center about-me-feat-grid">
+                    
+                    @for (feature of personalInfoText.aboutMeFeatures; track $index) 
+                    {
+                        <div class="g-col-6 feat-section">
+                            <div class="feat-visual">
+                                <!-- icon -->
+                                 <i [class]="feature.icon"></i>
+                            </div>
+                            <div class="feat-content">
+                                <h6>{{feature.title}}</h6>
+                                <p>{{feature.text}}</p>
+                            </div>
+                        </div>
+                    }
+                 </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="metrics" class="metrics-section">
+    <div class="container-fluid metrics-container">
+        <div class="row align-items-center justify-content-between metrics-row">
+
+            @for (metric of personalInfoText.metrics; track $index)
+            {
+                <!-- metrics cards-->
+                <div class="col-12 col-sm-6 col-lg-3 metrics-item-col">
+                    <div class="metrics-item">
+                        <div class="metrics-visual">
+                            <i [class]="metric.icon"></i>
+                        </div>
+
+                        <div class="metrics-content">
+                            <h4>{{metric.text}}</h4>
+                            <p>{{metric.title}}</p>
+                        </div>
+                    </div>
+                </div>   
+            }
+        </div>
+    </div>
+</section>

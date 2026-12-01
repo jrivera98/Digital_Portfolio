@@ -1,0 +1,303 @@
+<section class="edit-job-page">
+    <div class="edit-job-container">
+
+        <div class="edit-job-header">
+            <div>
+                <p class="edit-job-eyebrow">Admin Editor</p>
+                <h1>{{title}}</h1>
+                <p>Role, company, skills, descriptions, and lessons learned.</p>
+            </div>
+
+            @if(isEdit)
+            {
+                <button class="edit-cancel-top-btn" type="button" (click)="deleteJob($event)">
+                    Delete Job
+                </button>
+
+            }
+            @else
+            {
+                <button class="edit-cancel-top-btn" type="button" (click)="cancelEdit()">
+                    Cancel
+                </button>
+            }
+            
+        </div>
+
+        <form class="edit-job-form" (submit)="submitJobExperience($event)">
+
+            <!-- Main Job Info -->
+            <div class="edit-form-card">
+                <h2>Main Information</h2>
+
+                <div class="edit-form-grid">
+
+                    @if(isEdit)
+                    {
+                        <div class="edit-form-field">
+                            <label>ID</label>
+                            <input type="text" [formField]="jobExperienceForm.id">
+                        </div>
+                    }
+
+                    <div class="edit-form-field">
+                        <label>Role Name</label>
+                        <input
+                            type="text"
+                            [formField]="jobExperienceForm.role"
+                            placeholder="Software Engineer, Production Engineer, Embedded Software Engineer"
+                        >
+                    </div>
+
+                    <!-- Category radio btn -->
+                    <fieldset class="edit-form-field edit-category-field">
+                        <legend>Category</legend>
+
+                        <div class="edit-category-options">
+                            @for (category of jobCategories; track category.value) 
+                            {
+                                <label
+                                    class="edit-category-option"
+                                    [for]="'job-category-' + category.id"
+                                >
+                                    <input
+                                        class="edit-category-radio"
+                                        type="radio"
+                                        [id]="'job-category-' + category.id"
+                                        [value]="category.value"
+                                        [formField]="jobExperienceForm.category"
+                                    >
+
+                                    <span class="edit-category-radio-circle"></span>
+
+                                    <span class="edit-category-label">
+                                        {{ category.label }}
+                                    </span>
+                                </label>
+                            }
+                        </div>
+
+                        @if (jobExperienceForm.category().touched()) {
+                            @for (error of jobExperienceForm.category().errors(); track $index) {
+                                <span class="edit-field-error">
+                                    {{ error.message }}
+                                </span>
+                            }
+                        }
+                    </fieldset>
+
+                    <div class="edit-form-field">
+                        <label>Company Name</label>
+                        <input
+                            type="text"
+                            [formField]="jobExperienceForm.company"
+                        >
+                    </div>
+                    <div class="edit-form-field">
+                        <label>Start Date</label>
+                        <input
+                            type="text"
+                            [formField]="jobExperienceForm.start"
+                        >
+                    </div>
+
+                    <div class="edit-form-field">
+                        <label>End Date</label>
+                        <input
+                            type="text"
+                            [formField]="jobExperienceForm.end"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="edit-form-field full-width">
+                    <label>Tagline</label>
+                    <textarea
+                        rows="2"
+                        [formField]="jobExperienceForm.tagLine"
+                    ></textarea>
+                </div>
+
+                <div class="edit-form-field full-width">
+                    <label>Short Description</label>
+                    <textarea
+                        rows="4"
+                        [formField]="jobExperienceForm.shortDescription"
+                    ></textarea>
+                </div>
+
+                <div class="edit-form-field full-width">
+                    <label>Company Description</label>
+                    <textarea
+                        rows="4"
+                        [formField]="jobExperienceForm.companyDescription"
+                    ></textarea>
+                </div>
+            </div>
+
+            <!-- Full Role Description -->
+            <div class="edit-form-card">
+                <div class="edit-card-header">
+                    <h2>Full Role Description</h2>
+
+                    <button
+                        class="edit-array-add-btn"
+                        type="button"
+                        (click)="addFeatures('roleDescriptions')"
+                    >
+                        Add
+                        <i class="bi bi-plus-lg"></i>
+                    </button>
+                </div>
+
+                <div class="edit-array-list">
+                    @for (description of jobExperienceForm.fullRoleDescription;track description; let i = $index) 
+                    {
+                        <div class="edit-array-entry">
+                            <div class="edit-array-entry-header">
+                                <label>Role Description {{ i + 1 }}</label>
+
+                                <button
+                                    class="edit-array-remove-btn"
+                                    type="button"
+                                    [attr.aria-label]="'Remove role description ' + (i + 1)"
+                                    title="Remove description"
+                                    (click)="removeFeature('roleDescriptions', i)"
+                                >
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            </div>
+
+                            <textarea
+                                rows="3"
+                                [formField]="description"
+                            ></textarea>
+
+                            @if (description().touched()) {
+                                @for (error of description().errors(); track $index) {
+                                    <span class="edit-field-error">
+                                        {{ error.message }}
+                                    </span>
+                                }
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="edit-form-card">
+                <div class="edit-card-header">
+                    <h2>Skills</h2>
+
+                    <button
+                        class="edit-array-add-btn"
+                        type="button"
+                        (click)="addFeatures('skills')"
+                    >
+                        Add
+                        <i class="bi bi-plus-lg"></i>
+                    </button>
+                </div>
+
+                <div class="edit-array-grid">
+                    @for (skill of jobExperienceForm.skills; track skill;let i = $index) 
+                    {
+                        <div class="edit-array-entry">
+                            <div class="edit-array-entry-header">
+                                <label>Skill {{ i + 1 }}</label>
+
+                                <button
+                                    class="edit-array-remove-btn"
+                                    type="button"
+                                    [attr.aria-label]="'Remove skill ' + (i + 1)"
+                                    title="Remove skill"
+                                    (click)="removeFeature('skills', i)"
+                                >
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            </div>
+
+                            <input
+                                type="text"
+                                [formField]="skill"
+                            >
+
+                            @if (skill().touched()) {
+                                @for (error of skill().errors(); track $index) {
+                                    <span class="edit-field-error">
+                                        {{ error.message }}
+                                    </span>
+                                }
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Lessons Learned -->
+            <div class="edit-form-card">
+                <div class="edit-card-header">
+                    <h2>Lessons Learned</h2>
+
+                    <button
+                        class="edit-array-add-btn"
+                        type="button"
+                        (click)="addFeatures('lessons')"
+                    >
+                        Add
+                        <i class="bi bi-plus-lg"></i>
+                    </button>
+                </div>
+
+                <div class="edit-array-list">
+                    @for (lesson of jobExperienceForm.lessonLearned;track lesson;let i = $index)
+                    {
+                        <div class="edit-array-entry">
+                            <div class="edit-array-entry-header">
+                                <label>Lesson Learned {{ i + 1 }}</label>
+
+                                <button
+                                    class="edit-array-remove-btn"
+                                    type="button"
+                                    [attr.aria-label]="'Remove lesson learned ' + (i + 1)"
+                                    title="Remove lesson"
+                                    (click)="removeFeature('lessons', i)"
+                                >
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            </div>
+
+                            <textarea
+                                rows="3"
+                                [formField]="lesson"
+                            ></textarea>
+
+                            @if (lesson().touched()) {
+                                @for (error of lesson().errors(); track $index) {
+                                    <span class="edit-field-error">
+                                        {{ error.message }}
+                                    </span>
+                                }
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Bottom Actions -->
+            <div class="edit-form-actions">
+                <button class="edit-secondary-btn" type="button" (click)="cancelEdit()">
+                    Cancel
+                </button>
+
+                <button class="edit-primary-btn" type="submit">
+                    Submit Changes
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</section>

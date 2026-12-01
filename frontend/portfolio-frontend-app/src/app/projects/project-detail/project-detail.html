@@ -1,0 +1,431 @@
+@if(checkProjectLoaded())
+{
+    <section id="project-detail" class="project-detail-section">
+        <!-- <div class="backdrop"> (click)="onCancelBtn()" -->
+
+        <!-- <div class="project-detail-dialog-close-btn">
+            x - close project page btn
+            <button type="button" class="pf-btn pf-btn-ghost">
+                <i class="bi bi-x"></i>
+            </button>
+        </div> -->
+        
+        @if(getProjectDetailInfo != undefined)
+        {
+        <!-- <dialog open> -->
+        <div class="container-fluid project-detail-container">
+
+            <!-- title section -->
+            <div class="project-detail-title-area">
+                <p class="project-detail-category">
+                    {{getProjectDetailInfo.category}}
+                </p>
+
+                <h2 class="project-detail-title">
+                    {{getProjectDetailInfo.name}}
+                </h2>
+
+                <p class="project-detail-subtitle">
+                    {{getProjectDetailInfo.shortDescription}}
+                </p>
+            </div>
+
+            <!-- summary row -->
+            <div class="row align-items-center justify-content-between summary-row">
+                <div class="col-12 col-md-3 col-lg-3 project-detail-sum-col">
+                    <p>Role</p>
+                    <p class="project-detail-sum-text">{{getProjectDetailInfo.role}}</p>
+                </div>
+
+                <div class="col-12 col-md-3 col-lg-3 project-detail-sum-col">
+                    <p>Timeline</p>
+                    <p class="project-detail-sum-text">
+                        {{getProjectDetailInfo.start}} - {{getProjectDetailInfo.end}}
+                    </p>
+                </div>
+
+                <div class="col-12 col-lg-3 project-detail-sum-col status-col">
+                    <!-- <i class="bi bi-broadcast-pin"></i>
+                    <p>Status</p>
+                    <p class="project-detail-sum-text">Live</p> -->
+
+                    <div class="status-icon">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+
+                    <div class="status-content">
+                        <p>Status</p>
+                        <p class="project-detail-sum-text">Live</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-3 project-detail-links-col">
+                    <div class="project-detail-btn-row">
+                        <a class="project-action-link"
+                        [href]="getProjectDetailInfo.githubUrl || '#'"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >
+                            <i class="bi bi-github"></i>    
+                            GitHub
+                        </a>
+                        
+                        @if(getProjectDetailInfo.liveDemoPath !== "")
+                        {
+                            <a class="project-action-link project-live-link"
+                            routerLink="/project/{{getProjectDetailInfo.category}}/{{getProjectDetailInfo.id}}"
+                            fragment = 'live-demo'
+                            >
+                                <i class="bi bi-box-arrow-up-right"></i>
+                                Live Demo
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- project overview -->
+            <div class="project-detail-overview-row">
+                <div class="overview-row">
+
+                <!-- TOOK OUT -->
+                    <!-- <div class="project-img-col">
+                        <img class="project-img" [src]="getProjectDetailInfo.imageUrl" [alt]="getProjectDetailInfo.name">
+                    </div> -->
+
+                    <div class="project-overview-col">
+                        <h4>Overview</h4>
+                        <p>{{getProjectDetailInfo.longDescription}}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- problem statements -->
+            <div class="project-row problem-row">
+                <h4 class="problem-statement-title">Issue this fixes</h4>
+                <p>{{getProjectDetailInfo.problemStatment}}</p>
+            </div>
+
+            <!-- role /tech stack -->
+            <div class="row project-row role-tech-row">
+                <!-- my roles -->
+                <div class="col-12 col-lg-6 role-col">
+                    <h4>My Role</h4>
+
+                    <!-- for -->
+                    <ul>
+                        @for (item of getProjectDetailInfo.responsibilities; track $index) 
+                        {
+                    
+                            <li>{{item}}</li>
+                        }
+                    </ul>
+                </div>
+                
+                <!-- tech stack -->
+                <div class="col-12 col-lg-6 tech-stack-col">
+                    <h4>Tech Stack</h4>
+
+                    <div class="tech-stack-grid">
+
+                        <!-- for -->
+                        @for (skill of getProjectDetailInfo.skills; track $index) 
+                        {
+                            <div class="tech-tag">
+                                <!-- <i>leave blank for now</i> -->
+                                <p>{{skill}}</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- architecture/ features -->
+            @if(!getProjectDetailInfo.sysFlowDiagramFileInfo)
+            {
+            @if(getisLandscape) 
+                {
+                    <!-- architecture -->
+                    <div class="project-row architecture-landscape-row">
+                        <h4 class="project-architecture-title">Architecture</h4>
+
+                        <!-- <img class="project-architecture-img" [src]="getProjectDetailInfo.sysFlowDiagramPath" alt="Project sys flow diagram"> -->
+                        <img class="project-architecture-img" [src]="getProjectDetailInfo.sysFlowDiagramFileInfo" alt="Project sys flow diagram">
+                    </div>
+
+                    <!-- features -->
+                    <div class="project-row features-full-row">
+                        <h4>Features</h4>
+
+                        <div class="project-feat-row">
+                            <!-- for -->
+                            @for (feat of getProjectDetailInfo.features; track $index) 
+                            {
+                                <div class="feat-tag">
+                                    <!-- <p class="feat-title">title {{$index +1}}</p> -->
+                                    <p class="feat-text">{{feat}}</p>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+                @else
+                {
+                    <div class="row project-row architecture-feature-row">
+                        <!-- architecture -->
+                        <div class="col-12 col-lg-6 project-architecture-col">
+                            <h4 class="project-architecture-title">Architecture</h4>
+
+                            <!-- <img class="project-architecture-img" [src]="getProjectDetailInfo.sysFlowDiagramPath" alt="Project architecture diagram"> -->
+                            <img class="project-architecture-img" [src]="getProjectDetailInfo.sysFlowDiagramFileInfo" alt="Project architecture diagram">
+
+                        </div>
+
+                        <!-- features -->
+                        <div class="col-12 col-lg-6 project-features-col">
+                            <h4>Features</h4>
+
+                            <div class="project-feat-row">
+                                <!-- for -->
+                                @for (feat of getProjectDetailInfo.features; track $index) 
+                                {
+                                    <div class="feat-tag">
+                                        <!-- <p class="feat-title">title {{$index+1}}</p> -->
+                                        <p class="feat-text">{{feat}}</p>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            @else 
+            {
+                <!-- features -->
+                <div class="project-row features-full-row">
+                    <h4>Features</h4>
+
+                    <div class="project-feat-row">
+                        <!-- for -->
+                        @for (feat of getProjectDetailInfo.features; track $index) 
+                        {
+                            <div class="feat-tag">
+                                <!-- <p class="feat-title">title {{$index +1}}</p> -->
+                                <p class="feat-text">{{feat}}</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            
+            <!-- challenges/decisions -->
+            <div class="row project-row challenge-decision-row">
+                <!-- challenges -->
+                <div class="col-12 col-lg-6 project-challenges-col">
+                    <h4 class="project-section-title">Challenges</h4>
+
+                    <!-- for -->
+                    <ul>
+                        @for (challenge of getProjectDetailInfo.challenges; track $index)
+                        {
+                            <li>{{ challenge }}</li>
+                        }
+                    </ul>
+                </div>
+
+                <!-- decisions -->
+                <div class="col-12 col-lg-6 project-decisions-col">
+                    <h4 class="project-section-title">decisions</h4>
+
+                    <!-- for -->
+                    <ul>
+                        @for (decision of getProjectDetailInfo.decisions; track $index) 
+                        {
+                            <li>{{ decision }}</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+
+            <!-- video demo/ code snippets -->
+            <div class="row project-row demo-code-row">
+                <div class="col-12 col-lg-5 vid-demo-col">
+                    @if (isVideoDemoAvailable)
+                    {
+                        <!-- video demo -->
+                        <video class="project-vid-demo" [src]="getProjectDetailInfo.videoFileInfo" controls></video>
+                    }
+                    @else 
+                    {
+                        <div class="video-placeholder">
+                            <!-- icon placeholder -->
+                            <i class="bi bi-file-earmark-code"></i>
+                        </div>
+                    }
+                </div>
+
+                <!-- code snippets -->
+                <div class="col-12 col-lg-7 code-snippet-col">
+                    <h4 class="project-section-title">Code Snippets</h4>
+
+                    <!-- code Tabs -->
+                    <div class="project-code-tabs">
+                        <ul class="nav nav-pills" role="tablist">
+                            @for (codeSnippet of codeSnippets; track $index) 
+                            {
+                                <li class="nav-item" role="presentation">
+                                    <button
+                                        class="nav-link"
+                                        [class.active]="$index === 0"
+                                        [id]="'pills-tab-' + $index"
+                                        data-bs-toggle="pill"
+                                        [attr.data-bs-target]="'#code-content-' + $index"
+                                        type="button"
+                                        role="tab"
+                                        [attr.aria-controls]="'code-content-' + $index"
+                                        [attr.aria-selected]="$index === 0"
+                                        >
+                                        {{ codeSnippet.title }}
+                                    </button>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+        
+                    <!-- Tab Contents -->
+                    <div class="tab-content code-tab-content" id="code-tabContent">
+                        @for (codeSnippet of getProjectDetailInfo.codeSnippets; track $index) 
+                        {
+                            <div
+                            class="tab-pane fade"
+                            [class.show]="$index === 0"
+                            [class.active]="$index === 0"
+                            [id]="'code-content-' + $index"
+                            role="tabpanel"
+                            [attr.aria-labelledby]="'code-tab-' + $index"
+                            tabindex="0"
+                            >
+
+                                <div class="code-terminal">
+                                    <div class="code-terminal-header">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+
+                                    <pre><code>{{ codeSnippet.code }}</code></pre>
+
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>    
+            </div>
+
+            @if(getProjectDetailInfo.liveDemoPath !== "")
+            {
+                <!-- live demo chat window -->
+                <app-live-demo [project]="getProjectDetailInfo"></app-live-demo>
+            }
+            @else 
+            {
+                <!-- display project photo gallary here -->
+                <!-- project photo gallery -->
+                @if (getProjectDetailInfo.galleryImagesInfo && getProjectDetailInfo.galleryImagesInfo.length > 0) 
+                {
+                   <div class="project-gallery-wrapper">
+
+                        <div class="project-gallery-carousel">
+                            @for (imagePath of getProjectDetailInfo.galleryImagesInfo; track imagePath; let i = $index) {
+                                <div
+                                    class="gallery-card"
+                                    [ngClass]="getGalleryCardClass(i)"
+                                >
+                                    <img
+                                        [src]="imagePath"
+                                        [alt]="getProjectDetailInfo.name + ' gallery image ' + (i + 1)"
+                                        class="gallery-img"
+                                    >
+                                </div>
+                            }
+                        </div>
+
+                        @if (getProjectDetailInfo.galleryImagesInfo.length > 1) {
+                        <div class="project-gallery-controls">
+                            <button
+                                class="gallery-control-btn"
+                                type="button"
+                                aria-label="Previous gallery image"
+                                (click)="previousGalleryImage()"
+                            >
+                                <i class="bi bi-arrow-left"></i>
+                            </button>
+
+                            <button
+                                class="gallery-control-btn"
+                                type="button"
+                                aria-label="Next gallery image"
+                                (click)="nextGalleryImage()"
+                            >
+                                <i class="bi bi-arrow-right"></i>
+                            </button>
+                        </div>
+                        }
+
+                    </div>
+                }
+                
+            }
+            
+            <!-- Update Log / furture plans -->
+            <div class="row project-row logs-plans-row" [class.logs-stacked]="shouldStackLogsandPlans">
+                <!-- Update Log -->
+                <div class="col-12 col-lg-6 project-logs">
+                    <h4 class="project-section-title">Update Logs</h4>
+
+                    <!-- for -->
+                    <ul>
+                        @for (update of getProjectDetailInfo.logUpdates; track $index) 
+                        {
+                            <li>{{ update }}</li>
+                        }
+                    </ul>
+                </div>
+
+                <!-- furture plans -->
+                <div class="col-12 col-lg-6 project-future-plans">
+                    <h4 class="project-section-title">Future plans</h4>
+
+                    <!-- for -->
+                    <ul>
+                        @for (plan of getProjectDetailInfo.futureUpdates; track $index)
+                        {
+                            <li>{{ plan }}</li>
+                        }
+                    </ul>
+                </div>
+            </div>            
+        </div>
+        }
+        @else 
+        {
+            <h2>Project is not found!</h2>
+            <i></i>
+        }
+
+
+        <!-- 
+            </dialog>
+        </div> -->
+
+    </section>
+}
+@else 
+{
+    <p class="projects-loading-text" aria-label="Loading projects">
+        <span>L</span><span>o</span><span>a</span><span>d</span><span>i</span><span>n</span><span>g</span>
+        &nbsp;
+        <span>P</span><span>r</span><span>o</span><span>j</span><span>e</span><span>c</span><span>t</span><span>s</span>
+        <span>.</span><span>.</span><span>.</span>
+    </p>
+}

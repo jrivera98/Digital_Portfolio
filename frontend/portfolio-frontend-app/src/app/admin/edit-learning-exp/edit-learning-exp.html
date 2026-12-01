@@ -1,0 +1,282 @@
+<section class="edit-learning-page">
+    <div class="edit-learning-container">
+
+        <div class="edit-learning-header">
+            <div>
+                <p class="edit-learning-eyebrow">Admin Editor</p>
+                <h1>{{title}}</h1>
+                <p>Course information, provider, skills, certificate path, and timeline.</p>
+            </div>
+
+            @if(isEdit)
+            {
+                <button class="edit-cancel-top-btn" type="button" (click)="deleteLesson($event)">
+                    Delete Job
+                </button>
+
+            }
+            @else
+            {
+                <button class="edit-cancel-top-btn" type="button" (click)="cancelEdit()">
+                    Cancel
+                </button>
+            }
+        </div>
+
+        <!-- check if edit and data is loaded -->
+        <!-- @if(loadingStatus && isEdit) -->
+        
+            <form
+                class="edit-learning-form"
+                (submit)="submitLearningExperience($event)"
+            >
+
+                <!-- Main Learning Info -->
+                <div class="edit-form-card">
+                    <h2>Main Information</h2>
+
+                    <div class="edit-form-grid">
+
+                        @if(isEdit)
+                        {
+                            <div class="edit-form-field">
+                                <label>ID</label>
+                                <input
+                                    type="text"
+                                    [formField]="learningExperienceForm.id"
+                                    
+                                >
+
+                                @if (learningExperienceForm.id().touched()) {
+                                    @for (error of learningExperienceForm.id().errors(); track $index) {
+                                        <span class="edit-field-error">{{ error.message }}</span>
+                                    }
+                                }
+                            </div>
+                        }
+
+
+
+                        <div class="edit-form-field">
+                            <label>Work For</label>
+
+                            @if(isEdit)
+                            {
+                                <input
+                                    type="text"
+                                    [formField]="learningExperienceForm.workFor" Self Development, Self-Improvement, Personal Growth, etc .....
+                                >
+                            }
+                            @else
+                            {
+                                <input
+                                    type="text"
+                                    [formField]="learningExperienceForm.workFor" 
+                                    placeholder="Self Development, Self-Improvement, Personal Growth, etc ....."
+                                >
+                            }
+                            @if (learningExperienceForm.workFor().touched()) {
+                                @for (error of learningExperienceForm.workFor().errors(); track $index) {
+                                    <span class="edit-field-error">{{ error.message }}</span>
+                                }
+                            }
+                        </div>
+
+                        <div class="edit-form-field">
+                            <label>Course Name</label>
+                            <input
+                                type="text"
+                                [formField]="learningExperienceForm.courseName"
+                            >
+
+                            @if (learningExperienceForm.courseName().touched()) {
+                                @for (error of learningExperienceForm.courseName().errors(); track $index) {
+                                    <span class="edit-field-error">{{ error.message }}</span>
+                                }
+                            }
+                        </div>
+
+                        <div class="edit-form-field">
+                            <label>Category</label>
+
+                            <!-- @if(isEdit)
+                            { -->
+                                <input
+                                type="text"
+                                [formField]="learningExperienceForm.category">
+
+                            
+                            <!-- add
+                            @else 
+                            {
+                                <input
+                                type="text"
+                                placeholder="Training">
+                                
+                            } -->
+                            
+
+                            <!-- @if (learningExperienceForm.category().touched()) {
+                                @for (error of learningExperienceForm.category().errors(); track $index) {
+                                    <span class="edit-field-error">{{ error.message }}</span>
+                                }
+                            } -->
+                        </div>
+
+                        <div class="edit-form-field">
+                            <label>Start Date</label>
+                            <input
+                                type="text"
+                                [formField]="learningExperienceForm.start"
+                            >
+
+                            @if (learningExperienceForm.start().touched()) {
+                                @for (error of learningExperienceForm.start().errors(); track $index) {
+                                    <span class="edit-field-error">{{ error.message }}</span>
+                                }
+                            }
+                        </div>
+
+                        <div class="edit-form-field">
+                            <label>End Date</label>
+                            <input
+                                type="text"
+                                [formField]="learningExperienceForm.end"
+                            >
+
+                            @if (learningExperienceForm.end().touched()) {
+                                @for (error of learningExperienceForm.end().errors(); track $index) {
+                                    <span class="edit-field-error">{{ error.message }}</span>
+                                }
+                            }
+                        </div>
+
+                        <div class="edit-form-field full-grid">
+                            <label>Certificate Name</label>
+
+                            <div>
+                                <input id="fileUpload" type="file"
+                                    accept="image/*,.pdf,application/pdf" 
+                                    (change)="onFileSelected($event)">
+
+                                <button type="button" (click)="removeSelectedFile()">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            </div>
+
+                            @if(fileCertName)
+                            {
+                                <div>
+                                    <div class="selected-file">
+                                            <i class="bi bi-file-earmark-pdf"></i>
+
+                                            <p>{{ fileCertName }}</p>
+                                    </div>
+
+                                    <button class="edit-array-add-btn" type="button" (click)="deleteSavedFile(fileCertName,$event)">
+                                            <!-- <i class="bi bi-x-lg"></i> -->
+                                            Delete File
+                                    </button>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+
+                    <div class="edit-form-field full-width">
+                        <label>Course Description</label>
+                        <textarea
+                            rows="5"
+                            [formField]="learningExperienceForm.courseDescription"
+                        ></textarea>
+
+                        @if (learningExperienceForm.courseDescription().touched()) {
+                            @for (error of learningExperienceForm.courseDescription().errors(); track $index) {
+                                <span class="edit-field-error">{{ error.message }}</span>
+                            }
+                        }
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="edit-form-card">
+                    <div class="edit-card-header">
+                        <h2>Skills / Tech Stack</h2>
+
+                        <button
+                            class="edit-array-add-btn"
+                            type="button"
+                            (click)="addToSkills()">
+                            Add
+                            <i class="bi bi-plus-lg"></i>
+                        </button>
+                    </div>
+
+                    <div class="edit-array-grid">
+                        @for (skill of learningExperienceForm.skills; track skill; let i = $index) 
+                        {
+                            <div class="edit-array-entry">
+
+                                <div class="edit-array-entry-header">
+                                    <label>Skill {{ i + 1 }}</label>
+
+                                    <button
+                                        class="edit-array-remove-btn"
+                                        type="button"
+                                        [attr.aria-label]="'Remove skill ' + (i + 1)"
+                                        title="Remove skill"
+                                        (click)="removeSkill(i)"
+                                    >
+                                        <i class="bi bi-x-lg"></i>
+                                    </button>
+                                </div>
+
+                                <input
+                                    type="text"
+                                    [formField]="skill"
+                                >
+
+                                @if (skill().touched()) {
+                                    @for (error of skill().errors(); track $index) {
+                                        <span class="edit-field-error">
+                                            {{ error.message }}
+                                        </span>
+                                    }
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Bottom Actions -->
+                <div class="edit-form-actions">
+                    <button
+                        class="edit-secondary-btn"
+                        type="button"
+                        (click)="cancelEdit()"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        class="edit-primary-btn"
+                        type="submit"
+                    >
+                        Submit Changes
+                    </button>
+                </div>
+
+            </form>
+        
+        <!-- @else 
+        {
+            <p class="edit-learning-loading-text" aria-label="Loading edit info">
+                <span>L</span><span>o</span><span>a</span><span>d</span><span>i</span><span>n</span><span>g</span>
+                &nbsp;
+                <span>I</span><span>n</span><span>f</span><span>o</span>
+                <span>.</span><span>.</span><span>.</span>
+            </p>
+
+        } -->
+    </div>
+</section>

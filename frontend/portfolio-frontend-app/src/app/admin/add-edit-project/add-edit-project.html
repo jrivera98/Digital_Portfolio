@@ -1,0 +1,586 @@
+<section class="edit-project-page">
+    <div class="edit-project-container">
+
+        <div class="edit-project-header">
+            <div>
+                <p class="edit-project-eyebrow">Admin Editor</p>
+                <h1>{{ title }}</h1>
+                <p>Project details, descriptions, tech stack, resources, code snippets, and future updates.</p>
+            </div>
+
+            @if(isEdit)
+            {
+                <button class="edit-cancel-top-btn" type="button" (click)="deleteProject($event)">
+                    Delete Job
+                </button>
+
+            }
+            @else
+            {
+                <button class="edit-cancel-top-btn" type="button" (click)="cancelEdit()">
+                    Cancel
+                </button>
+            }
+        </div>
+
+        <form class="edit-project-form" (submit)="submitProject($event)">
+
+            <!-- Main Project Info -->
+            <div class="edit-form-card">
+                <h2>Main Project Information</h2>
+
+                <div class="edit-form-grid">
+
+                    @if(isEdit)
+                    {
+                        <div class="edit-form-field">
+                            <label>ID</label>
+                            <input type="text" [formField]="projectForm.id">
+
+                        </div>
+                    }
+
+                    <div class="edit-form-field">
+                        <label>Project Name</label>
+                        <input type="text" [formField]="projectForm.name">
+                        @if (projectForm.name().touched()) {
+                            @for (error of projectForm.name().errors(); track $index) {
+                                <span class="edit-field-error">{{ error.message }}</span>
+                            }
+                        }
+                    </div>
+
+                    <div class="edit-form-field">
+                        <label>Work For</label>
+                        <input type="text" [formField]="projectForm.workFor">
+                        @if (projectForm.workFor().touched()) {
+                            @for (error of projectForm.workFor().errors(); track $index) {
+                                <span class="edit-field-error">{{ error.message }}</span>
+                            }
+                        }
+                    </div>
+
+                    <div class="edit-form-field">
+                        <label>Category</label>
+                        <input type="text" [formField]="projectForm.category">
+                        @if (projectForm.category().touched()) {
+                            @for (error of projectForm.category().errors(); track $index) {
+                                <span class="edit-field-error">{{ error.message }}</span>
+                            }
+                        }
+                    </div>
+
+                    <div class="edit-form-field">
+                        <label>Role</label>
+                        <input type="text" [formField]="projectForm.role">
+                        @if (projectForm.role().touched()) {
+                            @for (error of projectForm.role().errors(); track $index) {
+                                <span class="edit-field-error">{{ error.message }}</span>
+                            }
+                        }
+                    </div>
+
+                    <div class="edit-form-field">
+                        <label>Start Date</label>
+                        <input type="text" [formField]="projectForm.start">
+                        @if (projectForm.start().touched()) {
+                            @for (error of projectForm.start().errors(); track $index) {
+                                <span class="edit-field-error">{{ error.message }}</span>
+                            }
+                        }
+                    </div>
+
+                    <div class="edit-form-field">
+                        <label>End Date</label>
+                        <input type="text" [formField]="projectForm.end">
+                        @if (projectForm.end().touched()) {
+                            @for (error of projectForm.end().errors(); track $index) {
+                                <span class="edit-field-error">{{ error.message }}</span>
+                            }
+                        }
+                    </div>
+                </div>
+
+                <div class="edit-form-field full-width">
+                    <label>Short Description / Tagline</label>
+                    <textarea rows="3" [formField]="projectForm.shortDescription"></textarea>
+                    @if (projectForm.shortDescription().touched()) {
+                        @for (error of projectForm.shortDescription().errors(); track $index) {
+                            <span class="edit-field-error">{{ error.message }}</span>
+                        }
+                    }
+                </div>
+
+                <div class="edit-form-field full-width">
+                    <label>Long Description / Overview</label>
+                    <textarea rows="5" [formField]="projectForm.longDescription"></textarea>
+                    @if (projectForm.longDescription().touched()) {
+                        @for (error of projectForm.longDescription().errors(); track $index) {
+                            <span class="edit-field-error">{{ error.message }}</span>
+                        }
+                    }
+                </div>
+
+                <div class="edit-form-field full-width">
+                    <label>Problem Statement</label>
+                    <textarea rows="5" [formField]="projectForm.problemStatment"></textarea>
+                    @if (projectForm.problemStatment().touched()) {
+                        @for (error of projectForm.problemStatment().errors(); track $index) {
+                            <span class="edit-field-error">{{ error.message }}</span>
+                        }
+                    }
+                </div>
+            </div>
+
+            <!-- Responsibilities -->
+            <div class="edit-form-card">
+                <div class="edit-card-header">
+                    <h2>Responsibilities / My Role</h2>
+                    <button class="edit-array-add-btn" type="button" (click)="addFeature('responsibilities')">
+                        Add Role <i class="bi bi-plus-lg"></i>
+                    </button>
+                </div>
+
+                <div class="edit-array-list">
+                    @for (responsibility of projectForm.responsibilities; track responsibility; let i = $index) {
+                        <div class="edit-array-entry">
+                            <div class="edit-array-entry-header">
+                                <label>Responsibility {{ i + 1 }}</label>
+                                <button class="edit-array-remove-btn" type="button"
+                                    [attr.aria-label]="'Remove responsibility ' + (i + 1)"
+                                    title="Remove responsibility"
+                                    (click)="removeFeature('responsibilities', i)">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            </div>
+                            <textarea rows="3" [formField]="responsibility"></textarea>
+                            @if (responsibility().touched()) {
+                                @for (error of responsibility().errors(); track $index) {
+                                    <span class="edit-field-error">{{ error.message }}</span>
+                                }
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="edit-form-card">
+                <div class="edit-card-header">
+                    <h2>Skills / Tech Stack</h2>
+                    <button class="edit-array-add-btn" type="button" (click)="addFeature('skills')">
+                        Add Skill <i class="bi bi-plus-lg"></i>
+                    </button>
+                </div>
+
+                <div class="edit-array-grid">
+                    @for (skill of projectForm.skills; track skill; let i = $index) {
+                        <div class="edit-array-entry">
+                            <div class="edit-array-entry-header">
+                                <label>Skill {{ i + 1 }}</label>
+                                <button class="edit-array-remove-btn" type="button"
+                                    [attr.aria-label]="'Remove skill ' + (i + 1)"
+                                    title="Remove skill"
+                                    (click)="removeFeature('skills', i)">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            </div>
+                            <input type="text" [formField]="skill">
+                            @if (skill().touched()) {
+                                @for (error of skill().errors(); track $index) {
+                                    <span class="edit-field-error">{{ error.message }}</span>
+                                }
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="edit-form-card">
+                <div class="edit-card-header">
+                    <h2>Features</h2>
+                    <button class="edit-array-add-btn" type="button" (click)="addFeature('projectFeatures')">
+                        Add Feature <i class="bi bi-plus-lg"></i>
+                    </button>
+                </div>
+
+                <div class="edit-array-list">
+                    @for (feature of projectForm.features; track feature; let i = $index) {
+                        <div class="edit-array-entry">
+                            <div class="edit-array-entry-header">
+                                <label>Feature {{ i + 1 }}</label>
+                                <button class="edit-array-remove-btn" type="button"
+                                    [attr.aria-label]="'Remove feature ' + (i + 1)"
+                                    title="Remove feature"
+                                    (click)="removeFeature('projectFeatures', i)">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            </div>
+                            <textarea rows="3" [formField]="feature"></textarea>
+                            @if (feature().touched()) {
+                                @for (error of feature().errors(); track $index) {
+                                    <span class="edit-field-error">{{ error.message }}</span>
+                                }
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Challenges -->
+            <div class="edit-form-card">
+                <div class="edit-card-header">
+                    <h2>Challenges</h2>
+                    <button class="edit-array-add-btn" type="button" (click)="addFeature('challenges')">
+                        Add Challenge <i class="bi bi-plus-lg"></i>
+                    </button>
+                </div>
+
+                <div class="edit-array-list">
+                    @for (challenge of projectForm.challenges; track challenge; let i = $index) {
+                        <div class="edit-array-entry">
+                            <div class="edit-array-entry-header">
+                                <label>Challenge {{ i + 1 }}</label>
+                                <button class="edit-array-remove-btn" type="button"
+                                    [attr.aria-label]="'Remove challenge ' + (i + 1)"
+                                    title="Remove challenge"
+                                    (click)="removeFeature('challenges', i)">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            </div>
+                            <textarea rows="3" [formField]="challenge"></textarea>
+                            @if (challenge().touched()) {
+                                @for (error of challenge().errors(); track $index) {
+                                    <span class="edit-field-error">{{ error.message }}</span>
+                                }
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Decisions -->
+            <div class="edit-form-card">
+                <div class="edit-card-header">
+                    <h2>Technical Decisions</h2>
+                    <button class="edit-array-add-btn" type="button" (click)="addFeature('decisions')">
+                        Add Decision <i class="bi bi-plus-lg"></i>
+                    </button>
+                </div>
+
+                <div class="edit-array-list">
+                    @for (decision of projectForm.decisions; track decision; let i = $index) {
+                        <div class="edit-array-entry">
+                            <div class="edit-array-entry-header">
+                                <label>Decision {{ i + 1 }}</label>
+                                <button class="edit-array-remove-btn" type="button"
+                                    [attr.aria-label]="'Remove technical decision ' + (i + 1)"
+                                    title="Remove decision"
+                                    (click)="removeFeature('decisions', i)">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            </div>
+                            <textarea rows="3" [formField]="decision"></textarea>
+                            @if (decision().touched()) {
+                                @for (error of decision().errors(); track $index) {
+                                    <span class="edit-field-error">{{ error.message }}</span>
+                                }
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Code Snippets -->
+            <div class="edit-form-card">
+                <div class="edit-card-header">
+                    <h2>Code Snippets</h2>
+                    <button class="edit-array-add-btn" type="button" (click)="addFeature('codeSnippet')">
+                        Add Code Snippet <i class="bi bi-plus-lg"></i>
+                    </button>
+                </div>
+
+                <div class="edit-array-list">
+                    @for (snippet of projectForm.codeSnippets; track snippet; let i = $index) {
+                        <div class="edit-array-item code-snippet-entry">
+                            <div class="edit-array-entry-header">
+                                <h3>Code Snippet {{ i + 1 }}</h3>
+                                <button class="edit-array-remove-btn" type="button"
+                                    [attr.aria-label]="'Remove code snippet ' + (i + 1)"
+                                    title="Remove code snippet"
+                                    (click)="removeFeature('codeSnippet',i)">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            </div>
+
+                            <div class="edit-form-grid">
+                                <div class="edit-form-field">
+                                    <label>Snippet Title</label>
+                                    <input type="text" [formField]="snippet.title">
+                                    @if (snippet.title().touched()) {
+                                        @for (error of snippet.title().errors(); track $index) {
+                                            <span class="edit-field-error">{{ error.message }}</span>
+                                        }
+                                    }
+                                </div>
+
+                                <div class="edit-form-field">
+                                    <label>Language</label>
+                                    <input type="text" [formField]="snippet.language">
+                                    @if (snippet.language().touched()) {
+                                        @for (error of snippet.language().errors(); track $index) {
+                                            <span class="edit-field-error">{{ error.message }}</span>
+                                        }
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="edit-form-field full-width">
+                                <label>Code</label>
+                                <textarea class="code-textarea" rows="10" [formField]="snippet.code"></textarea>
+                                @if (snippet.code().touched()) {
+                                    @for (error of snippet.code().errors(); track $index) {
+                                        <span class="edit-field-error">{{ error.message }}</span>
+                                    }
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Log Updates -->
+            <div class="edit-form-card">
+                <div class="edit-card-header">
+                    <h2>Log Updates</h2>
+                    <button class="edit-array-add-btn" type="button" (click)="addFeature('logUpdates')">
+                        Add Log Update <i class="bi bi-plus-lg"></i>
+                    </button>
+                </div>
+
+                <div class="edit-array-list">
+                    @for (logUpdate of projectForm.logUpdates; track logUpdate; let i = $index) {
+                        <div class="edit-array-entry">
+                            <div class="edit-array-entry-header">
+                                <label>Log Update {{ i + 1 }}</label>
+                                <button class="edit-array-remove-btn" type="button"
+                                    [attr.aria-label]="'Remove log update ' + (i + 1)"
+                                    title="Remove log update"
+                                    (click)="removeFeature('logUpdates', i)">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            </div>
+                            <textarea rows="3" [formField]="logUpdate"></textarea>
+                            @if (logUpdate().touched()) {
+                                @for (error of logUpdate().errors(); track $index) {
+                                    <span class="edit-field-error">{{ error.message }}</span>
+                                }
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Future Updates -->
+            <div class="edit-form-card">
+                <div class="edit-card-header">
+                    <h2>Future Updates</h2>
+
+                    <button
+                        class="edit-array-add-btn"
+                        type="button"
+                        (click)="addFeature('futureUpdates')"
+                    >
+                        Add Update
+                        <i class="bi bi-plus-lg"></i>
+                    </button>
+                </div>
+
+                <div class="edit-array-list">
+                    @for (futureUpdate of projectForm.futureUpdates; track futureUpdate; let i = $index) {
+                        <div class="edit-array-entry">
+
+                            <div class="edit-array-entry-header">
+                                <label>Future Update {{ i + 1 }}</label>
+
+                                <button
+                                    class="edit-array-remove-btn"
+                                    type="button"
+                                    [attr.aria-label]="'Remove future update ' + (i + 1)"
+                                    title="Remove future update"
+                                    (click)="removeFeature('futureUpdates', i)"
+                                >
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            </div>
+
+                            <textarea
+                                rows="3"
+                                [formField]="futureUpdate"
+                            ></textarea>
+
+                            @if (futureUpdate().touched()) {
+                                @for (error of futureUpdate().errors(); track $index) {
+                                    <span class="edit-field-error">
+                                        {{ error.message }}
+                                    </span>
+                                }
+                            }
+
+                        </div>
+                    }
+                </div>
+            </div>
+            <!-- Resource Paths -->
+            <div class="edit-form-card">
+                <h2>Resource Paths & Links</h2>
+
+                <div class="edit-form-grid">
+                    <div class="edit-form-field">
+                        <label>Live Demo Path</label>
+                        <input type="text" [formField]="projectForm.liveDemoPath">
+                        @if (projectForm.liveDemoPath().touched()) {
+                            @for (error of projectForm.liveDemoPath().errors(); track $index) {
+                                <span class="edit-field-error">{{ error.message }}</span>
+                            }
+                        }
+                    </div>
+
+                    <div class="edit-form-field">
+                        <label>Live Demo URL</label>
+                        <input type="text" [formField]="projectForm.liveDemoUrl">
+                        @if (projectForm.liveDemoUrl().touched()) {
+                            @for (error of projectForm.liveDemoUrl().errors(); track $index) {
+                                <span class="edit-field-error">{{ error.message }}</span>
+                            }
+                        }
+                    </div>
+
+                    <div class="edit-form-field full-grid">
+                        <label>GitHub URL</label>
+                        <input type="text" [formField]="projectForm.githubUrl">
+                        @if (projectForm.githubUrl().touched()) {
+                            @for (error of projectForm.githubUrl().errors(); track $index) {
+                                <span class="edit-field-error">{{ error.message }}</span>
+                            }
+                        }
+                    </div>
+
+                    <div class="edit-form-field full-grid resource-upload-field">
+                        <label>Project Main Image</label>
+                        <div class="file-upload-row">
+                            <input id="mainProjectImgName" class="fileUpload" type="file" accept="image/*" (change)="onFileSelected($event)">
+                            <button id="mainProjectImgBtn" class="file-selection-remove-btn" type="button"
+                                aria-label="Deselect project main image" title="Deselect selected image"
+                                (click)="removeSelectedFile($event)">
+                                <i class="bi bi-x-lg"></i>
+                            </button>
+                        </div>
+
+                        @if (mainProjectImgName) {
+                            <div class="saved-file-row">
+                                <div class="selected-file">
+                                    <i class="bi bi-file-earmark-image"></i>
+                                    <p>{{ mainProjectImgName }}</p>
+                                </div>
+                                <button id="mainProjectImgDelBtn" class="saved-file-delete-btn" type="button"
+                                    (click)="deleteSavedFile(mainProjectImgName, $event)">
+                                    Delete File
+                                </button>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="edit-form-field full-grid resource-upload-field">
+                        <label>Video File Path</label>
+                        <div class="file-upload-row">
+                            <input id="projectVideoName" class="fileUpload" type="file" accept="video/*" (change)="onFileSelected($event)">
+                            <button id="projectVideoBtn" class="file-selection-remove-btn" type="button"
+                                aria-label="Deselect project video" title="Deselect selected video"
+                                (click)="removeSelectedFile($event)">
+                                <i class="bi bi-x-lg"></i>
+                            </button>
+                        </div>
+
+                        @if (projectVideoName) {
+                            <div class="saved-file-row">
+                                <div class="selected-file">
+                                    <i class="bi bi-camera-video"></i>
+                                    <p>{{ projectVideoName }}</p>
+                                </div>
+                                <button id="projectVideoDelBtn" class="saved-file-delete-btn" type="button"
+                                    (click)="deleteSavedFile(projectVideoName, $event)">
+                                    Delete File
+                                </button>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="edit-form-field full-grid resource-upload-field">
+                        <label>System Flow Diagram Path</label>
+                        <div class="file-upload-row">
+                            <input id="sysFlowImgName" class="fileUpload" type="file" accept="image/*" (change)="onFileSelected($event)">
+                            <button id="sysFlowImgBtn" class="file-selection-remove-btn" type="button"
+                                aria-label="Deselect system flow diagram" title="Deselect selected diagram"
+                                (click)="removeSelectedFile($event)">
+                                <i class="bi bi-x-lg"></i>
+                            </button>
+                        </div>
+
+                        @if (sysFlowImgName) {
+                            <div class="saved-file-row">
+                                <div class="selected-file">
+                                    <i class="bi bi-diagram-3"></i>
+                                    <p>{{ sysFlowImgName }}</p>
+                                </div>
+                                <button id="sysFlowImgDelBtn" class="saved-file-delete-btn" type="button"
+                                    (click)="deleteSavedFile(sysFlowImgName, $event)">
+                                    Delete File
+                                </button>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gallery Images -->
+            <div class="edit-form-card">
+                <div class="edit-card-header">
+                    <div>
+                        <h2>Gallery Images</h2>
+                        <p class="edit-card-description">Select an image to add it to the project gallery.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-upload-row">
+                    <input class="fileUpload gallery-file-upload" type="file" accept="image/*"
+                        (change)="addToGallery($event)">
+                </div>
+
+                <div class="gallery-file-list">
+                    @for (galleryImage of projectForm.galleryImagesInfo; track galleryImage; let i = $index) {
+                        <div class="gallery-file-entry">
+                            <div class="selected-file">
+                                <i class="bi bi-images"></i>
+                                <p>{{ galleryImage }}</p>
+                            </div>
+                            <button class="edit-array-remove-btn" type="button"
+                                [attr.aria-label]="'Remove gallery image ' + (i + 1)"
+                                title="Remove gallery image"
+                                (click)="removeGalleryImage(i)">
+                                <i class="bi bi-x-lg"></i>
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Bottom Actions -->
+            <div class="edit-form-actions">
+                <button class="edit-secondary-btn" type="button" (click)="cancelEdit()">Cancel</button>
+                <button class="edit-primary-btn" type="submit">Submit Changes</button>
+            </div>
+        </form>
+    </div>
+</section>

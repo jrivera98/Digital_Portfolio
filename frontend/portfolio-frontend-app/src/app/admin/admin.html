@@ -1,0 +1,54 @@
+<section class="admin-login-section">
+
+    <div class="admin-login-bg-glow"></div>
+    <div class="container-fluid admin-login-container">
+
+        <div class="admin-login-card">
+            <!-- title -->
+            <div class="admin-login-header">
+                <p class="admin-login-eyebrow">Admin Access</p>
+                <h2 class="admin-pg-title">Hello Beautiful</h2>
+                <h2 class="admin-pg-title">Checking In?</h2>
+                <!-- <p>Enter your credentials to manage portfolio content.</p> -->
+            </div>
+
+            <!-- login card -->
+            <form class="admin-login-form" (submit)="onLogin($event)">
+                <div class="admin-form-field">
+                    <label for="Email">Email</label>
+
+                    <div class="admin-input-wrapper">
+                        <i class="bi bi-person"></i>
+                        <input
+                            type="text"
+                            id="email"
+                            placeholder="Enter email"
+                            autocomplete="email"
+                            [formField]="loginForm.email"
+                        >
+                    </div>
+                </div>
+            
+
+                <div class="admin-form-field">
+                    <label for="password">Password</label>
+
+                    <div class="admin-input-wrapper">
+                        <i class="bi bi-lock"></i>
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter password"
+                            autocomplete="current-password"
+                            [formField]="loginForm.password"
+                        >
+                    </div>
+                </div>
+                <button class="admin-login-btn" type="submit">
+                    Login
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>

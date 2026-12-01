@@ -1,0 +1,171 @@
+@if (checkProjectsLoaded())
+{
+    <!-- <app-project-detail [projectDetailInfo] = "getSelectedProject"></app-project-detail> -->
+    <section id="projects" class="projects-page-section">
+
+        <div class="container-fluid projects-page-container">
+
+            <!-- page title -->
+            <div class="row align-items-center justify-content-between projects-title-row">
+                <div class="col-12 col-lg-6 projects-title-col">
+                    <div class="projects-page-title">
+                        <!-- <p>Projects</p> -->
+                        <h2>Projects Portfoilo</h2>
+                    </div>
+
+                    <p class="projects-page-description">
+                        I'm excite to share with you a collection of my work!. From simple projects to real work AI solutions,...
+                    </p>  
+                </div>
+
+                <!-- title image -->
+                <!-- <div class="col-12 col-lg-6 projects-title-image-col">
+                    <img [src]="headerImage" alt="proj glowing arc" class="projects-title-img">               
+                </div> -->
+
+                <div class="filter-row">
+                    <form class="projects-filter-form" (submit)="onSearch($event)">
+                        <div class="search-bar-field">
+                            <i class="bi bi-search"></i>
+                            <input type="text" id="search-bar" placeholder="Search by project name, technology, or role" [formField]="searchForm.searchText">
+                        </div>
+
+                        <div class="filter-field">
+                            <!-- <button class="pf-btn pf-btn-ghost" type="button" [class.active]="isFilterActive(0)" (click)="updateFilterToggle(0)">All</button>
+                            <button class="pf-btn pf-btn-ghost" type="button" [class.active]="isFilterActive(1)" (click)="updateFilterToggle(1)">Full Stack Apps</button>
+                            <button class="pf-btn pf-btn-ghost" type="button" [class.active]="isFilterActive(2)" (click)="updateFilterToggle(2)">AI Projects</button>
+                            -->
+                            <button class="pf-btn pf-btn-ghost" type="button" [class.active]="isFilterActive(0)" (click)="updateFilterToggle(0)">All</button>
+
+                            @for (category of projectCategories; track $index) 
+                            {
+                                <button class="pf-btn pf-btn-ghost" type="button" [class.active]="isFilterActive($index+1)" (click)="updateFilterToggle($index+1)">{{category}}</button>
+                            }
+                        </div>
+                    </form>
+
+                </div>
+
+                <div class="projects-display-row">
+                    <p class="project-display-text">
+                        <span>•</span> Showing {{ getFilteredProjects.length }} projects 
+                    </p>
+
+                    <!-- <div class="projects-sort-box">
+                        <label for="projectSort">Sort by:</label>
+
+                        <select id="projectSort" name="projectSort">
+                            <option value="latest">Latest</option>
+                            <option value="oldest">Oldest</option>
+                            <option value="az">A-Z</option>
+                        </select>
+                    </div> -->
+                </div>
+
+                <div class="projects-gallery-grid">
+
+                    @for (project of getFilteredProjects; track project.id)
+                    {
+                        <!-- project card -->
+                        <div class="project-card">
+                            <div class="project-img">
+                                <!-- <img [src]="project.imageFileInfo.path" [alt]="project.name"> -->
+                                <img [src]="project.imageFileInfo?.path || 'assets/JSoftware_default_coming_soon.png'"
+                                     [alt]="project.name">
+                                <p class="project-catagory">
+                                    {{ project.category }}
+                                </p>
+                            </div>
+
+                            <div class="card-content">
+                                <h6>{{project.name}}</h6>
+                                <p>{{project.shortDescription}}</p>
+
+                                <div class="project-skills-container">
+                                    @for (skillTag of project.skills; track $index) 
+                                    {
+                                        <span class="project-skill-tag">{{ skillTag }}</span>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="project-btn-row">
+                                @if(project.liveDemoPath !== "")
+                                {
+                                    <a class="project-action-link project-live-link"
+                                    routerLink="/project/{{project.category}}/{{project.id}}"
+                                    fragment="live-demo"
+                                    >
+                                        Live Demo
+                                        <!-- <i class="bi bi-box-arrow-up-right"></i> -->
+                                    </a>
+                                }
+
+                                <a class="project-action-link"
+                                [href]="project.githubUrl || '#'"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >
+                                    GitHub
+                                    <i class="bi bi-github"></i>
+                                </a>
+
+                                <!-- <a class="project-action-link"
+                                [href]="'#'"
+                                >
+                                    Case Study
+                                    <i class="bi bi-arrow-right"></i>
+
+                                </a> -->
+                                <button id="detail-page-btn" class="project-action-link" type="button" (click)="onProjectSelection(project)" routerLink="/project/{{project.category}}/{{project.id}}">
+                                    Details
+                                    <i class="bi bi-arrow-right"></i>
+                                </button>
+
+                                @if(canEdit())
+                                {
+                                    <button id="detail-page-btn" class="project-action-link" type="button" (click)="onProjectEdit(project.id)" routerLink="/project/{{project.category}}/{{project.id}}">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                }
+                                
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- pagination -->
+                <div class="projects-pagination">
+                    <nav aria-label="projects page navigation">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item">
+                                <a class="page-link" href="#" aria-label="Previous">
+                                    <span aria-hidden="true">&laquo;</span>
+                                </a>
+                            </li>
+                            
+                            <li class="page-item"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            
+                            <li class="page-item">
+                                <a class="page-link" href="#" aria-label="Next">
+                                    <span aria-hidden="true">&raquo;</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+@else 
+{
+    <p class="projects-loading-text" aria-label="Loading projects">
+        <span>L</span><span>o</span><span>a</span><span>d</span><span>i</span><span>n</span><span>g</span>
+        &nbsp;
+        <span>P</span><span>r</span><span>o</span><span>j</span><span>e</span><span>c</span><span>t</span><span>s</span>
+        <span>.</span><span>.</span><span>.</span>
+    </p>
+}

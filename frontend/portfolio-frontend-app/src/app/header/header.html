@@ -1,0 +1,161 @@
+<nav class="navbar navbar-expand-lg portfolio-navbar">
+  <div class="container-fluid portfolio-nav-container">
+
+    <!-- Logo -->
+    <a class="navbar-brand portfolio-brand" href="#" aria-label="Josette Rivera Home">
+      <img
+        class="portfolio-logo"
+        [src]="logo"
+        alt="JR logo"
+      />
+    </a>
+
+    <!-- Mobile Toggle Button -->
+    <button
+      class="navbar-toggler portfolio-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#portfolioNavbar"
+      aria-controls="portfolioNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible Nav Content -->
+    <div class="collapse navbar-collapse portfolio-nav-collapse" id="portfolioNavbar">
+
+      <!-- Center Nav Links -->
+      <ul class="navbar-nav mx-auto my-2 my-lg-0 portfolio-nav-links">
+        <li class="nav-item">
+          <a class="nav-link portfolio-nav-link active" aria-current="page" href="#home">
+            Home
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link portfolio-nav-link" href="#about">
+            About
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link portfolio-nav-link" href="#skills">
+            Skills
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link portfolio-nav-link" href="#experience">
+            Experience
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link portfolio-nav-link" href="/projects">
+            Projects
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link portfolio-nav-link" href="#process">
+            Process
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link portfolio-nav-link" href="#contact">
+            Contact
+          </a>
+        </li>
+
+        @if(canEditField)
+        {
+          <li class="nav-item">
+            <div class="dropdown">
+              <button class="nav-link portfolio-nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Edit
+              </button>
+              <ul class="dropdown-menu dropdown-menu-dark">
+                <li><a class="dropdown-item" (click)="onEdit('personal')">Personal Info</a></li>
+                <li><a class="dropdown-item" href="#experience">Experience</a></li>
+                <li><a class="dropdown-item" (click)="onEdit('projects')">Projects</a></li>
+
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item">
+            <div class="dropdown">
+              <button class="nav-link portfolio-nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Add
+              </button>
+              <ul class="dropdown-menu dropdown-menu-dark">
+                <li><a class="dropdown-item" (click)="onAdd('job')">Job</a></li>
+                <li><a class="dropdown-item" (click)="onAdd('learning')">Course</a></li>
+                <li><a class="dropdown-item" (click)="onAdd('projects')">Project</a></li>
+              </ul>
+            </div>
+          </li>
+        }
+      </ul>
+
+      <!-- Right Side Actions -->
+      <div class="portfolio-nav-actions">
+
+        <a
+          class="portfolio-social-link"
+          href="https://www.linkedin.com/in/josette-rivera/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+        >
+          <i class="bi bi-linkedin"></i>
+        </a>
+
+        <a
+          class="portfolio-social-link"
+          href="https://github.com/jrivera98"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+        >
+          <i class="bi bi-github"></i>
+        </a>
+
+        <a
+          class="portfolio-social-link"
+          href="mailto:josetterivera17@gmail.com"
+          aria-label="Email"
+        >
+          <i class="bi bi-envelope-fill"></i>
+        </a>
+
+        <a
+          class="portfolio-resume-btn"
+          href="assets/resume/Josette_Rivera_Resume_2026.pdf"
+          download
+        >
+          Resume
+          <i class="bi bi-download"></i>
+        </a>
+
+      </div>
+
+      @if(canEditField)
+      {
+        <div class="dropdown">
+          <button class="nav-link portfolio-nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-dark">
+            <li><a class="dropdown-item" href="#">Account</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" (click)="onLogout()">Logout</a></li>
+          </ul>
+        </div>
+      }
+
+    </div>
+  </div>
+</nav>

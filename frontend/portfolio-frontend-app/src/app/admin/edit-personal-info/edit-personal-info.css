@@ -1,0 +1,596 @@
+/* =========================================================
+   Admin edit personal info page
+   File: edit-peronal-info.css
+   Theme: Midnight Neon
+   ========================================================= */
+
+
+/* =========================================================
+  Loading screen
+   ========================================================= */
+
+.info-loading-text {
+  width: 100%;
+  min-height: 18rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--pf-text-primary);
+  text-shadow: 0 0 18px rgba(59, 130, 246, 0.45);
+}
+
+.info-loading-text span {
+  display: inline-block;
+  animation: loadingLetterWave 1.4s ease-in-out infinite;
+}
+
+.info-loading-text span:nth-child(1) { animation-delay: 0s; }
+.info-loading-text span:nth-child(2) { animation-delay: 0.05s; }
+.info-loading-text span:nth-child(3) { animation-delay: 0.1s; }
+.info-loading-text span:nth-child(4) { animation-delay: 0.15s; }
+.info-loading-text span:nth-child(5) { animation-delay: 0.2s; }
+.info-loading-text span:nth-child(6) { animation-delay: 0.25s; }
+.info-loading-text span:nth-child(7) { animation-delay: 0.3s; }
+.info-loading-text span:nth-child(8) { animation-delay: 0.35s; }
+.info-loading-text span:nth-child(9) { animation-delay: 0.4s; }
+.info-loading-text span:nth-child(10) { animation-delay: 0.45s; }
+.info-loading-text span:nth-child(11) { animation-delay: 0.5s; }
+.info-loading-text span:nth-child(12) { animation-delay: 0.55s; }
+.info-loading-text span:nth-child(13) { animation-delay: 0.6s; }
+.info-loading-text span:nth-child(14) { animation-delay: 0.65s; }
+.info-loading-text span:nth-child(15) { animation-delay: 0.7s; }
+.info-loading-text span:nth-child(16) { animation-delay: 0.75s; }
+.info-loading-text span:nth-child(17) { animation-delay: 0.8s; }
+.info-loading-text span:nth-child(18) { animation-delay: 0.85s; }
+
+@keyframes loadingLetterWave {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+
+  35% {
+    transform: translateY(-0.45rem);
+    opacity: 1;
+  }
+
+  70% {
+    transform: translateY(0.12rem);
+    opacity: 0.85;
+  }
+}
+
+
+/* ---------------------------------------------
+   Edit Personal Information Page
+--------------------------------------------- */
+
+.edit-personal-info-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 2rem;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.13), transparent 28rem),
+    radial-gradient(circle at 85% 30%, rgba(124, 58, 237, 0.14), transparent 30rem),
+    radial-gradient(circle at 50% 100%, rgba(236, 72, 153, 0.08), transparent 26rem),
+    var(--pf-bg-primary);
+  color: var(--pf-text-primary);
+}
+
+.edit-personal-info-container {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+}
+
+/* ---------------------------------------------
+   Header
+--------------------------------------------- */
+
+.edit-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.edit-page-eyebrow {
+  margin: 0 0 0.45rem;
+  font-family: var(--pf-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pf-electric-blue);
+}
+
+.edit-page-header h1 {
+  margin: 0 0 0.55rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 850;
+  color: var(--pf-text-primary);
+  text-shadow: 0 0 22px rgba(59, 130, 246, 0.28);
+}
+
+.edit-page-header p:last-child {
+  margin: 0;
+  max-width: 42rem;
+  color: var(--pf-text-secondary);
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------
+   Form Layout
+--------------------------------------------- */
+
+.edit-personal-info-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.edit-form-card {
+  padding: 1.35rem;
+  border-radius: 1.25rem;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.025)),
+    rgba(17, 24, 39, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 1rem 2.5rem rgba(0, 0, 0, 0.34),
+    0 0 1.8rem rgba(59, 130, 246, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.edit-form-card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--pf-text-primary);
+}
+
+.edit-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.edit-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.edit-form-field.full-width {
+  margin-top: 1rem;
+}
+
+.edit-form-field label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--pf-text-secondary);
+}
+
+/* ---------------------------------------------
+   Inputs
+--------------------------------------------- */
+
+.edit-form-field input,
+.edit-form-field textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  outline: none;
+  border-radius: 0.85rem;
+  padding: 0.8rem 0.9rem;
+  background: rgba(6, 8, 22, 0.74);
+  color: var(--pf-text-primary);
+  font-family: inherit;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  box-shadow:
+    inset 0 0 0.8rem rgba(0, 0, 0, 0.18),
+    0 0 1rem rgba(59, 130, 246, 0.04);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.edit-form-field textarea {
+  resize: vertical;
+  min-height: 4.5rem;
+}
+
+.edit-form-field input:focus,
+.edit-form-field textarea:focus {
+  border-color: rgba(59, 130, 246, 0.65);
+  background: rgba(11, 16, 32, 0.94);
+  box-shadow:
+    0 0 0 0.2rem rgba(59, 130, 246, 0.11),
+    0 0 1.4rem rgba(59, 130, 246, 0.18);
+}
+
+/* ---------------------------------------------
+   Array Sections
+--------------------------------------------- */
+
+.edit-array-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.edit-array-list.compact {
+  gap: 0.85rem;
+}
+
+.edit-array-item {
+  padding: 1rem;
+  border-radius: 1rem;
+  background: rgba(6, 8, 22, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+}
+
+.edit-array-item h3 {
+  margin: 0 0 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--pf-electric-blue);
+}
+
+.edit-nested-list {
+  margin-top: 1rem;
+  padding: 0.95rem;
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.edit-nested-title {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pf-neon-violet);
+}
+
+
+/* ---------------------------------------------
+   Array Section Headers
+--------------------------------------------- */
+
+.edit-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.edit-card-header h2 {
+  margin: 0;
+}
+
+.edit-nested-header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.1rem;
+}
+
+.edit-nested-header .edit-nested-title {
+  grid-column: auto;
+  margin: 0;
+}
+
+/* ---------------------------------------------
+   Array Add Buttons
+--------------------------------------------- */
+
+.edit-array-add-btn {
+  min-height: 2.35rem;
+  padding: 0 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  flex: 0 0 auto;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.07),
+      rgba(255, 255, 255, 0.025)
+    ),
+    rgba(17, 24, 39, 0.82);
+  color: var(--pf-text-primary);
+  box-shadow:
+    0 0.75rem 1.6rem rgba(0, 0, 0, 0.28),
+    0 0 1.1rem rgba(59, 130, 246, 0.14);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.edit-array-add-btn:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+  border-color: rgba(124, 58, 237, 0.65);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(59, 130, 246, 0.18),
+      rgba(124, 58, 237, 0.16)
+    ),
+    rgba(17, 24, 39, 0.95);
+  box-shadow:
+    0 0.95rem 2rem rgba(0, 0, 0, 0.36),
+    0 0 1.6rem rgba(124, 58, 237, 0.24);
+}
+
+.edit-array-add-btn:active {
+  transform: translateY(0);
+}
+
+.edit-array-add-btn:focus-visible {
+  outline: none;
+  border-color: rgba(59, 130, 246, 0.85);
+  box-shadow:
+    0 0 0 0.2rem rgba(59, 130, 246, 0.13),
+    0 0 1.6rem rgba(124, 58, 237, 0.24);
+}
+
+.edit-array-add-btn i {
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+/* ---------------------------------------------
+   Removable Skills and Fun Facts
+--------------------------------------------- */
+
+.edit-removable-field {
+  min-width: 0;
+  padding: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 0.9rem;
+  background: rgba(6, 8, 22, 0.32);
+  box-sizing: border-box;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.edit-removable-field:focus-within {
+  border-color: rgba(59, 130, 246, 0.24);
+  background: rgba(6, 8, 22, 0.5);
+  box-shadow:
+    inset 0 0 1rem rgba(0, 0, 0, 0.14),
+    0 0 1rem rgba(59, 130, 246, 0.07);
+}
+
+.edit-removable-field-header {
+  width: 100%;
+  min-height: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.edit-removable-field-header label {
+  margin: 0;
+}
+
+/* ---------------------------------------------
+   Array Remove Buttons
+--------------------------------------------- */
+
+.edit-array-remove-btn {
+  width: 1.85rem;
+  height: 1.85rem;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(236, 72, 153, 0.22);
+  border-radius: 50%;
+  background: rgba(236, 72, 153, 0.05);
+  color: var(--pf-text-muted);
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.edit-array-remove-btn:hover {
+  color: #ffffff;
+  transform: scale(1.06);
+  border-color: rgba(236, 72, 153, 0.62);
+  background: rgba(236, 72, 153, 0.16);
+  box-shadow:
+    0 0 0 0.18rem rgba(236, 72, 153, 0.08),
+    0 0 1.1rem rgba(236, 72, 153, 0.24);
+}
+
+.edit-array-remove-btn:active {
+  transform: scale(0.96);
+}
+
+.edit-array-remove-btn:focus-visible {
+  outline: none;
+  color: #ffffff;
+  border-color: var(--pf-magenta);
+  box-shadow:
+    0 0 0 0.2rem rgba(236, 72, 153, 0.13),
+    0 0 1rem rgba(236, 72, 153, 0.2);
+}
+
+.edit-array-remove-btn i {
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+/* ---------------------------------------------
+   Validation
+--------------------------------------------- */
+
+.edit-field-error {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--pf-magenta);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-shadow: 0 0 12px rgba(236, 72, 153, 0.22);
+}
+
+/* ---------------------------------------------
+   Buttons
+--------------------------------------------- */
+
+.edit-cancel-top-btn,
+.edit-secondary-btn,
+.edit-primary-btn {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    filter 0.2s ease;
+}
+
+.edit-cancel-top-btn,
+.edit-secondary-btn {
+  color: var(--pf-text-primary);
+  background: rgba(17, 24, 39, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.edit-cancel-top-btn:hover,
+.edit-secondary-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(236, 72, 153, 0.45);
+  background: rgba(236, 72, 153, 0.08);
+  box-shadow: 0 0 1.2rem rgba(236, 72, 153, 0.16);
+}
+
+.edit-primary-btn {
+  color: #ffffff;
+  border: none;
+  background:
+    linear-gradient(135deg, var(--pf-electric-blue), var(--pf-neon-violet), var(--pf-magenta));
+  box-shadow:
+    0 0.9rem 2rem rgba(0, 0, 0, 0.34),
+    0 0 1.5rem rgba(59, 130, 246, 0.28);
+}
+
+.edit-primary-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow:
+    0 1.1rem 2.4rem rgba(0, 0, 0, 0.4),
+    0 0 2rem rgba(59, 130, 246, 0.38);
+}
+
+.edit-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.85rem;
+  padding: 0.75rem 0 0.5rem;
+}
+
+/* ---------------------------------------------
+   Loading
+--------------------------------------------- */
+
+.edit-loading-text {
+  min-height: 18rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pf-text-secondary);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* ---------------------------------------------
+   Responsive
+--------------------------------------------- */
+
+@media (max-width: 768px) {
+  .edit-card-header,
+  .edit-nested-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .edit-array-add-btn {
+    width: 100%;
+  }
+
+  .edit-personal-info-page {
+    padding: 1.25rem;
+  }
+
+  .edit-page-header {
+    flex-direction: column;
+  }
+
+  .edit-cancel-top-btn {
+    align-self: flex-start;
+  }
+
+  .edit-form-grid,
+  .edit-nested-list {
+    grid-template-columns: 1fr;
+  }
+
+  .edit-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .edit-secondary-btn,
+  .edit-primary-btn {
+    width: 100%;
+  }
+}

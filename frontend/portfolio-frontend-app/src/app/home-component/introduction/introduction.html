@@ -1,0 +1,66 @@
+<section id="home" class="introduction-section">
+  <div class="container-fluid introduction-container">
+    <div class="row align-items-center justify-content-between introduction-row">
+
+      <!-- intro text -->
+      <div class="col-12 col-lg-6 introduction-content">
+        <p class="intro-greeting">{{introInfoText.greeting}}</p>
+
+        <h1 class="intro-name">
+          {{ introInfoText.firstName }}<br />
+          {{ introInfoText.lastName }}
+        </h1>
+
+        <h3 class="intro-role">{{ introInfoText.desiredRole }}</h3>
+
+        <p class="intro-tagline">{{ introInfoText.tagline }}</p>
+
+        <div class="intro-actions">
+         <a
+            class="pf-btn pf-btn-primary intro-btn"
+            href="/projects"
+            aria-label="View my project work"
+          >
+            View my Work
+            <i class="bi bi-arrow-right"></i>
+          </a>
+
+          <a
+            class="pf-btn pf-btn-secondary intro-btn"
+            href="assets/resume/Josette_Rivera_Resume_2026.pdf"
+            download
+            aria-label="Download Josette Rivera resume"
+          >
+            Download Resume
+            <i class="bi bi-download"></i>
+          </a>
+
+          <a
+            class="pf-btn pf-btn-secondary intro-btn"
+            href="#contact"
+            aria-label="Go to contact section"
+          >
+            Contact me
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+
+        <a class="intro-scroll"
+          href="#about"
+          aria-label="Scroll to About section">
+          <span>Scroll Down</span>
+          <i class="bi bi-chevron-down"></i>
+        </a>
+      </div>
+
+      <!-- image -->
+      <div class="col-12 col-lg-6 introduction-visual">
+        <img
+          class="intro-visual-img"
+          [src]="introInfoText.introImgPath"
+          alt="AI neural network glow illustration"
+        />
+      </div>
+    </div>
+  </div>
+</section>

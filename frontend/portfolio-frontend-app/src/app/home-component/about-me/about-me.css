@@ -1,0 +1,427 @@
+/* =========================================================
+   ABOUT ME SECTION
+   File: about-me.css
+   ========================================================= */
+
+.about-me-section {
+  position: relative;
+  overflow: hidden;
+  padding: 7rem 0;
+  background:
+    radial-gradient(circle at 82% 30%, rgba(124, 58, 237, 0.11), transparent 28rem),
+    radial-gradient(circle at 15% 70%, rgba(59, 130, 246, 0.06), transparent 24rem),
+    var(--pf-bg-primary);
+}
+
+/* Soft section divider glow */
+.about-me-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(92%, var(--pf-container-max-width));
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(59, 130, 246, 0.18),
+    rgba(124, 58, 237, 0.18),
+    transparent
+  );
+}
+
+.about-me-container {
+  width: min(100%, var(--pf-container-max-width));
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.about-me-row {
+  row-gap: 3rem;
+}
+
+/* =========================================================
+   LEFT TEXT CONTENT
+   ========================================================= */
+
+.about-me-content {
+  max-width: 620px;
+}
+
+.about-me-eyebrow {
+  margin-bottom: 0.85rem;
+  font-family: var(--pf-font-google);
+  font-size: 0.78rem;
+  color: var(--pf-neon-violet);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.about-me-title {
+  max-width: 560px;
+  margin-bottom: 1.35rem;
+  color: var(--pf-text-primary);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 760;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+
+.about-me-title::first-line {
+  color: var(--pf-text-primary);
+}
+
+.about-me-text {
+  max-width: 590px;
+  margin-bottom: 0;
+  color: var(--pf-text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.85;
+}
+
+/* Optional: style highlighted text if you later wrap words in spans */
+.about-me-text strong,
+.about-me-text span {
+  color: var(--pf-terminal-blue);
+  font-weight: 600;
+}
+
+/* =========================================================
+   RIGHT FEATURE GRID
+   ========================================================= */
+
+.about-me-features {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.about-me-feat-grid {
+  width: 100%;
+  max-width: 560px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* Individual feature card */
+.feat-section {
+  min-height: 148px;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.15rem;
+  border-radius: var(--pf-radius-lg);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.045),
+      rgba(255, 255, 255, 0.022)
+    );
+  box-shadow: var(--pf-shadow-card);
+  transition:
+    transform var(--pf-transition-base),
+    background var(--pf-transition-base),
+    box-shadow var(--pf-transition-base);
+}
+
+.feat-section:hover {
+  transform: translateY(-4px);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.065),
+      rgba(255, 255, 255, 0.032)
+    );
+  box-shadow:
+    var(--pf-shadow-card),
+    0 0 34px rgba(124, 58, 237, 0.14);
+}
+
+/* Icon square */
+.feat-visual {
+  flex: 0 0 auto;
+  width: 2.8rem;
+  height: 2.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--pf-radius-md);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(59, 130, 246, 0.12),
+      rgba(124, 58, 237, 0.16),
+      rgba(236, 72, 153, 0.1)
+    );
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 0 22px rgba(124, 58, 237, 0.16);
+}
+
+.feat-visual i {
+  font-size: 1.25rem;
+  line-height: 1;
+  background: var(--pf-gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Feature text */
+.feat-content {
+  text-align: left;
+}
+
+.feature-content h6 {
+  margin-bottom: 0.4rem;
+  color: var(--pf-text-primary);
+  font-size: 0.98rem;
+  font-weight: bold;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+
+}
+
+.feature-content p {
+  margin-bottom: 0;
+  color: var(--pf-text-muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 991.98px) {
+  .about-me-section {
+    padding: 5.5rem 0;
+  }
+
+  .about-me-content {
+    max-width: 760px;
+  }
+
+  .about-me-features {
+    justify-content: flex-start;
+  }
+
+  .about-me-feat-grid {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .about-me-container {
+    padding: 0 1rem;
+  }
+
+  .about-me-section {
+    padding: 4.5rem 0;
+  }
+
+  .about-me-feat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feat-section {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 430px) {
+  .feat-section {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .feat-visual {
+    width: 2.65rem;
+    height: 2.65rem;
+  }
+}
+
+/* =========================================================
+   METRICS SECTION
+   Added inside About Me area
+   ========================================================= */
+
+.metrics-section {
+  position: relative;
+  padding: 3.5rem 0;
+  background:
+    radial-gradient(circle at 12% 40%, rgba(59, 130, 246, 0.06), transparent 22rem),
+    radial-gradient(circle at 82% 50%, rgba(124, 58, 237, 0.08), transparent 24rem),
+    var(--pf-bg-primary);
+}
+
+/* Top and bottom divider lines like the mockup */
+.metrics-section::before,
+.metrics-section::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: min(100%, var(--pf-container-max-width));
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.07),
+    transparent
+  );
+}
+
+.metrics-section::before {
+  top: 0;
+}
+
+.metrics-section::after {
+  bottom: 0;
+}
+
+.metrics-container {
+  width: min(100%, var(--pf-container-max-width));
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Small label above metrics */
+.metrics-eyebrow {
+  margin-bottom: 2rem;
+  font-family: var(--pf-font-google);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pf-neon-violet);
+}
+
+/* Horizontal layout */
+.metrics-row {
+  row-gap: 2rem;
+}
+
+/* Each metric column */
+.metrics-item-col {
+  position: relative;
+}
+
+/* Vertical divider between desktop items */
+.metrics-item-col:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 1px;
+  height: 3.75rem;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+}
+
+/* Individual metric item */
+.metrics-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 5rem;
+}
+
+/* Icon */
+.metrics-visual {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.metrics-visual i {
+  font-size: 2rem;
+  line-height: 1;
+  background: var(--pf-gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 0 10px rgba(59, 130, 246, 0.3))
+    drop-shadow(0 0 14px rgba(124, 58, 237, 0.22));
+}
+
+/* Text */
+.metrics-content {
+  text-align: left;
+}
+
+.metrics-content h4 {
+  margin-bottom: 0.2rem;
+  color: var(--pf-text-primary);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 720;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.metrics-content p {
+  margin-bottom: 0;
+  color: var(--pf-text-muted);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 991.98px) {
+  .metrics-section {
+    padding: 3rem 0;
+  }
+
+  .metrics-item-col:nth-child(2)::after {
+    display: none;
+  }
+
+  .metrics-item {
+    justify-content: flex-start;
+    padding-left: 0.5rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .metrics-container {
+    padding: 0 1rem;
+  }
+
+  .metrics-eyebrow {
+    margin-bottom: 1.5rem;
+  }
+
+  .metrics-item-col::after {
+    display: none;
+  }
+
+  .metrics-row {
+    row-gap: 1.25rem;
+  }
+
+  .metrics-item {
+    justify-content: flex-start;
+    min-height: 4.5rem;
+    padding: 0.25rem 0;
+  }
+
+  .metrics-visual i {
+    font-size: 1.75rem;
+  }
+
+  .metrics-content h4 {
+    font-size: 2rem;
+  }
+}

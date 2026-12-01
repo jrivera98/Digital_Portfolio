@@ -1,0 +1,379 @@
+/* =========================================================
+   HEADER / NAVBAR STYLES
+   File: header.css
+   ========================================================= */
+
+/* -----------------------------
+   Main Navbar Wrapper
+----------------------------- */
+
+.portfolio-navbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--pf-z-header);
+  width: 100%;
+  min-height: 76px;
+  padding: 0.85rem 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(6, 8, 22, 0.92) 0%,
+      rgba(6, 8, 22, 0.78) 100%
+    );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
+}
+
+/* Optional very subtle bottom glow line */
+.portfolio-navbar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(92%, var(--pf-container-max-width));
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(59, 130, 246, 0.28),
+    rgba(124, 58, 237, 0.24),
+    transparent
+  );
+  pointer-events: none;
+}
+
+
+/* -----------------------------
+   Container
+----------------------------- */
+
+.portfolio-nav-container {
+  width: min(100%, var(--pf-container-max-width));
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+
+/* -----------------------------
+   Logo / Brand
+----------------------------- */
+
+.portfolio-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  
+}
+
+.portfolio-logo {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 10px rgba(59, 130, 246, 0.32))
+    drop-shadow(0 0 18px rgba(124, 58, 237, 0.2));
+  transition:
+    transform var(--pf-transition-base),
+    filter var(--pf-transition-base);
+}
+
+.portfolio-brand:hover .portfolio-logo {
+  transform: translateY(-1px) scale(1.04);
+  filter:
+    drop-shadow(0 0 14px rgba(59, 130, 246, 0.45))
+    drop-shadow(0 0 24px rgba(124, 58, 237, 0.28));
+}
+
+
+/* -----------------------------
+   Bootstrap Collapse Area
+----------------------------- */
+
+.portfolio-nav-collapse {
+  align-items: center;
+}
+
+
+/* -----------------------------
+   Center Navigation Links
+----------------------------- */
+
+.portfolio-nav-links {
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.portfolio-nav-link {
+  position: relative;
+  padding: 0.55rem 0.85rem !important;
+  border-radius: var(--pf-radius-pill);
+  color: var(--pf-text-secondary) !important;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition:
+    color var(--pf-transition-base),
+    background var(--pf-transition-base),
+    transform var(--pf-transition-fast);
+}
+
+.portfolio-nav-link:hover {
+  color: var(--pf-text-primary) !important;
+  background: var(--pf-hover-violet-surface);
+  transform: translateY(-1px);
+}
+
+.portfolio-nav-link.active {
+  color: var(--pf-text-primary) !important;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Small gradient indicator under active link */
+.portfolio-nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.22rem;
+  width: 34%;
+  height: 2px;
+  transform: translateX(-50%);
+  border-radius: var(--pf-radius-pill);
+  background: var(--pf-gradient-brand);
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.35);
+}
+
+
+/* -----------------------------
+   Right Side Actions
+----------------------------- */
+
+.portfolio-nav-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+.portfolio-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.45rem;
+  height: 2.45rem;
+  border-radius: var(--pf-radius-pill);
+  color: var(--pf-text-muted);
+  background: rgba(255, 255, 255, 0.025);
+  transition:
+    color var(--pf-transition-base),
+    background var(--pf-transition-base),
+    transform var(--pf-transition-fast),
+    box-shadow var(--pf-transition-base);
+}
+
+.portfolio-social-link i {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.portfolio-social-link:hover {
+  color: var(--pf-text-primary);
+  background: var(--pf-hover-violet-surface);
+  transform: translateY(-2px);
+  box-shadow: 0 0 22px rgba(124, 58, 237, 0.16);
+}
+
+
+/* -----------------------------
+   Resume Button
+----------------------------- */
+
+.portfolio-resume-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.45rem;
+  padding: 0.72rem 1rem;
+  border-radius: var(--pf-radius-pill);
+  color: white;
+  font-size: 0.86rem;
+  font-weight: 650;
+  line-height: 1;
+  background: var(--pf-gradient-brand);
+  box-shadow: 0 0 22px rgba(59, 130, 246, 0.22);
+  transition:
+    transform var(--pf-transition-fast),
+    box-shadow var(--pf-transition-base),
+    filter var(--pf-transition-base);
+}
+
+.portfolio-resume-btn i {
+  font-size: 0.95rem;
+}
+
+.portfolio-resume-btn:hover {
+  color: white;
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow:
+    0 0 28px rgba(59, 130, 246, 0.34),
+    0 0 44px rgba(124, 58, 237, 0.24);
+}
+
+
+/* -----------------------------
+   Bootstrap Toggler Override
+----------------------------- */
+
+.portfolio-toggler {
+  border: 1px solid var(--pf-border-subtle);
+  border-radius: var(--pf-radius-sm);
+  padding: 0.45rem 0.65rem;
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: none;
+}
+
+.portfolio-toggler:focus {
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+/* Makes Bootstrap hamburger visible on dark background */
+.portfolio-toggler .navbar-toggler-icon {
+  filter: invert(1) grayscale(1) brightness(1.8);
+}
+
+
+/* =========================================================
+   RESPONSIVE STYLES
+   ========================================================= */
+
+
+/* -----------------------------
+   Large Tablet / Small Laptop
+----------------------------- */
+
+@media (max-width: 1100px) {
+  .portfolio-nav-container {
+    padding: 0 1.25rem;
+  }
+
+  .portfolio-nav-link {
+    padding: 0.5rem 0.65rem !important;
+    font-size: 0.88rem;
+  }
+
+  .portfolio-nav-actions {
+    gap: 0.45rem;
+  }
+
+  .portfolio-social-link {
+    width: 2.3rem;
+    height: 2.3rem;
+  }
+
+  .portfolio-resume-btn {
+    padding: 0.68rem 0.85rem;
+  }
+}
+
+
+/* -----------------------------
+   Bootstrap Mobile / Tablet Collapse
+   This will be replaced later by custom sidebar/offcanvas if desired.
+----------------------------- */
+
+@media (max-width: 991.98px) {
+  .portfolio-navbar {
+    min-height: 68px;
+    padding: 0.7rem 0;
+  }
+
+  .portfolio-logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .portfolio-nav-collapse {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: var(--pf-radius-lg);
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.055),
+        rgba(255, 255, 255, 0.028)
+      );
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: var(--pf-shadow-card);
+  }
+
+  .portfolio-nav-links {
+    width: 100%;
+    align-items: stretch;
+    gap: 0.25rem;
+    margin: 0 !important;
+  }
+
+  .portfolio-nav-link {
+    width: 100%;
+    padding: 0.8rem 1rem !important;
+    border-radius: var(--pf-radius-md);
+  }
+
+  .portfolio-nav-link.active::after {
+    left: 1rem;
+    bottom: 0.45rem;
+    width: 2rem;
+    transform: none;
+  }
+
+  .portfolio-nav-actions {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--pf-border-subtle);
+  }
+
+  .portfolio-resume-btn {
+    min-height: 2.55rem;
+    padding: 0.78rem 1.05rem;
+  }
+}
+
+
+/* -----------------------------
+   Mobile
+----------------------------- */
+
+@media (max-width: 600px) {
+  .portfolio-nav-container {
+    padding: 0 1rem;
+  }
+
+  .portfolio-logo {
+    width: 38px;
+    height: 38px;
+  }
+
+  .portfolio-nav-collapse {
+    padding: 0.85rem;
+  }
+
+  .portfolio-social-link {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  .portfolio-resume-btn {
+    width: 100%;
+    margin-top: 0.25rem;
+  }
+}
