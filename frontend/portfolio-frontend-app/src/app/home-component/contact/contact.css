@@ -1,0 +1,330 @@
+/* ========================================================= 
+   CONTACT SECTION
+   File: contact.css
+   ========================================================= */
+
+.contact-section {
+  position: relative;
+  overflow: hidden;
+  padding: 5rem 0 5.5rem;
+  background:
+    radial-gradient(circle at 18% 38%, rgba(59, 130, 246, 0.06), transparent 24rem),
+    radial-gradient(circle at 78% 42%, rgba(124, 58, 237, 0.09), transparent 28rem),
+    var(--pf-bg-primary);
+}
+
+/* Divider line like the reference sections */
+.contact-section::before,
+.contact-section::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: min(100%, var(--pf-container-max-width));
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.07),
+    transparent
+  );
+}
+
+.contact-section::before {
+  top: 0;
+}
+
+.contact-section::after {
+  bottom: 0;
+}
+
+.contact-container {
+  width: min(100%, var(--pf-container-max-width));
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.contact-row {
+  row-gap: 2.5rem;
+}
+
+/* =========================================================
+   LEFT CONTACT CONTENT
+   ========================================================= */
+
+.contact-col {
+  align-self: flex-start;
+}
+
+.contact-title {
+  margin-bottom: 0.75rem;
+  color: var(--pf-text-primary);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 780;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+
+.contact-title span {
+  background: var(--pf-gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.contact-intro {
+  margin-bottom: 2rem;
+}
+
+.contact-intro p {
+  margin-bottom: 0.18rem;
+  color: var(--pf-text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.contact-intro p:last-child {
+  color: var(--pf-terminal-blue);
+}
+
+/* Contact feature stack */
+.contact-features {
+  display: grid;
+  gap: 1.45rem;
+}
+
+.contact-feat-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.contact-icon {
+  flex: 0 0 auto;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-icon i {
+  font-size: 1.25rem;
+  line-height: 1;
+  background: var(--pf-gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 0 10px rgba(59, 130, 246, 0.28))
+    drop-shadow(0 0 14px rgba(124, 58, 237, 0.2));
+}
+
+.contact-feat-content {
+  min-width: 0;
+}
+
+.contact-feat-title {
+  margin-bottom: 0.15rem;
+  color: var(--pf-neon-violet);
+  font-size: 0.78rem;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.contact-feat-text {
+  margin: 0;
+  color: var(--pf-text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+/* =========================================================
+   RIGHT FORM CARD
+   ========================================================= */
+
+.form-col {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.contact-form-card {
+  width: 100%;
+  max-width: 760px;
+  padding: 1.8rem;
+  border-radius: var(--pf-radius-lg);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.052),
+      rgba(255, 255, 255, 0.026)
+    );
+  box-shadow:
+    var(--pf-shadow-card),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.045);
+}
+
+/* Keeps the form stacked vertically:
+   1. name/email row
+   2. subject row
+   3. message row
+   4. button row
+*/
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+/* Name + email row only */
+.form-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+  grid-column: 1 / -1;
+}
+
+/* Ensures fields outside .form-row stay full width */
+.contact-form > .contact-form-field {
+  grid-column: 1 / -1;
+}
+
+.contact-form-field {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  align-self: start;
+}
+
+.contact-form-field label {
+  margin: 0;
+  color: var(--pf-text-secondary);
+  font-size: 0.76rem;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.contact-form-field input,
+.contact-form-field textarea {
+  width: 100%;
+  color: var(--pf-text-primary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid transparent;
+  border-radius: var(--pf-radius-sm);
+  padding: 0.85rem 0.95rem;
+  outline: none;
+  font-size: 0.84rem;
+  transition:
+    background var(--pf-transition-base),
+    border-color var(--pf-transition-base),
+    box-shadow var(--pf-transition-base);
+}
+
+.contact-form-field textarea {
+  min-height: 6.25rem;
+  resize: vertical;
+}
+
+.contact-form-field input::placeholder,
+.contact-form-field textarea::placeholder {
+  color: rgba(156, 163, 175, 0.68);
+}
+
+.contact-form-field input:focus,
+.contact-form-field textarea:focus {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+/* Validation message */
+.error-list {
+  display: block;
+  margin: 0;
+  padding: 0;
+  color: var(--pf-magenta);
+  font-size: 0.68rem;
+  line-height: 1.25;
+  font-style: italic;
+}
+
+.error-list p {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-style: inherit;
+}
+
+/* Submit button */
+.contact-submit-btn {
+  width: fit-content;
+  min-width: 145px;
+  min-height: 2.65rem;
+  margin-top: 0.25rem;
+  grid-column: 1 / -1;
+}
+
+.contact-submit-btn i {
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 991.98px) {
+  .contact-section {
+    padding: 4.75rem 0 5rem;
+  }
+
+  .form-col {
+    justify-content: flex-start;
+  }
+
+  .contact-form-card {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .contact-container {
+    padding: 0 1rem;
+  }
+
+  .contact-section {
+    padding: 4.25rem 0;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form-card {
+    padding: 1.25rem;
+  }
+
+  .contact-submit-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 430px) {
+  .contact-feat-row {
+    gap: 0.7rem;
+  }
+
+  .contact-title {
+    font-size: clamp(2rem, 10vw, 2.55rem);
+  }
+
+  .contact-form-field input,
+  .contact-form-field textarea {
+    font-size: 0.8rem;
+  }
+}

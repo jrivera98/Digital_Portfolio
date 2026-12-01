@@ -1,0 +1,793 @@
+/* =========================================================
+   GLOBAL STYLES — MIDNIGHT NEON PORTFOLIO
+   Angular Global Stylesheet: src/styles.css
+   
+   Custom reusable classes use the "pf-" prefix.
+   ========================================================= */
+
+/* =========================================================
+   1. THEME VARIABLES
+   ========================================================= */
+
+:root {
+  /* -----------------------------
+     Core Backgrounds
+  ----------------------------- */
+  --pf-bg-primary: #060816;
+  --pf-bg-secondary: #0B1020;
+  --pf-bg-elevated: #111827;
+  --pf-bg-terminal: #0D111C;
+
+  /* -----------------------------
+     Glass Surfaces
+  ----------------------------- */
+  --pf-surface-glass: rgba(255, 255, 255, 0.03);
+  --pf-surface-glass-strong: rgba(255, 255, 255, 0.06);
+
+  /* -----------------------------
+     Accent Colors
+  ----------------------------- */
+  --pf-electric-blue: #3B82F6;
+  --pf-neon-violet: #7C3AED;
+  --pf-magenta: #EC4899;
+  --pf-orange: #F97316;
+
+  /* -----------------------------
+     Text Colors
+  ----------------------------- */
+  --pf-text-primary: #F3F4F6;
+  --pf-text-secondary: #D1D5DB;
+  --pf-text-muted: #9CA3AF;
+
+  /* -----------------------------
+     Border Colors
+  ----------------------------- */
+  --pf-border-subtle: rgba(255, 255, 255, 0.08);
+
+  /* -----------------------------
+     Hover States
+  ----------------------------- */
+  --pf-hover-violet-surface: rgba(124, 58, 237, 0.08);
+  --pf-hover-blue-glow: rgba(59, 130, 246, 0.15);
+
+  /* -----------------------------
+     Glow Colors
+  ----------------------------- */
+  --pf-glow-blue: rgba(59, 130, 246, 0.35);
+  --pf-glow-violet: rgba(124, 58, 237, 0.35);
+  --pf-glow-magenta: rgba(236, 72, 153, 0.25);
+
+  /* -----------------------------
+     Terminal Colors
+  ----------------------------- */
+  --pf-terminal-green: #4ADE80;
+  --pf-terminal-blue: #60A5FA;
+
+  /* -----------------------------
+     Gradients
+  ----------------------------- */
+  --pf-gradient-brand: linear-gradient(
+    135deg,
+    #3B82F6 0%,
+    #7C3AED 50%,
+    #EC4899 100%
+  );
+
+  --pf-gradient-brand-soft: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.9) 0%,
+    rgba(124, 58, 237, 0.9) 50%,
+    rgba(236, 72, 153, 0.9) 100%
+  );
+
+  --pf-gradient-hero-glow: radial-gradient(
+    circle,
+    rgba(59, 130, 246, 0.25) 0%,
+    rgba(124, 58, 237, 0.18) 45%,
+    rgba(236, 72, 153, 0.1) 100%
+  );
+
+  --pf-gradient-section-glow: radial-gradient(
+    circle at center,
+    rgba(124, 58, 237, 0.12) 0%,
+    rgba(59, 130, 246, 0.08) 35%,
+    transparent 70%
+  );
+
+  /* -----------------------------
+     Shadows
+  ----------------------------- */
+  --pf-shadow-soft: 0 20px 60px rgba(0, 0, 0, 0.35);
+  --pf-shadow-card: 0 18px 50px rgba(0, 0, 0, 0.25);
+  --pf-shadow-blue-glow: 0 0 32px var(--pf-glow-blue);
+  --pf-shadow-violet-glow: 0 0 32px var(--pf-glow-violet);
+  --pf-shadow-magenta-glow: 0 0 32px var(--pf-glow-magenta);
+
+  /* -----------------------------
+     Layout
+  ----------------------------- */
+  --pf-container-max-width: 1180px;
+  --pf-section-padding-y: 7rem;
+  --pf-section-padding-x: 1.5rem;
+
+  /* -----------------------------
+     Border Radius
+  ----------------------------- */
+  --pf-radius-sm: 0.5rem;
+  --pf-radius-md: 0.875rem;
+  --pf-radius-lg: 1.25rem;
+  --pf-radius-xl: 1.75rem;
+  --pf-radius-pill: 999px;
+
+  /* -----------------------------
+     Transitions
+  ----------------------------- */
+  --pf-transition-fast: 160ms ease;
+  --pf-transition-base: 260ms ease;
+  --pf-transition-slow: 420ms ease;
+
+  /* -----------------------------
+     Typography
+  ----------------------------- */
+  --pf-font-body: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --pf-font-mono: "JetBrains Mono", "Fira Code", "Courier New", monospace;
+
+  /* -----------------------------
+     Z-Index Scale
+  ----------------------------- */
+  --pf-z-background: -1;
+  --pf-z-default: 1;
+  --pf-z-header: 50;
+  --pf-z-overlay: 100;
+  --pf-z-modal: 200;
+}
+
+
+/* =========================================================
+   2. GLOBAL RESET / BASE
+   Bootstrap-safe: does not override Bootstrap components heavily.
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--pf-bg-primary);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--pf-font-body);
+  background:
+    radial-gradient(circle at top right, rgba(124, 58, 237, 0.12), transparent 34rem),
+    radial-gradient(circle at top left, rgba(59, 130, 246, 0.08), transparent 28rem),
+    var(--pf-bg-primary);
+  color: var(--pf-text-secondary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(124, 58, 237, 0.45);
+  color: var(--pf-text-primary);
+}
+
+
+/* =========================================================
+   3. GLOBAL TYPOGRAPHY
+   These are safe base styles for headings and text.
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--pf-text-primary);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+h1 {
+  font-size: clamp(3.25rem, 8vw, 6.75rem);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 750;
+}
+
+h3 {
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  font-weight: 700;
+}
+
+p {
+  color: var(--pf-text-secondary);
+}
+
+
+/* =========================================================
+   4. PORTFOLIO TYPOGRAPHY UTILITIES
+   ========================================================= */
+
+.pf-text-primary {
+  color: var(--pf-text-primary);
+}
+
+.pf-text-secondary {
+  color: var(--pf-text-secondary);
+}
+
+.pf-text-muted {
+  color: var(--pf-text-muted);
+}
+
+.pf-text-blue {
+  color: var(--pf-electric-blue);
+}
+
+.pf-text-violet {
+  color: var(--pf-neon-violet);
+}
+
+.pf-text-magenta {
+  color: var(--pf-magenta);
+}
+
+.pf-text-gradient {
+  background: var(--pf-gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pf-font-mono {
+  font-family: var(--pf-font-mono);
+}
+
+
+/* =========================================================
+   5. PORTFOLIO LAYOUT HELPERS
+   ========================================================= */
+
+.pf-app-shell {
+  min-height: 100vh;
+  background: var(--pf-bg-primary);
+}
+
+.pf-section {
+  position: relative;
+  padding: var(--pf-section-padding-y) var(--pf-section-padding-x);
+}
+
+.pf-section-full {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.pf-section-container {
+  width: min(100%, var(--pf-container-max-width));
+  margin: 0 auto;
+}
+
+.pf-section-header {
+  max-width: 48rem;
+  margin-bottom: 3rem;
+}
+
+.pf-section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-family: var(--pf-font-mono);
+  font-size: 0.78rem;
+  color: var(--pf-neon-violet);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pf-section-eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: var(--pf-gradient-brand);
+}
+
+.pf-section-title {
+  margin-bottom: 1rem;
+}
+
+.pf-section-description {
+  max-width: 44rem;
+  color: var(--pf-text-secondary);
+  font-size: 1rem;
+}
+
+
+/* =========================================================
+   6. PORTFOLIO SURFACES / CARDS
+   ========================================================= */
+
+.pf-glass-panel,
+.pf-glass-card {
+  background: var(--pf-surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--pf-shadow-card);
+}
+
+.pf-glass-panel {
+  border-radius: var(--pf-radius-xl);
+}
+
+.pf-glass-card {
+  border-radius: var(--pf-radius-lg);
+  transition:
+    transform var(--pf-transition-base),
+    background var(--pf-transition-base),
+    box-shadow var(--pf-transition-base);
+}
+
+.pf-glass-card:hover {
+  transform: translateY(-4px);
+  background: var(--pf-surface-glass-strong);
+  box-shadow:
+    var(--pf-shadow-card),
+    0 0 34px rgba(124, 58, 237, 0.12);
+}
+
+.pf-card-surface {
+  background: var(--pf-bg-elevated);
+  border-radius: var(--pf-radius-lg);
+  box-shadow: var(--pf-shadow-card);
+}
+
+.pf-soft-border {
+  border: 1px solid var(--pf-border-subtle);
+}
+
+.pf-no-border {
+  border: none;
+}
+
+
+/* =========================================================
+   7. PORTFOLIO BUTTONS
+   Bootstrap-safe: does NOT use .btn.
+   ========================================================= */
+
+.pf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.9rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: var(--pf-radius-sm);
+  border: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    transform var(--pf-transition-fast),
+    box-shadow var(--pf-transition-base),
+    background var(--pf-transition-base),
+    color var(--pf-transition-base);
+}
+
+.pf-btn:hover {
+  transform: translateY(-2px);
+}
+
+.pf-btn-primary {
+  color: white;
+  background: var(--pf-gradient-brand);
+  box-shadow: 0 0 24px rgba(59, 130, 246, 0.22);
+}
+
+.pf-btn-primary:hover {
+  color: white;
+  box-shadow:
+    0 0 28px rgba(59, 130, 246, 0.32),
+    0 0 44px rgba(124, 58, 237, 0.24);
+}
+
+.pf-btn-secondary {
+  color: var(--pf-text-primary);
+  background: var(--pf-surface-glass);
+  border: 1px solid var(--pf-border-subtle);
+}
+
+.pf-btn-secondary:hover {
+  color: var(--pf-text-primary);
+  background: var(--pf-hover-violet-surface);
+  box-shadow: 0 0 24px rgba(124, 58, 237, 0.16);
+}
+
+.pf-btn-ghost {
+  color: var(--pf-text-secondary);
+  background: transparent;
+}
+
+.pf-btn-ghost:hover {
+  color: var(--pf-text-primary);
+  background: var(--pf-hover-violet-surface);
+}
+
+.pf-btn-small {
+  min-height: 2.35rem;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.82rem;
+}
+
+.pf-btn-pill {
+  border-radius: var(--pf-radius-pill);
+}
+
+
+/* =========================================================
+   8. PORTFOLIO TAGS / PILLS
+   ========================================================= */
+
+.pf-tag,
+.pf-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  border-radius: var(--pf-radius-pill);
+  font-size: 0.78rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pf-tag {
+  padding: 0.4rem 0.7rem;
+  color: var(--pf-text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.pf-tag-accent {
+  color: var(--pf-terminal-blue);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.pf-tag-violet {
+  color: var(--pf-text-primary);
+  background: rgba(124, 58, 237, 0.12);
+}
+
+.pf-tag-magenta {
+  color: var(--pf-text-primary);
+  background: rgba(236, 72, 153, 0.12);
+}
+
+.pf-pill {
+  padding: 0.5rem 0.85rem;
+  color: var(--pf-text-primary);
+  background: var(--pf-surface-glass);
+}
+
+
+/* =========================================================
+   9. PORTFOLIO TERMINAL SHARED STYLES
+   ========================================================= */
+
+.pf-terminal-window {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent),
+    var(--pf-bg-terminal);
+  border-radius: var(--pf-radius-lg);
+  box-shadow:
+    var(--pf-shadow-soft),
+    0 0 50px rgba(59, 130, 246, 0.14);
+  overflow: hidden;
+}
+
+.pf-terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.6rem;
+  padding: 0 1rem;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.pf-terminal-dot {
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 50%;
+}
+
+.pf-terminal-dot-red {
+  background: #EF4444;
+}
+
+.pf-terminal-dot-yellow {
+  background: #F59E0B;
+}
+
+.pf-terminal-dot-green {
+  background: #22C55E;
+}
+
+.pf-terminal-body {
+  padding: 1.25rem;
+  font-family: var(--pf-font-mono);
+  font-size: 0.88rem;
+  color: var(--pf-text-secondary);
+}
+
+.pf-terminal-command {
+  color: var(--pf-terminal-green);
+}
+
+.pf-terminal-output {
+  color: var(--pf-terminal-blue);
+}
+
+.pf-terminal-muted {
+  color: var(--pf-text-muted);
+}
+
+
+/* =========================================================
+   10. PORTFOLIO FORM ELEMENTS
+   Bootstrap-safe: only applies when wrapped with pf classes.
+   ========================================================= */
+
+.pf-form-field {
+  width: 100%;
+}
+
+.pf-input,
+.pf-textarea {
+  width: 100%;
+  color: var(--pf-text-primary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid transparent;
+  border-radius: var(--pf-radius-sm);
+  padding: 0.9rem 1rem;
+  outline: none;
+  transition:
+    background var(--pf-transition-base),
+    border-color var(--pf-transition-base),
+    box-shadow var(--pf-transition-base);
+}
+
+.pf-textarea {
+  resize: vertical;
+  min-height: 9rem;
+}
+
+.pf-input::placeholder,
+.pf-textarea::placeholder {
+  color: rgba(156, 163, 175, 0.7);
+}
+
+.pf-input:focus,
+.pf-textarea:focus {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+
+/* =========================================================
+   11. PORTFOLIO BACKGROUND EFFECTS
+   ========================================================= */
+
+.pf-bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 54px 54px;
+}
+
+.pf-bg-hero-glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.pf-bg-hero-glow::before {
+  content: "";
+  position: absolute;
+  inset: auto -10rem -12rem auto;
+  width: 42rem;
+  height: 42rem;
+  background: var(--pf-gradient-hero-glow);
+  filter: blur(10px);
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: var(--pf-z-background);
+}
+
+.pf-bg-section-glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.pf-bg-section-glow::before {
+  content: "";
+  position: absolute;
+  inset: 15% auto auto 50%;
+  width: 36rem;
+  height: 36rem;
+  transform: translateX(-50%);
+  background: var(--pf-gradient-section-glow);
+  filter: blur(20px);
+  opacity: 0.75;
+  pointer-events: none;
+  z-index: var(--pf-z-background);
+}
+
+
+/* =========================================================
+   12. PORTFOLIO ANIMATION HELPERS
+   ========================================================= */
+
+.pf-fade-up {
+  animation: pfFadeUp 700ms ease both;
+}
+
+.pf-float-soft {
+  animation: pfFloatSoft 6s ease-in-out infinite;
+}
+
+.pf-pulse-glow {
+  animation: pfPulseGlow 3.5s ease-in-out infinite;
+}
+
+@keyframes pfFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pfFloatSoft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-0.8rem);
+  }
+}
+
+@keyframes pfPulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 24px rgba(59, 130, 246, 0.16);
+  }
+
+  50% {
+    box-shadow:
+      0 0 32px rgba(59, 130, 246, 0.28),
+      0 0 58px rgba(124, 58, 237, 0.18);
+  }
+}
+
+
+/* =========================================================
+   13. CUSTOM SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--pf-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(59, 130, 246, 0.45),
+    rgba(124, 58, 237, 0.45)
+  );
+  border-radius: var(--pf-radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(59, 130, 246, 0.7),
+    rgba(236, 72, 153, 0.65)
+  );
+}
+
+
+/* =========================================================
+   14. ACCESSIBILITY
+   ========================================================= */
+
+:focus-visible {
+  outline: 2px solid var(--pf-electric-blue);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+
+/* =========================================================
+   15. RESPONSIVE GLOBAL RULES
+   ========================================================= */
+
+@media (max-width: 900px) {
+  :root {
+    --pf-section-padding-y: 5.5rem;
+    --pf-section-padding-x: 1.25rem;
+  }
+
+  .pf-section-full {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --pf-section-padding-y: 4.5rem;
+    --pf-section-padding-x: 1rem;
+  }
+
+  .pf-btn {
+    width: 100%;
+  }
+}

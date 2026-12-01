@@ -1,0 +1,94 @@
+<section class="live-demo-section">
+    <div class="live-demo-container">
+        <div id="live-demo" class="project-row live-demo-row">
+            <h4>Live Interactive Demo</h4>
+
+            <div class="live-demo-window">
+                <div class="live-demo-top-bar">
+                    <p class="live-demo-title">{{ projectInfo().name }} Assistant</p>
+                    
+                    <p class="live-demo-status">
+                        <span></span>
+                        status
+                    </p>
+                    
+                    <button type="reset" class="pf-btn pf-btn-ghost live-demo-icon-btn">
+                        <i class="bi bi-repeat"></i>
+                    </button>
+
+
+                    <button type="button" class="pf-btn pf-btn-primary live-demo-start-btn" (click)="toggelStart()" >
+                        @if(getIsChatStarted)
+                        {
+                            end
+                        }
+                        @else
+                        {
+                            start
+                            <i class="bi bi-play-fill"></i>
+                        }
+                    </button>
+                </div>
+
+                <div class="interactive-chat-body">
+
+                    @if(!getIsChatStarted)
+                    {
+                        <div class="chat-empty-state">
+                            <div class="chat-orb">
+                                <i class="bi bi-stars"></i>
+                            </div>
+
+                            <h5>Start the assistant when you’re ready</h5>
+
+                            <p>
+                                This demo stays idle until you press Start, so the assistant only runs when a visitor chooses to interact with it.
+                            </p>
+                        </div>
+                    }
+                    @else 
+                    {
+                        <div class="chat-messages">
+                            @if(getChatHistory)
+                            {
+                                <div class="chat-history">
+                                    @for (item of getChatHistory; track $index) 
+                                    {
+                                        <div class="input-message">
+                                            {{item.userInput}}
+                                        </div>
+                                        <div class="response-message">
+                                            {{item.output}}
+                                        </div>
+                                    }
+                                </div>
+                            }
+                            <form class="chat-input-row" >
+                                <input class="chat-input"
+                                        type="text"
+                                        placeholder="Write anything..."
+                                        autocomplete="off"
+                                        spellcheck="false"
+                                        aria-label="Chat message input"
+                                        />
+
+                                <button class="chat-send-btn" type="submit" aria-label="Send message">
+                                    <i class="bi bi-arrow-up"></i>
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    }
+
+                    <!-- Later, your real chat messages/input can replace or appear under this -->
+                    <!--
+                    <div class="chat-messages"></div>
+                    <form class="chat-input-row"></form>.
+                    -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

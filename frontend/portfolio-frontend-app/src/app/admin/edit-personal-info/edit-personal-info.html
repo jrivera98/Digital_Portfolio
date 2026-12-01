@@ -1,0 +1,506 @@
+<section class="edit-personal-info-page">
+    @if (checkInfoLoaded())
+    {
+        <div class="edit-personal-info-container">
+
+            <div class="edit-page-header">
+                <div>
+                    <p class="edit-page-eyebrow">Admin Editor</p>
+                    <h1>Edit Personal Information</h1>
+                    <p>Update the content displayed across the portfolio homepage.</p>
+                </div>
+
+                <button
+                    class="edit-cancel-top-btn"
+                    type="button"
+                    (click)="cancelEdit()"
+                >
+                    Cancel Edit
+                </button>
+            </div>
+
+            @if (editableInfo | async; as editablePersonalInfo)
+            {
+
+                <form
+                    class="edit-personal-info-form"
+                    (submit)="submitPersonalInfo($event)"
+                >
+
+                    <!-- Basic Info -->
+                    <div class="edit-form-card">
+                        <h2>Basic Information</h2>
+
+                        <div class="edit-form-grid">
+                            <div class="edit-form-field">
+                                <label for="name">Full Name</label>
+                                <input
+                                    id="name"
+                                    type="text"
+                                    [formField]="infoForm.name"
+                                >
+                            </div>
+
+                            <div class="edit-form-field">
+                                <label for="firstName">First Name</label>
+                                <input
+                                    id="firstName"
+                                    type="text"
+                                    [formField]="infoForm.firstName"
+                                    text="hi"
+                                >
+                            </div>
+
+                            <div class="edit-form-field">
+                                <label for="lastName">Last Name</label>
+                                <input
+                                    id="lastName"
+                                    type="text"
+                                    [formField]="infoForm.lastName"
+                                >
+                            </div>
+
+                            <div class="edit-form-field">
+                                <label for="greeting">Greeting</label>
+                                <input
+                                    id="greeting"
+                                    type="text"
+                                    [formField]="infoForm.greeting"
+                                >
+                            </div>
+
+                            <div class="edit-form-field">
+                                <label for="role">Main Role</label>
+                                <input
+                                    id="role"
+                                    type="text"
+                                    [formField]="infoForm.role"
+                                >
+                            </div>
+
+                            <div class="edit-form-field">
+                                <label for="desiredRole">Desired Role</label>
+                                <input
+                                    id="desiredRole"
+                                    type="text"
+                                    [formField]="infoForm.desiredRole"
+                                >
+                            </div>
+
+                            <div class="edit-form-field">
+                                <label for="yearsOfExperience">Years of Experience</label>
+                                <input
+                                    id="yearsOfExperience"
+                                    type="text"
+                                    [formField]="infoForm.yearsOfExperience"
+                                >
+                            </div>
+
+                            <div class="edit-form-field">
+                                <label for="startWorkingDate">Start Working Date</label>
+                                <input
+                                    id="startWorkingDate"
+                                    type="text"
+                                    [formField]="infoForm.startWorkingDate"
+                                >
+                            </div>
+
+                            <div class="edit-form-field">
+                                <label for="email">Email</label>
+                                <input
+                                    id="email"
+                                    type="email"
+                                    [formField]="infoForm.email"
+                                >
+                            </div>
+
+                            <div class="edit-form-field">
+                                <label for="introImgPath">Intro Image Path</label>
+                                <input
+                                    id="introImgPath"
+                                    type="text"
+                                    [formField]="infoForm.introImgPath"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="edit-form-field full-width">
+                            <label for="tagline">Tagline</label>
+                            <textarea
+                                id="tagline"
+                                rows="3"
+                                [formField]="infoForm.tagline"
+                            ></textarea>
+                        </div>
+
+                        <div class="edit-form-field full-width">
+                            <label for="shortTagline">Short Tagline</label>
+                            <textarea
+                                id="shortTagline"
+                                rows="2"
+                                [formField]="infoForm.shortTagline"
+                            ></textarea>
+                        </div>
+
+                        <div class="edit-form-field full-width">
+                            <label for="aboutDescription">About Description</label>
+                            <textarea
+                                id="aboutDescription"
+                                rows="5"
+                                [formField]="infoForm.aboutDescription"
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <!-- About Me Features -->
+                    <div class="edit-form-card">
+                        <h2>About Me Features</h2>
+
+                        <div class="edit-array-list">
+                            @for (feature of infoForm.aboutMeFeatures; track feature; let i = $index) {
+                                <div class="edit-array-item">
+                                    <h3>Feature {{ i + 1 }}</h3>
+
+                                    <div class="edit-form-grid">
+                                        <div class="edit-form-field">
+                                            <label>Title</label>
+                                            <input
+                                                type="text"
+                                                [formField]="feature.title"
+                                            >
+                                        </div>
+
+                                        <div class="edit-form-field">
+                                            <label>Icon Class</label>
+                                            <input
+                                                type="text"
+                                                [formField]="feature.icon"
+                                            >
+                                        </div>
+                                    </div>
+
+                                    <div class="edit-form-field full-width">
+                                        <label>Text</label>
+                                        <textarea
+                                            rows="3"
+                                            [formField]="feature.text"
+                                        ></textarea>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Metrics -->
+                    <div class="edit-form-card">
+                        <h2>Metrics</h2>
+
+                        <div class="edit-array-list">
+                            @for (metric of infoForm.metrics; track metric; let i = $index) {
+                                <div class="edit-array-item">
+                                    <h3>Metric {{ i + 1 }}</h3>
+
+                                    <div class="edit-form-grid">
+                                        <div class="edit-form-field">
+                                            <label>Title</label>
+                                            <input
+                                                type="text"
+                                                [formField]="metric.title"
+                                            >
+                                        </div>
+
+                                        <div class="edit-form-field">
+                                            <label>Value/Text</label>
+                                            <input
+                                                type="text"
+                                                [formField]="metric.text"
+                                            >
+                                        </div>
+
+                                        <div class="edit-form-field">
+                                            <label>Icon Class</label>
+                                            <input
+                                                type="text"
+                                                [formField]="metric.icon"
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <!-- <div class="edit-form-card">
+                        <h2>Skills</h2>
+
+                        <div class="edit-array-list">
+                            @for (skillCategory of infoForm.skills; track skillCategory; let i = $index) {
+                                <div class="edit-array-item">
+                                    <h3>Skill Category {{ i + 1 }}</h3>
+
+                                    <div class="edit-form-grid">
+                                        <div class="edit-form-field">
+                                            <label>Category Title</label>
+                                            <input
+                                                type="text"
+                                                [formField]="skillCategory.categoryTitle"
+                                            >
+                                        </div>
+
+                                        <div class="edit-form-field">
+                                            <label>Category Icon</label>
+                                            <input
+                                                type="text"
+                                                [formField]="skillCategory.categoryIcon"
+                                            >
+                                        </div>
+                                    </div>
+
+                                    <div class="edit-nested-list">
+                                        <p class="edit-nested-title">Skills</p>
+
+                                        @for (skill of skillCategory.skills; track skill; let skillIndex = $index) {
+                                            <div class="edit-form-field">
+                                                <label>Skill {{ skillIndex + 1 }}</label>
+                                                <input
+                                                    type="text"
+                                                    [formField]="skill"
+                                                >
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div> -->
+
+                    <!-- Skills -->
+                    <div class="edit-form-card">
+                    <h2>Skills</h2>
+
+                    <div class="edit-array-list">
+                    @for (
+                        skillCategory of infoForm.skills;
+                        track skillCategory;
+                        let categoryIndex = $index
+                    ) {
+                        <div class="edit-array-item">
+                            <h3>Skill Category {{ categoryIndex + 1 }}</h3>
+
+                            <div class="edit-form-grid">
+                                <div class="edit-form-field">
+                                    <label>Category Title</label>
+
+                                    <input
+                                        type="text"
+                                        [formField]="skillCategory.categoryTitle"
+                                    >
+                                </div>
+
+                                <div class="edit-form-field">
+                                    <label>Category Icon</label>
+
+                                    <input
+                                        type="text"
+                                        [formField]="skillCategory.categoryIcon"
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="edit-nested-list">
+                                <div class="edit-nested-header">
+                                    <p class="edit-nested-title">Skills</p>
+
+                                    <button
+                                        class="edit-array-add-btn"
+                                        type="button"
+                                        [attr.aria-label]="
+                                            'Add skill to ' +
+                                            skillCategory.categoryTitle().value()
+                                        "
+                                        (click)="addFeatures('skills',categoryIndex)"
+                                    >
+                                        Add
+                                        <i class="bi bi-plus-lg"></i>
+                                    </button>
+                                </div>
+
+                                @for (
+                                    skill of skillCategory.skills;
+                                    track skill;
+                                    let skillIndex = $index
+                                ) {
+                                    <div class="edit-form-field edit-removable-field">
+                                        <div class="edit-removable-field-header">
+                                            <label>Skill {{ skillIndex + 1 }}</label>
+
+                                            <button
+                                                class="edit-array-remove-btn"
+                                                type="button"
+                                                [attr.aria-label]="
+                                                    'Remove skill ' + (skillIndex + 1)
+                                                "
+                                                title="Remove skill"
+                                                (click)="removeFeatures('skills',categoryIndex,skillIndex)"
+                                            >
+                                                <i class="bi bi-x-lg"></i>
+                                            </button>
+                                        </div>
+
+                                        <input
+                                            type="text"
+                                            [formField]="skill"
+                                        >
+
+                                        @if (skill().touched()) {
+                                            @for (
+                                                error of skill().errors();
+                                                track $index
+                                            ) {
+                                                <span class="edit-field-error">
+                                                    {{ error.message }}
+                                                </span>
+                                            }
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                    </div>
+                    </div>
+
+                    <!-- Engineering Process -->
+                    <div class="edit-form-card">
+                        <h2>Engineering Process</h2>
+
+                        <div class="edit-array-list">
+                            @for (process of infoForm.engineeringProcess; track process; let i = $index) {
+                                <div class="edit-array-item">
+                                    <h3>Process Step {{ i + 1 }}</h3>
+
+                                    <div class="edit-form-grid">
+                                        <div class="edit-form-field">
+                                            <label>Title</label>
+                                            <input
+                                                type="text"
+                                                [formField]="process.title"
+                                            >
+                                        </div>
+
+                                        <div class="edit-form-field">
+                                            <label>Icon Class</label>
+                                            <input
+                                                type="text"
+                                                [formField]="process.icon"
+                                            >
+                                        </div>
+                                    </div>
+
+                                    <div class="edit-form-field full-width">
+                                        <label>Text</label>
+                                        <textarea
+                                            rows="3"
+                                            [formField]="process.text"
+                                        ></textarea>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Fun Facts -->
+                    <div class="edit-form-card">
+                        <div class="edit-card-header">
+                            <h2>Fun Facts</h2>
+
+                            <button
+                                class="edit-array-add-btn"
+                                type="button"
+                                (click)="addFeatures('funFacts',0)"
+                            >
+                                Add
+                                <i class="bi bi-plus-lg"></i>
+                            </button>
+                        </div>
+
+                        <div class="edit-array-list compact">
+                            @for (
+                                fact of infoForm.funFacts;
+                                track fact;
+                                let factIndex = $index
+                            ) {
+                                <div class="edit-form-field edit-removable-field">
+                                    <div class="edit-removable-field-header">
+                                        <label>Fun Fact {{ factIndex + 1 }}</label>
+
+                                        <button
+                                            class="edit-array-remove-btn"
+                                            type="button"
+                                            [attr.aria-label]="
+                                                'Remove fun fact ' + (factIndex + 1)
+                                            "
+                                            title="Remove fun fact"
+                                            (click)="removeFeatures('funFacts',0,factIndex)"
+                                        >
+                                            <i class="bi bi-x-lg"></i>
+                                        </button>
+                                    </div>
+
+                                    <textarea
+                                        rows="2"
+                                        [formField]="fact"
+                                    ></textarea>
+
+                                    @if (fact().touched()) {
+                                        @for (
+                                            error of fact().errors();
+                                            track $index
+                                        ) {
+                                            <span class="edit-field-error">
+                                                {{ error.message }}
+                                            </span>
+                                        }
+                                    }
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Bottom Actions -->
+                    <div class="edit-form-actions">
+                        <button
+                            class="edit-secondary-btn"
+                            type="button"
+                            (click)="cancelEdit()"
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            class="edit-primary-btn"
+                            type="submit"
+                        >
+                            Submit Changes
+                        </button>
+                    </div>
+
+                </form>
+            }
+            <!-- @else {
+                <p class="edit-loading-text">Loading personal information...</p>
+            } -->
+
+        </div>
+    }
+    @else 
+    {
+        <p class="info-loading-text" aria-label="Loading projects">
+            <span>L</span><span>o</span><span>a</span><span>d</span><span>i</span><span>n</span><span>g</span>
+            &nbsp;
+            <span>I</span><span>n</span><span>f</span><span>o</span>
+            <span>.</span><span>.</span><span>.</span>
+        </p>
+    }
+</section>

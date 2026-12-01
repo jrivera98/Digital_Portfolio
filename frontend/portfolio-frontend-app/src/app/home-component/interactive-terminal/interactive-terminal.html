@@ -1,0 +1,121 @@
+<section id="terminal" class="terminal-section">
+    <div class="container-fluid terminal-container">
+
+        <h3 class="terminal-title"> 
+            Let's <span>Interact </span>
+        </h3>
+
+        <div class="row align-items-center justify-content-between terminal-row">
+            <!-- <form class="terminal-input-line" (submit)="onSubmit($event)"> -->
+
+                <!-- cmd buttons -->
+                <div class="col-12 col-lg-4 command-col">
+                    <p class="command-label">Quick Commands</p>
+
+                    <div class="grid text-center command-btn-grid">
+                        <button class="pf-btn pf-btn-secondary terminal-command-btn" type="button" (click)="enterQuickCmd('about')" form="terminalForm">about</button>
+                        <button class="pf-btn pf-btn-secondary terminal-command-btn" type="button" (click)="enterQuickCmd('skills')" form="terminalForm">skills</button>
+                        <button class="pf-btn pf-btn-secondary terminal-command-btn" type="button" (click)="enterQuickCmd('experiences')" form="terminalForm">experiences</button>
+                        <button class="pf-btn pf-btn-secondary terminal-command-btn" type="button" (click)="enterQuickCmd('projects')" form="terminalForm">projects</button>
+                        <button class="pf-btn pf-btn-secondary terminal-command-btn" type="button" (click)="enterQuickCmd('contacts')" form="terminalForm">contacts</button>
+                        <button class="pf-btn pf-btn-secondary terminal-command-btn" type="button" (click)="enterQuickCmd('fun-facts')" form="terminalForm">fun-facts</button>
+                        <!-- <button class="pf-btn pf-btn-secondary terminal-command-btn" type="button">jokes</button> -->
+                        <button class="pf-btn pf-btn-secondary terminal-command-btn" type="button" (click)="enterQuickCmd('clears')" form="terminalForm">clears</button>
+                    </div>
+                </div>
+
+                <!-- <div class="col-md-8 pf-terminal-window"> -->
+                <div class="col-12 col-lg-8 terminal-col">
+
+                    <div class="interactive-terminal-window">
+                        <div class="top-bar">
+                            <div class="dot red"></div>
+                            <div class="dot yellow"></div>
+                            <div class="dot green"></div>
+                        </div>
+
+                        <div class="terminal-body">
+                            <!-- Intro  ASCII -->
+                            <pre class="terminal-intro-line">
+       __                __  __            ____  _                         
+      / /___  ________  / /_/ /____       / __ \(_)   _____  _________ _
+ __  / / __ \/ ___/ _ \/ __/ __/ _ \     / /_/ / / | / / _ \/ ___/ __ `/
+/ /_/ / /_/ (__  )  __/ /_/ /_/  __/    / _, _/ /| |/ /  __/ /  / /_/ / 
+\____/\____/____/\___/\__/\__/\___/    /_/ |_/_/ |___/\___/_/   \__,_/  
+                            </pre>
+                        
+                            <!-- tagline -->
+                            <div class="terminal-tagline">
+                                Welcome to my Interactive Terminal Portfolio
+                            </div>
+
+                            <div class="terminal-help-text">
+                                Type a command or click one of the quick commands.
+                            </div>
+
+                            @if(getTerminalHistory())
+                            {
+                                <div class="terminal-history">
+                                    @for (item of getTerminalHistory(); track $index) 
+                                    {
+                                        <span class="terminal-prompt">&gt;{{item.command}}</span>
+                                        <div class="terminal-output">
+                                            {{item.output}}
+                                        </div>
+
+                                        @if (item.command === 'contacts' || item.command === 'contact')
+                                        {
+                                            <pre class="terminal-intro-line">
+             ___________________
+            / I looking forward \
+           |   to your email!    |
+            \___________________/
+            /
+ / \__/\  /
+(  ＾▽＾ )
+ \______/
+                                            </pre>
+                                        }
+
+                                    }
+                                </div>
+                            }
+                            
+                            <!-- Input Line -->
+                            <form id="terminalForm" class="terminal-input-line" (submit)="onSubmit($event)">
+                                <span class="terminal-prompt">&gt;</span>
+
+                                <!-- <input
+                                    class="terminal-input"
+                                    type="text"
+                                    name="terminalCommand"
+                                    [(ngModel)]="currentCommand"
+                                    autocomplete="off"
+                                    spellcheck="false"
+                                    aria-label="Terminal command input"
+                                /> -->
+                                <input
+                                    class="terminal-input"
+                                    type="text"
+                                    autocomplete="off"
+                                    spellcheck="false"
+                                    aria-label="Terminal command input"
+                                    [placeholder]="setInputPlaceholder()"
+                                    [formField]="termInputForm.cmdVal"
+                                    autofocus
+                                />
+
+                                <!-- <span class="cursor"></span> -->
+                            </form>
+
+                            <!-- output -->
+                            <div class="terminal-output">
+                                {{getTerminalCmdOutput}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <!-- </form> -->
+        </div>
+    </div>
+</section>

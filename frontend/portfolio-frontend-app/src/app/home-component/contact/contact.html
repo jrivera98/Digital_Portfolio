@@ -1,0 +1,125 @@
+<section id="contact" class="contact-section">
+    <div class="container-fluid contact-container">
+        <div class="row align-items-center justify-content-between contact-row">
+        
+            <!-- contact info -->
+            <div class="col-12 col-lg-5 contact-col">
+                <h3 class="contact-title">
+                    Let's <span>Work Together</span>
+                </h3>
+
+                <div class="contact-intro">
+                    <p>Have a project in mind or want to connect?</p>
+                    <p>Send me a message!</p>
+                </div>
+
+                <div class="contact-features">
+                    <div class="contact-feat-row">
+                        <div class="contact-icon">
+                            <i class="bi bi-envelope"></i>
+                        </div>
+
+                        <div class="contact-feat-content">
+                            <p class="contact-feat-title">Email</p>
+                            <p class="contact-feat-text">josetterivera17@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-feat-row">
+                        <div class="contact-icon">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+                        <div class="contact-feat-content">
+                            <p class="contact-feat-title">Location</p>
+                            <p class="contact-feat-text">Remote/ Office/ Open to opportunities</p>
+                        </div>
+                    </div>
+                <div class="contact-feat-row">
+                    <div class="contact-icon">
+                        <i class="bi bi-clock"></i>
+                    </div>
+                    <div class="contact-feat-content">
+                        <p class="contact-feat-title">Response Time</p>
+                        <p class="contact-feat-text">Usually within 24hrs</p>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <!--Contact Form -->
+            <div class="col-12 col-lg-7 form-col">
+                <div class="contact-form-card">
+                    <form class="contact-form" (submit)="onSubmit($event)">
+
+                        <div class="form-row">
+                            <div class="contact-form-field">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="fname" placeholder="Enter Your Name" [formField]="emailForm.fullName">
+
+                                @if( emailForm.fullName().touched() && emailForm.fullName().invalid())
+                                {
+                                   <div class="error-list">
+                                        @for (error of emailForm.fullName().errors(); track error) 
+                                        {
+                                            <p>{{error.message}}</p>
+                                        }
+                                    </div> 
+                                }
+                            </div>
+
+                            <div class="contact-form-field">
+                                <label for="email">Your Email</label>
+                                <input type="text" id="email" placeholder="Enter Your Email" [formField]="emailForm.email">
+                                
+                                @if( emailForm.email().touched() && emailForm.email().invalid())
+                                {
+                                   <div class="error-list">
+                                        @for (error of emailForm.email().errors(); track error) 
+                                        {
+                                            <p>{{error.message}}</p>
+                                        }
+                                    </div> 
+                                }
+                            
+                            </div>
+                        </div>   
+
+                        <div class="contact-form-field">
+                            <label for="emailSubject">subject</label>
+                            <input type="text" id="emailSubject" placeholder="What is this regarding?" [formField]="emailForm.messageSubject">
+                            
+                            @if( emailForm.messageSubject().touched() && emailForm.messageSubject().invalid())
+                            {
+                                <div class="error-list">
+                                    @for (error of emailForm.messageSubject().errors(); track error) 
+                                    {
+                                        <p>{{error.message}}</p>
+                                    }
+                                </div> 
+                            }
+                        
+                        </div>
+
+                        <div class="contact-form-field">
+                            <label for="message">Message</label>
+                            <textarea id="message" placeholder="Tell me about your project or opportunity..."  [formField]="emailForm.message"></textarea>
+                            @if( emailForm.message().touched() && emailForm.message().invalid())
+                            {
+                                <div class="error-list">
+                                    @for (error of emailForm.message().errors(); track error) 
+                                    {
+                                        <p>{{error.message}}</p>
+                                    }
+                                </div> 
+                            }
+                        </div>
+
+                        <button class="pf-btn pf-btn-primary contact-submit-btn" type="submit">
+                            Send Message
+                            <i class="bi bi-send"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>

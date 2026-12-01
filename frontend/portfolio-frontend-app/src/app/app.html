@@ -1,0 +1,25 @@
+<!-- header -->
+<app-header [isEditable]="isAdminSession"></app-header>
+
+<main>
+
+    <!-- @if (isProjectsPg())
+    {
+        @if (isProjectSelected())
+        {
+            <app-project-detail [projectDetailInfo] = "getSelectedProject"></app-project-detail>
+        }
+        <router-outlet (selectedProjectOut)="onProjectSelection()"></router-outlet>
+
+    }
+    @else 
+    {
+        <router-outlet/>
+        
+    } -->
+
+    <router-outlet/>
+</main>
+
+<!-- footer -->
+ <app-footer></app-footer>
