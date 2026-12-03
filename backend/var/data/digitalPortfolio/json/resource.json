@@ -4,4 +4,34 @@
 }, {
   "id" : "2a79eaf5-1476-4cc2-b27e-23af66f22d69",
   "path" : "/images/2a79eaf5-1476-4cc2-b27e-23af66f22d69-Main-Image-10.jpg"
+}, {
+  "id" : "86e745a7-7938-4da5-ab3a-09ca6514d880",
+  "path" : "/images/86e745a7-7938-4da5-ab3a-09ca6514d880-spg_icon.png"
+}, {
+  "id" : "d4d8a1f3-4eab-4272-8d89-8f8241350632",
+  "path" : "/images/d4d8a1f3-4eab-4272-8d89-8f8241350632-spg-system-architecture.png"
+}, {
+  "id" : "7509c855-a67c-4841-993a-2e9b74d2ab40",
+  "path" : "/images/7509c855-a67c-4841-993a-2e9b74d2ab40-spg-application-overview.png"
+}, {
+  "id" : "3de02dff-691f-4c85-a960-13a2c13ce401",
+  "path" : "/images/3de02dff-691f-4c85-a960-13a2c13ce401-spg-file-structure.png"
+}, {
+  "id" : "4c2ade5f-5aa2-4e07-92d4-189f94526cc3",
+  "path" : "/images/4c2ade5f-5aa2-4e07-92d4-189f94526cc3-spg-image-protection-workflow.png"
+}, {
+  "id" : "48767207-7c73-496d-bda8-5114c449fecc",
+  "path" : "/images/48767207-7c73-496d-bda8-5114c449fecc-spg-recipient-security.png"
+}, {
+  "id" : "ed85a58d-8bd1-426a-86c3-d139200c99f4",
+  "path" : "/videos/ed85a58d-8bd1-426a-86c3-d139200c99f4-demo_2_trimmed.mp4"
+}, {
+  "id" : "a81cd502-a084-47e6-9b67-ed0da5d5344e",
+  "path" : "/images/a81cd502-a084-47e6-9b67-ed0da5d5344e-forecast-query_1.jpg"
+}, {
+  "id" : "2a12afa8-4566-43d9-a266-11fed2421bf9",
+  "path" : "/images/2a12afa8-4566-43d9-a266-11fed2421bf9-forecast-query_3.jpg"
+}, {
+  "id" : "74cbb080-313b-42e6-b66d-39088e61e1fd",
+  "path" : "/images/74cbb080-313b-42e6-b66d-39088e61e1fd-forecast-query_4.jpg"
 } ]

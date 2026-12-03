@@ -39,29 +39,19 @@ public class AuthService implements UserDetailsService
 
     public String login(LoginRequest loginRequest) 
     {
-        try
-        {
-            // //authenticate using Spring Security
-            // Authentication authentication = authenticationManager.authenticate(
-            //     new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
-            // );
-            
-            // Admin adminUser = this.findByEmail(loginRequest.getEmail()).orElseThrow(() -> new RuntimeException("Invalid email or password"));
-            LoginRequest cred = adminJsonFileService.findOneByField(this.adminAuthJsonPath, new TypeReference<List<LoginRequest >>(){}, "email", loginRequest.getEmail()).orElseThrow(() -> new RuntimeException("Invalid email or password1"));
+        LoginRequest cred = adminJsonFileService.findOneByField(
+            this.adminAuthJsonPath,
+            new TypeReference<List<LoginRequest >>(){},
+            "email",
+            loginRequest.getEmail()
+        ).orElseThrow(() -> new RuntimeException("Invalid email or password"));
 
-            if (!passwordEncoder.matches(loginRequest.getPassword(), cred.getPassword())) 
-            {
-                throw new RuntimeException("Invalid email or password2");
-            }
-
-            //Generate and return a JWT or session token here
-            return jwtUtilsService.generateToken(loginRequest.getEmail());//"Generated_Token_Here";
-        }
-        catch(RuntimeException e)
+        if (!passwordEncoder.matches(loginRequest.getPassword(), cred.getPassword()))
         {
-            return "Login Failed"+ e.getMessage();
+            throw new RuntimeException("Invalid email or password");
         }
-        
+
+        return jwtUtilsService.generateToken(loginRequest.getEmail());
     }
 
     public String updateAdmin(LoginRequest request) 

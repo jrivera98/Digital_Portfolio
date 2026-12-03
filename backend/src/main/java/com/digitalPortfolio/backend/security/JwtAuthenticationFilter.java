@@ -84,13 +84,20 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter
     {
         String path = request.getServletPath();
         String method = request.getMethod();
+        boolean isGet = method.equalsIgnoreCase("GET");
+        boolean isHead = method.equalsIgnoreCase("HEAD");
 
         return method.equalsIgnoreCase("OPTIONS")
-            || path.startsWith("/api/auth/")
-            || path.startsWith("/api/personal-info/")
-            || path.startsWith("/api/projects/")
-            || path.startsWith("/api/experience/")
-            || path.startsWith("/api/submit-form/");
+            || (method.equalsIgnoreCase("POST") && path.equals("/api/auth/login"))
+            || (isGet && path.startsWith("/api/personal-info/"))
+            || (isGet && path.startsWith("/api/projects"))
+            || (isGet && path.startsWith("/api/experience/"))
+            || (method.equalsIgnoreCase("POST") && path.startsWith("/api/submit-form/"))
+            || ((isGet || isHead) && (
+                path.startsWith("/images/")
+                || path.startsWith("/videos/")
+                || path.startsWith("/documents/")
+            ));
     }
 
 }

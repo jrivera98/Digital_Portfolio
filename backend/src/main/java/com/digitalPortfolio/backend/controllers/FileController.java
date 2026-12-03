@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
@@ -44,7 +44,7 @@ public class FileController
 
 //post---------------------------------------------------------------------------------------------------------------------
     @PostMapping(value = "upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<StoredFileResponse> addFile(@RequestBody MultipartFile file) throws IOException
+    public ResponseEntity<StoredFileResponse> addFile(@RequestParam("file") MultipartFile file) throws IOException
     {
         //get new id
         // int currentRecCount = resourceFileService.recordCount(resourceJsonPath, new TypeReference<List<ResourceInfo>>() {});
@@ -65,8 +65,10 @@ public class FileController
     }
 
     @PostMapping(value = "upload/file-List", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<List<StoredFileResponse>> addFiles(@RequestBody List<MultipartFile> files) throws IOException
+    public ResponseEntity<List<StoredFileResponse>> addFiles(@RequestParam("files") List<MultipartFile> files) throws IOException
     {
+        // Validate the whole selection before writing any files.
+        for (MultipartFile file : files) fileStorageService.validateFile(file);
         List<StoredFileResponse> responses = new ArrayList<>();
 
         for(MultipartFile file : files)

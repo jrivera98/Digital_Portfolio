@@ -4,6 +4,7 @@
   "category" : "Full Stack Apps",
   "name" : "Digital Portfolio V2",
   "role" : "Frontend Developer",
+  "status" : "Live",
   "start" : "2026",
   "end" : "2026",
   "shortDescription" : "A responsive Angular portfolio website rebuilt completely from scratch, with a custom Midnight Neon design system and structured professional content.",
@@ -17,6 +18,30 @@
   "codeSnippets" : [ ],
   "logUpdates" : [ "Started the V2 rebuild in May 2026.", "Developed a new Midnight Neon design system and responsive Angular components.", "Completed the principal website development work in July 2026." ],
   "futureUpdates" : [ ],
+  "sectionTitles" : null,
+  "longDescriptionEn" : true,
+  "problemStatmentEn" : true,
+  "responsibilitiesEn" : true,
+  "skillsEn" : true,
+  "featuresEn" : true,
+  "challengesEn" : true,
+  "decisionsEn" : true,
+  "codeSnippetsEn" : true,
+  "logUpdatesEn" : true,
+  "futureUpdatesEn" : true,
+  "imageFileInfo" : {
+    "id" : "",
+    "path" : "assets/images/projects/digital-portfolio-v2.png"
+  },
+  "videoFileInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "sysFlowDiagramFileInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "galleryImagesInfo" : [ ],
   "liveDemoPath" : "",
   "imageUrl" : "assets/images/projects/digital-portfolio-v2.png",
   "liveDemoUrl" : "",
@@ -30,6 +55,7 @@
   "category" : "AI Projects",
   "name" : "AI Document Intelligence Agents",
   "role" : "Project Planning",
+  "status" : "Live",
   "start" : "2026",
   "end" : "Present",
   "shortDescription" : "A document-grounded AI assistant concept begun in May 2026; currently in planning, with development deferred until SPG Protect is completed.",
@@ -43,6 +69,30 @@
   "codeSnippets" : [ ],
   "logUpdates" : [ "Planning began in May 2026.", "No software implementation has begun." ],
   "futureUpdates" : [ "Resume requirements and architecture planning after SPG Protect.", "Develop and evaluate an initial document retrieval and question-answering prototype." ],
+  "sectionTitles" : null,
+  "longDescriptionEn" : true,
+  "problemStatmentEn" : true,
+  "responsibilitiesEn" : true,
+  "skillsEn" : true,
+  "featuresEn" : true,
+  "challengesEn" : true,
+  "decisionsEn" : true,
+  "codeSnippetsEn" : true,
+  "logUpdatesEn" : true,
+  "futureUpdatesEn" : true,
+  "imageFileInfo" : {
+    "id" : "",
+    "path" : "assets/images/projects/document-ai.png"
+  },
+  "videoFileInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "sysFlowDiagramFileInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "galleryImagesInfo" : [ ],
   "liveDemoPath" : "",
   "imageUrl" : "assets/images/projects/document-ai.png",
   "liveDemoUrl" : "",
@@ -51,37 +101,12 @@
   "sysFlowDiagramPath" : "",
   "galleryImages" : [ ]
 }, {
-  "id" : "a1",
-  "workFor" : "Self Learning",
-  "category" : "AI Projects",
-  "name" : "PulseOps AI — Operational Intelligence Assistant",
-  "role" : "AI Developer",
-  "start" : "2026",
-  "end" : "2026",
-  "shortDescription" : "An operational decision-support AI project using historical alerts, logs, staffing data, and RAG to inform forecasting and resource allocation.",
-  "longDescription" : "Developed in April 2026, PulseOps AI explores how historical operations data can support staffing and incident-response decisions. I built a retrieval and analytics workflow using alert records, log summaries, and staffing data to identify workload patterns and higher-risk time windows. The assistant combines structured analysis, vector retrieval, and locally run language models to produce grounded answers for forecasting, resource allocation, and schedule-related questions.",
-  "problemStatment" : "Operations teams often work across separate alerts, log records, and staffing schedules when deciding how to allocate resources. I wanted to explore a natural-language system that could combine this evidence and make operational patterns easier to interpret.",
-  "responsibilities" : [ "Designed the operational assistant and its forecast, resource-allocation, and scheduling query flows.", "Prepared structured datasets for alerts, log summaries, staffing, and operational scenarios.", "Developed analytics pipelines to examine alert spikes, workload patterns, and higher-risk time windows.", "Implemented retrieval-augmented responses using embeddings and structured operational context.", "Built intent and parameter handling for natural-language requests.", "Tested locally run Qwen models and adjusted prompts for response quality and speed." ],
-  "skills" : [ "Python", "Pandas", "NumPy", "LangChain", "RAG", "Embeddings", "ChromaDB", "Vector Retrieval", "Structured Analytics", "Ollama", "Qwen" ],
-  "features" : [ "Natural-language operational questions.", "Alert and log-context retrieval.", "Analysis of alert trends and workload patterns.", "Forecast and staffing/resource-allocation support.", "Command-line assistant workflow." ],
-  "challenges" : [ "Structuring operational data for useful retrieval.", "Balancing local-model response quality and execution speed.", "Combining structured analytics with LLM-generated explanations." ],
-  "decisions" : [ "Used retrieval-augmented generation to ground responses in project data.", "Combined vector-based retrieval with structured operational analytics.", "Used locally run Qwen models via Ollama.", "Focused the first assistant scope on forecasting, resource allocation, and scheduling." ],
-  "codeSnippets" : [ ],
-  "logUpdates" : [ "Developed the operational-intelligence project in April 2026.", "Organized historical alert, log, and staffing data for analysis.", "Explored local Qwen variants for practical response times." ],
-  "futureUpdates" : [ ],
-  "liveDemoPath" : "",
-  "imageUrl" : "assets/images/projects/pulseops-ai.png",
-  "liveDemoUrl" : "",
-  "githubUrl" : "",
-  "videoURL" : "",
-  "sysFlowDiagramPath" : "assets/projects/process.png",
-  "galleryImages" : [ "assets/projects/process.png" ]
-}, {
   "id" : "a2",
   "workFor" : "AI Workshop",
   "category" : "AI Projects",
   "name" : "MaaS Smart Routing Assistant",
   "role" : "AI Developer (Team Project)",
+  "status" : "Live",
   "start" : "2026",
   "end" : "2026",
   "shortDescription" : "A mobility-focused AI project combining transit graph modeling, Graph Attention Networks, and LLM interaction for routing and demand insights.",
@@ -95,6 +120,30 @@
   "codeSnippets" : [ ],
   "logUpdates" : [ "Worked on the MaaS project in March 2026.", "Used Pune, India as the transit scenario.", "Organized station, edge, swipe, and timetable datasets for graph modeling." ],
   "futureUpdates" : [ ],
+  "sectionTitles" : null,
+  "longDescriptionEn" : true,
+  "problemStatmentEn" : true,
+  "responsibilitiesEn" : true,
+  "skillsEn" : true,
+  "featuresEn" : true,
+  "challengesEn" : true,
+  "decisionsEn" : true,
+  "codeSnippetsEn" : true,
+  "logUpdatesEn" : true,
+  "futureUpdatesEn" : true,
+  "imageFileInfo" : {
+    "id" : "",
+    "path" : "assets/images/projects/maas-routing.png"
+  },
+  "videoFileInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "sysFlowDiagramFileInfo" : {
+    "id" : "",
+    "path" : "assets/projects/pro.png"
+  },
+  "galleryImagesInfo" : [ ],
   "liveDemoPath" : "",
   "imageUrl" : "assets/images/projects/maas-routing.png",
   "liveDemoUrl" : "",
@@ -108,6 +157,7 @@
   "category" : "Engineering Projects",
   "name" : "Blood Leak Detection Sensor",
   "role" : "Computer Engineering Team Member",
+  "status" : "Live",
   "start" : "2020",
   "end" : "2020",
   "shortDescription" : "A multidisciplinary capstone prototype for detecting blood leaks, developed for Strain Measurement Devices.",
@@ -121,6 +171,30 @@
   "codeSnippets" : [ ],
   "logUpdates" : [ "Completed as a computer engineering capstone project in 2020." ],
   "futureUpdates" : [ ],
+  "sectionTitles" : null,
+  "longDescriptionEn" : true,
+  "problemStatmentEn" : true,
+  "responsibilitiesEn" : true,
+  "skillsEn" : true,
+  "featuresEn" : true,
+  "challengesEn" : true,
+  "decisionsEn" : true,
+  "codeSnippetsEn" : true,
+  "logUpdatesEn" : true,
+  "futureUpdatesEn" : true,
+  "imageFileInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "videoFileInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "sysFlowDiagramFileInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "galleryImagesInfo" : [ ],
   "liveDemoPath" : "",
   "imageUrl" : "",
   "liveDemoUrl" : "",
@@ -134,6 +208,7 @@
   "category" : "Engineering Projects",
   "name" : "Aerosol Particle Analyzer Safety System",
   "role" : "Computer Engineering Team Member",
+  "status" : "Live",
   "start" : "2020",
   "end" : "2020",
   "shortDescription" : "A capstone safety-system project integrating a four-way valve automation subsystem with an aerosol particle mass analyzer.",
@@ -147,6 +222,30 @@
   "codeSnippets" : [ ],
   "logUpdates" : [ "Completed as a computer engineering capstone project in 2020." ],
   "futureUpdates" : [ ],
+  "sectionTitles" : null,
+  "longDescriptionEn" : true,
+  "problemStatmentEn" : true,
+  "responsibilitiesEn" : true,
+  "skillsEn" : true,
+  "featuresEn" : true,
+  "challengesEn" : true,
+  "decisionsEn" : true,
+  "codeSnippetsEn" : true,
+  "logUpdatesEn" : true,
+  "futureUpdatesEn" : true,
+  "imageFileInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "videoFileInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "sysFlowDiagramFileInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "galleryImagesInfo" : [ ],
   "liveDemoPath" : "",
   "imageUrl" : "",
   "liveDemoUrl" : "",
@@ -160,6 +259,7 @@
   "category" : "AI Projects",
   "name" : "Interview Helper",
   "role" : "Software Developer",
+  "status" : "Live",
   "start" : "2026",
   "end" : "Present",
   "shortDescription" : "A local AI interview-practice assistant with a desktop chat interface that tailors interview questions to a candidate’s own experience.",
@@ -173,6 +273,30 @@
   "codeSnippets" : [ ],
   "logUpdates" : [ "Began Interview Helper in November 2026.", "Developed a custom desktop chat GUI and worked with local language models and embeddings." ],
   "futureUpdates" : [ ],
+  "sectionTitles" : null,
+  "longDescriptionEn" : true,
+  "problemStatmentEn" : true,
+  "responsibilitiesEn" : true,
+  "skillsEn" : true,
+  "featuresEn" : true,
+  "challengesEn" : true,
+  "decisionsEn" : true,
+  "codeSnippetsEn" : true,
+  "logUpdatesEn" : true,
+  "futureUpdatesEn" : true,
+  "imageFileInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "videoFileInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "sysFlowDiagramFileInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "galleryImagesInfo" : [ ],
   "liveDemoPath" : "",
   "imageUrl" : "",
   "liveDemoUrl" : "",
@@ -186,6 +310,7 @@
   "category" : "Full Stack Apps",
   "name" : "Digital Portfolio V1",
   "role" : "Web Developer",
+  "status" : "Live",
   "start" : "2022",
   "end" : "2022",
   "shortDescription" : "My first Digital Resume Website, built with a separate codebase back in 2022.",
@@ -199,6 +324,30 @@
   "codeSnippets" : [ ],
   "logUpdates" : [ "Created as a separate portfolio project prior to V2.", "Not published." ],
   "futureUpdates" : [ ],
+  "sectionTitles" : null,
+  "longDescriptionEn" : true,
+  "problemStatmentEn" : true,
+  "responsibilitiesEn" : true,
+  "skillsEn" : true,
+  "featuresEn" : true,
+  "challengesEn" : true,
+  "decisionsEn" : true,
+  "codeSnippetsEn" : true,
+  "logUpdatesEn" : true,
+  "futureUpdatesEn" : true,
+  "imageFileInfo" : {
+    "id" : "",
+    "path" : "assets/images/projects/digital-portfolio.png"
+  },
+  "videoFileInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "sysFlowDiagramFileInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "galleryImagesInfo" : [ ],
   "liveDemoPath" : "",
   "imageUrl" : "assets/images/projects/digital-portfolio.png",
   "liveDemoUrl" : "",
@@ -212,9 +361,10 @@
   "category" : "Full Stack Apps",
   "name" : "SPG Protect",
   "role" : "Software Developer",
+  "status" : "Live",
   "start" : "2026",
   "end" : "Present",
-  "shortDescription" : "An in-development Windows desktop application for protecting creators’ images with password-based access, watermarking, and owner-managed permissions.",
+  "shortDescription" : "Currently in Development. It is a Windows desktop application for protecting creators’ images with password-based access, watermarking, and owner-managed permissions.",
   "longDescription" : "I began SPG Protect in August 2026 as a desktop-first application for creators who want more control over access to their digital images. The Windows MVP is being developed with a React and TypeScript interface inside Tauri, Java/Spring Boot services, and PostgreSQL. The product design includes an SPG protected-image format, password-based access, device authorization, watermarking, access history, and revocation. I have documented the free, premium, and trial workflows, with Stripe selected for billing and Backblaze B2 selected for object storage. The image-protection MVP is the priority; PDF and video support belong to later phases. The product is in active development, and planned features should not be read as completed or released.",
   "problemStatment" : "Creators sharing digital artwork need a way to control how their images are accessed beyond simply sending an ordinary image file. SPG Protect explores password validation, visible watermarks, and owner-managed permissions in a desktop workflow.",
   "responsibilities" : [ "Defined product requirements, subscription tiers, access rules, and MVP scope for the Windows desktop application.", "Designed a desktop-to-backend architecture with React, TypeScript, Tauri, Spring Boot, and PostgreSQL.", "Worked on the desktop application and backend integration workflows.", "Documented image authorization, watermark, password, and device-tracking behavior.", "Selected Backblaze B2 for object storage and Stripe for future subscription billing.", "Planned C++/OpenCV image-processing integration and the custom SPG protected-image container." ],
@@ -240,6 +390,50 @@
   } ],
   "logUpdates" : [ "Started the project in August 2026.", "Defined the Windows image-protection MVP and desktop/backend architecture.", "Selected Backblaze B2 for storage and Stripe for billing." ],
   "futureUpdates" : [ "Complete and validate the Windows image-protection MVP.", "Implement and test the designed SPG protection and authorization workflows.", "Integrate planned image processing, storage, and billing components.", "Expand to other file types after the initial image-focused release." ],
+  "sectionTitles" : {
+    "problemStatment" : "Issue this fixes",
+    "responsibilities" : "My Role",
+    "features" : "Features",
+    "challenges" : "Challenges",
+    "decisions" : "Technical Decisions",
+    "logUpdates" : "Update Logs",
+    "futureUpdates" : "Future Plans"
+  },
+  "longDescriptionEn" : true,
+  "problemStatmentEn" : true,
+  "responsibilitiesEn" : true,
+  "skillsEn" : true,
+  "featuresEn" : true,
+  "challengesEn" : true,
+  "decisionsEn" : true,
+  "codeSnippetsEn" : true,
+  "logUpdatesEn" : true,
+  "futureUpdatesEn" : true,
+  "imageFileInfo" : {
+    "id" : "86e745a7-7938-4da5-ab3a-09ca6514d880",
+    "path" : "/images/86e745a7-7938-4da5-ab3a-09ca6514d880-spg_icon.png"
+  },
+  "videoFileInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "sysFlowDiagramFileInfo" : {
+    "id" : "d4d8a1f3-4eab-4272-8d89-8f8241350632",
+    "path" : "/images/d4d8a1f3-4eab-4272-8d89-8f8241350632-spg-system-architecture.png"
+  },
+  "galleryImagesInfo" : [ {
+    "id" : "7509c855-a67c-4841-993a-2e9b74d2ab40",
+    "path" : "/images/7509c855-a67c-4841-993a-2e9b74d2ab40-spg-application-overview.png"
+  }, {
+    "id" : "3de02dff-691f-4c85-a960-13a2c13ce401",
+    "path" : "/images/3de02dff-691f-4c85-a960-13a2c13ce401-spg-file-structure.png"
+  }, {
+    "id" : "4c2ade5f-5aa2-4e07-92d4-189f94526cc3",
+    "path" : "/images/4c2ade5f-5aa2-4e07-92d4-189f94526cc3-spg-image-protection-workflow.png"
+  }, {
+    "id" : "48767207-7c73-496d-bda8-5114c449fecc",
+    "path" : "/images/48767207-7c73-496d-bda8-5114c449fecc-spg-recipient-security.png"
+  } ],
   "liveDemoPath" : "",
   "imageUrl" : "",
   "liveDemoUrl" : "",
@@ -247,4 +441,72 @@
   "videoURL" : "",
   "sysFlowDiagramPath" : "",
   "galleryImages" : [ ]
+}, {
+  "id" : "a1",
+  "workFor" : "Self Learning",
+  "category" : "AI Projects",
+  "name" : "PulseOps AI",
+  "role" : "AI Developer",
+  "status" : "Live",
+  "start" : "2026",
+  "end" : "2026",
+  "shortDescription" : "An operational decision-support AI project using historical alerts, logs, staffing data, and RAG to inform forecasting and resource allocation.",
+  "longDescription" : "Developed in April 2026, PulseOps AI is an Operational Intelligence Assistant. It explores how historical operations data can support staffing and incident-response decisions. I built a retrieval and analytics workflow using alert records, log summaries, and staffing data to identify workload patterns and higher-risk time windows. The assistant combines structured analysis, vector retrieval, and locally run language models to produce grounded answers for forecasting, resource allocation, and schedule-related questions.",
+  "problemStatment" : "Operations teams often work across separate alerts, log records, and staffing schedules when deciding how to allocate resources. I wanted to explore a RAG and LLM system that could combine this evidence and make operational patterns easier to interpret.",
+  "responsibilities" : [ "Designed the operational assistant and its forecast, resource-allocation, and scheduling query flows.", "Prepared structured datasets for alerts, log summaries, staffing, and operational scenarios.", "Developed analytics pipelines to examine alert spikes, workload patterns, and higher-risk time windows.", "Implemented retrieval-augmented responses using embeddings and structured operational context.", "Built intent and parameter handling for natural-language requests.", "Tested locally run Qwen models and adjusted prompts for response quality and speed." ],
+  "skills" : [ "Python", "Pandas", "NumPy", "LangChain", "RAG", "Embeddings", "ChromaDB", "Vector Retrieval", "Structured Analytics", "Ollama", "Qwen" ],
+  "features" : [ "Natural-language operational questions.", "Alert and log-context retrieval.", "Analysis of alert trends and workload patterns.", "Forecast and staffing/resource-allocation support.", "Command-line assistant workflow." ],
+  "challenges" : [ "Structuring operational data for useful retrieval.", "Balancing local-model response quality and execution speed.", "Combining structured analytics with LLM-generated explanations." ],
+  "decisions" : [ "Used retrieval-augmented generation to ground responses in project data.", "Combined vector-based retrieval with structured operational analytics.", "Used locally run Qwen models via Ollama.", "Focused the first assistant scope on forecasting, resource allocation, and scheduling." ],
+  "codeSnippets" : [ ],
+  "logUpdates" : [ "Developed the operational-intelligence project in April 2026.", "Organized historical alert, log, and staffing data for analysis.", "Explored local Qwen variants for practical response times." ],
+  "futureUpdates" : [ ],
+  "sectionTitles" : {
+    "problemStatment" : "Company Solutions",
+    "responsibilities" : "My Role",
+    "features" : "Support Goals",
+    "challenges" : "Challenges",
+    "decisions" : "Technical Decisions",
+    "logUpdates" : "Update Logs",
+    "futureUpdates" : "Future Plans"
+  },
+  "longDescriptionEn" : true,
+  "problemStatmentEn" : true,
+  "responsibilitiesEn" : true,
+  "skillsEn" : true,
+  "featuresEn" : true,
+  "challengesEn" : true,
+  "decisionsEn" : true,
+  "codeSnippetsEn" : false,
+  "logUpdatesEn" : true,
+  "futureUpdatesEn" : false,
+  "imageFileInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "videoFileInfo" : {
+    "id" : "ed85a58d-8bd1-426a-86c3-d139200c99f4",
+    "path" : "/videos/ed85a58d-8bd1-426a-86c3-d139200c99f4-demo_2_trimmed.mp4"
+  },
+  "sysFlowDiagramFileInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "galleryImagesInfo" : [ {
+    "id" : "a81cd502-a084-47e6-9b67-ed0da5d5344e",
+    "path" : "/images/a81cd502-a084-47e6-9b67-ed0da5d5344e-forecast-query_1.jpg"
+  }, {
+    "id" : "2a12afa8-4566-43d9-a266-11fed2421bf9",
+    "path" : "/images/2a12afa8-4566-43d9-a266-11fed2421bf9-forecast-query_3.jpg"
+  }, {
+    "id" : "74cbb080-313b-42e6-b66d-39088e61e1fd",
+    "path" : "/images/74cbb080-313b-42e6-b66d-39088e61e1fd-forecast-query_4.jpg"
+  } ],
+  "liveDemoPath" : "",
+  "imageUrl" : "assets/images/projects/pulseops-ai.png",
+  "liveDemoUrl" : "",
+  "githubUrl" : "",
+  "videoURL" : "",
+  "sysFlowDiagramPath" : "assets/projects/process.png",
+  "galleryImages" : [ "assets/projects/process.png" ]
 } ]

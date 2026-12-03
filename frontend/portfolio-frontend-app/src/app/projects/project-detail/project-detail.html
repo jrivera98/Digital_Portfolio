@@ -44,18 +44,15 @@
                     </p>
                 </div>
 
-                <div class="col-12 col-lg-3 project-detail-sum-col status-col">
-                    <!-- <i class="bi bi-broadcast-pin"></i>
-                    <p>Status</p>
-                    <p class="project-detail-sum-text">Live</p> -->
-
+                <div class="col-12 col-lg-3 project-detail-sum-col status-col"
+                     [class.status-in-dev]="projectStatus === 'In Dev'">
                     <div class="status-icon">
-                        <i class="bi bi-check-circle"></i>
+                        <i class="bi bi-check-circle" aria-hidden="true"></i>
                     </div>
 
                     <div class="status-content">
                         <p>Status</p>
-                        <p class="project-detail-sum-text">Live</p>
+                        <p class="project-detail-sum-text">{{ projectStatus }}</p>
                     </div>
                 </div>
 
@@ -84,6 +81,7 @@
                 </div>
             </div>
 
+            @if (isSectionEnabled('longDescriptionEn')) {
             <!-- project overview -->
             <div class="project-detail-overview-row">
                 <div class="overview-row">
@@ -100,160 +98,134 @@
                 </div>
             </div>
 
+            }
+
+            @if (isSectionEnabled('problemStatmentEn')) {
             <!-- problem statements -->
             <div class="project-row problem-row">
-                <h4 class="problem-statement-title">Issue this fixes</h4>
+                <h4 class="problem-statement-title">{{ sectionTitles.problemStatment }}</h4>
                 <p>{{getProjectDetailInfo.problemStatment}}</p>
             </div>
 
+            }
+
             <!-- role /tech stack -->
-            <div class="row project-row role-tech-row">
-                <!-- my roles -->
-                <div class="col-12 col-lg-6 role-col">
-                    <h4>My Role</h4>
-
-                    <!-- for -->
-                    <ul>
-                        @for (item of getProjectDetailInfo.responsibilities; track $index) 
-                        {
-                    
-                            <li>{{item}}</li>
-                        }
-                    </ul>
+            @if (isSectionEnabled('skillsEn') || isSectionEnabled('responsibilitiesEn')) {
+                <div class="row project-row role-tech-row"
+                     [class.single-section]="!isSectionEnabled('skillsEn') || !isSectionEnabled('responsibilitiesEn')">
+                    @if (isSectionEnabled('skillsEn')) {
+                        <div class="col-12 col-lg-6 tech-stack-col">
+                            <h4>Tech Stack</h4>
+                            <div class="tech-stack-grid">
+                                @for (skill of getProjectDetailInfo.skills; track $index) {
+                                    <div class="tech-tag"><p>{{skill}}</p></div>
+                                }
+                            </div>
+                        </div>
+                    }
+                    @if (isSectionEnabled('responsibilitiesEn')) {
+                        <div class="col-12 col-lg-6 role-col">
+                            <h4>{{ sectionTitles.responsibilities }}</h4>
+                            <ul>
+                                @for (item of getProjectDetailInfo.responsibilities; track $index) {
+                                    <li>{{item}}</li>
+                                }
+                            </ul>
+                        </div>
+                    }
                 </div>
-                
-                <!-- tech stack -->
-                <div class="col-12 col-lg-6 tech-stack-col">
-                    <h4>Tech Stack</h4>
+            }
 
-                    <div class="tech-stack-grid">
+            <!-- architecture/ features -->
+            @if (getProjectDetailInfo.sysFlowDiagramFileInfo?.path) {
+                @if (getisLandscape) {
+                    <div class="project-row architecture-landscape-row">
+                        <h4 class="project-architecture-title">Architecture</h4>
+                        <img class="project-architecture-img"
+                            [src]="mediaUrl(getProjectDetailInfo.sysFlowDiagramFileInfo.path)"
+                            alt="Project system flow diagram">
+                    </div>
 
-                        <!-- for -->
-                        @for (skill of getProjectDetailInfo.skills; track $index) 
-                        {
-                            <div class="tech-tag">
-                                <!-- <i>leave blank for now</i> -->
-                                <p>{{skill}}</p>
+                    @if (isSectionEnabled('featuresEn')) {
+                        <div class="project-row features-full-row">
+                            <h4>{{ sectionTitles.features }}</h4>
+                            <div class="project-feat-row">
+                                @for (feat of getProjectDetailInfo.features; track $index) {
+                                    <div class="feat-tag"><p class="feat-text">{{feat}}</p></div>
+                                }
+                            </div>
+                        </div>
+                    }
+                } @else {
+                    <div class="row project-row architecture-feature-row"
+                         [class.single-section]="!isSectionEnabled('featuresEn')">
+                        <div class="col-12 col-lg-6 project-architecture-col">
+                            <h4 class="project-architecture-title">Architecture</h4>
+                            <img class="project-architecture-img"
+                                [src]="mediaUrl(getProjectDetailInfo.sysFlowDiagramFileInfo.path)"
+                                alt="Project architecture diagram">
+                        </div>
+
+                        @if (isSectionEnabled('featuresEn')) {
+                            <div class="col-12 col-lg-6 project-features-col">
+                                <h4>{{ sectionTitles.features }}</h4>
+                                <div class="project-feat-row">
+                                    @for (feat of getProjectDetailInfo.features; track $index) {
+                                        <div class="feat-tag"><p class="feat-text">{{feat}}</p></div>
+                                    }
+                                </div>
                             </div>
                         }
                     </div>
-                </div>
-            </div>
-
-            <!-- architecture/ features -->
-            @if(!getProjectDetailInfo.sysFlowDiagramFileInfo)
-            {
-            @if(getisLandscape) 
-                {
-                    <!-- architecture -->
-                    <div class="project-row architecture-landscape-row">
-                        <h4 class="project-architecture-title">Architecture</h4>
-
-                        <!-- <img class="project-architecture-img" [src]="getProjectDetailInfo.sysFlowDiagramPath" alt="Project sys flow diagram"> -->
-                        <img class="project-architecture-img" [src]="getProjectDetailInfo.sysFlowDiagramFileInfo" alt="Project sys flow diagram">
-                    </div>
-
-                    <!-- features -->
+                }
+            } @else {
+                @if (isSectionEnabled('featuresEn')) {
                     <div class="project-row features-full-row">
-                        <h4>Features</h4>
-
+                        <h4>{{ sectionTitles.features }}</h4>
                         <div class="project-feat-row">
-                            <!-- for -->
-                            @for (feat of getProjectDetailInfo.features; track $index) 
-                            {
-                                <div class="feat-tag">
-                                    <!-- <p class="feat-title">title {{$index +1}}</p> -->
-                                    <p class="feat-text">{{feat}}</p>
-                                </div>
+                            @for (feat of getProjectDetailInfo.features; track $index) {
+                                <div class="feat-tag"><p class="feat-text">{{feat}}</p></div>
                             }
                         </div>
                     </div>
                 }
-                @else
-                {
-                    <div class="row project-row architecture-feature-row">
-                        <!-- architecture -->
-                        <div class="col-12 col-lg-6 project-architecture-col">
-                            <h4 class="project-architecture-title">Architecture</h4>
-
-                            <!-- <img class="project-architecture-img" [src]="getProjectDetailInfo.sysFlowDiagramPath" alt="Project architecture diagram"> -->
-                            <img class="project-architecture-img" [src]="getProjectDetailInfo.sysFlowDiagramFileInfo" alt="Project architecture diagram">
-
-                        </div>
-
-                        <!-- features -->
-                        <div class="col-12 col-lg-6 project-features-col">
-                            <h4>Features</h4>
-
-                            <div class="project-feat-row">
-                                <!-- for -->
-                                @for (feat of getProjectDetailInfo.features; track $index) 
-                                {
-                                    <div class="feat-tag">
-                                        <!-- <p class="feat-title">title {{$index+1}}</p> -->
-                                        <p class="feat-text">{{feat}}</p>
-                                    </div>
-                                }
-                            </div>
-                        </div>
-                    </div>
-                }
             }
-            @else 
-            {
-                <!-- features -->
-                <div class="project-row features-full-row">
-                    <h4>Features</h4>
 
-                    <div class="project-feat-row">
-                        <!-- for -->
-                        @for (feat of getProjectDetailInfo.features; track $index) 
-                        {
-                            <div class="feat-tag">
-                                <!-- <p class="feat-title">title {{$index +1}}</p> -->
-                                <p class="feat-text">{{feat}}</p>
-                            </div>
-                        }
-                    </div>
-                </div>
-            }
-            
             <!-- challenges/decisions -->
-            <div class="row project-row challenge-decision-row">
-                <!-- challenges -->
-                <div class="col-12 col-lg-6 project-challenges-col">
-                    <h4 class="project-section-title">Challenges</h4>
-
-                    <!-- for -->
-                    <ul>
-                        @for (challenge of getProjectDetailInfo.challenges; track $index)
-                        {
-                            <li>{{ challenge }}</li>
-                        }
-                    </ul>
+            @if (isSectionEnabled('challengesEn') || isSectionEnabled('decisionsEn')) {
+                <div class="row project-row challenge-decision-row"
+                     [class.single-section]="!isSectionEnabled('challengesEn') || !isSectionEnabled('decisionsEn')">
+                    @if (isSectionEnabled('challengesEn')) {
+                        <div class="col-12 col-lg-6 project-challenges-col">
+                            <h4 class="project-section-title">{{ sectionTitles.challenges }}</h4>
+                            <ul>
+                                @for (challenge of getProjectDetailInfo.challenges; track $index) {
+                                    <li>{{ challenge }}</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+                    @if (isSectionEnabled('decisionsEn')) {
+                        <div class="col-12 col-lg-6 project-decisions-col">
+                            <h4 class="project-section-title">{{ sectionTitles.decisions }}</h4>
+                            <ul>
+                                @for (decision of getProjectDetailInfo.decisions; track $index) {
+                                    <li>{{ decision }}</li>
+                                }
+                            </ul>
+                        </div>
+                    }
                 </div>
-
-                <!-- decisions -->
-                <div class="col-12 col-lg-6 project-decisions-col">
-                    <h4 class="project-section-title">decisions</h4>
-
-                    <!-- for -->
-                    <ul>
-                        @for (decision of getProjectDetailInfo.decisions; track $index) 
-                        {
-                            <li>{{ decision }}</li>
-                        }
-                    </ul>
-                </div>
-            </div>
+            }
 
             <!-- video demo/ code snippets -->
-            <div class="row project-row demo-code-row">
+            <div class="row project-row demo-code-row"
+                 [class.single-section]="!isSectionEnabled('codeSnippetsEn')">
                 <div class="col-12 col-lg-5 vid-demo-col">
                     @if (isVideoDemoAvailable)
                     {
                         <!-- video demo -->
-                        <video class="project-vid-demo" [src]="getProjectDetailInfo.videoFileInfo" controls></video>
+                        <video class="project-vid-demo" [src]="mediaUrl(getProjectDetailInfo.videoFileInfo.path)" controls></video>
                     }
                     @else 
                     {
@@ -265,6 +237,7 @@
                 </div>
 
                 <!-- code snippets -->
+                @if (isSectionEnabled('codeSnippetsEn')) {
                 <div class="col-12 col-lg-7 code-snippet-col">
                     <h4 class="project-section-title">Code Snippets</h4>
 
@@ -319,7 +292,8 @@
                             </div>
                         }
                     </div>
-                </div>    
+                </div>
+                }
             </div>
 
             @if(getProjectDetailInfo.liveDemoPath !== "")
@@ -327,8 +301,6 @@
                 <!-- live demo chat window -->
                 <app-live-demo [project]="getProjectDetailInfo"></app-live-demo>
             }
-            @else 
-            {
                 <!-- display project photo gallary here -->
                 <!-- project photo gallery -->
                 @if (getProjectDetailInfo.galleryImagesInfo && getProjectDetailInfo.galleryImagesInfo.length > 0) 
@@ -342,7 +314,7 @@
                                     [ngClass]="getGalleryCardClass(i)"
                                 >
                                     <img
-                                        [src]="imagePath"
+                                        [src]="mediaUrl(imagePath.path)"
                                         [alt]="getProjectDetailInfo.name + ' gallery image ' + (i + 1)"
                                         class="gallery-img"
                                     >
@@ -375,36 +347,34 @@
                     </div>
                 }
                 
-            }
             
-            <!-- Update Log / furture plans -->
-            <div class="row project-row logs-plans-row" [class.logs-stacked]="shouldStackLogsandPlans">
-                <!-- Update Log -->
-                <div class="col-12 col-lg-6 project-logs">
-                    <h4 class="project-section-title">Update Logs</h4>
-
-                    <!-- for -->
-                    <ul>
-                        @for (update of getProjectDetailInfo.logUpdates; track $index) 
-                        {
-                            <li>{{ update }}</li>
-                        }
-                    </ul>
+            <!-- Update Log / future plans -->
+            @if (isSectionEnabled('logUpdatesEn') || isSectionEnabled('futureUpdatesEn')) {
+                <div class="row project-row logs-plans-row"
+                     [class.logs-stacked]="shouldStackLogsandPlans"
+                     [class.single-section]="!isSectionEnabled('logUpdatesEn') || !isSectionEnabled('futureUpdatesEn')">
+                    @if (isSectionEnabled('logUpdatesEn')) {
+                        <div class="col-12 col-lg-6 project-logs">
+                            <h4 class="project-section-title">{{ sectionTitles.logUpdates }}</h4>
+                            <ul>
+                                @for (update of getProjectDetailInfo.logUpdates; track $index) {
+                                    <li>{{ update }}</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+                    @if (isSectionEnabled('futureUpdatesEn')) {
+                        <div class="col-12 col-lg-6 project-future-plans">
+                            <h4 class="project-section-title">{{ sectionTitles.futureUpdates }}</h4>
+                            <ul>
+                                @for (plan of getProjectDetailInfo.futureUpdates; track $index) {
+                                    <li>{{ plan }}</li>
+                                }
+                            </ul>
+                        </div>
+                    }
                 </div>
-
-                <!-- furture plans -->
-                <div class="col-12 col-lg-6 project-future-plans">
-                    <h4 class="project-section-title">Future plans</h4>
-
-                    <!-- for -->
-                    <ul>
-                        @for (plan of getProjectDetailInfo.futureUpdates; track $index)
-                        {
-                            <li>{{ plan }}</li>
-                        }
-                    </ul>
-                </div>
-            </div>            
+            }
         </div>
         }
         @else 

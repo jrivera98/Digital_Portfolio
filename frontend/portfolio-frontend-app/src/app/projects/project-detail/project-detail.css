@@ -307,6 +307,15 @@
   line-height: 1;
 }
 
+/* Admin-selected In Dev status: keep the icon shape, change green to blue. */
+.status-col.status-in-dev .status-icon {
+  color: var(--pf-electric-blue);
+  background: rgba(59, 130, 246, 0.08);
+  box-shadow:
+    inset 0 0 0 1px rgba(59, 130, 246, 0.28),
+    0 0 16px rgba(59, 130, 246, 0.16);
+}
+
 .status-content {
   display: flex;
   flex-direction: column;
@@ -451,7 +460,7 @@
    ========================================================= */
 
 .role-col,
-.tech-stack-col,
+/* .tech-stack-col, */
 .vid-demo-col,
 .code-snippet-col {
   padding: 1.25rem;
@@ -1442,4 +1451,17 @@
   .project-gallery-controls {
     margin-top: 1.2rem;
   }
+}
+
+/* =========================================================
+   OPTIONAL SECTION LAYOUT
+   Let the remaining section fill the row when its partner
+   is disabled in the admin editor.
+   ========================================================= */
+.role-tech-row.single-section,
+.architecture-feature-row.single-section,
+.challenge-decision-row.single-section,
+.demo-code-row.single-section,
+.logs-plans-row.single-section {
+  grid-template-columns: minmax(0, 1fr);
 }

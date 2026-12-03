@@ -70,7 +70,7 @@
                         <div class="project-card">
                             <div class="project-img">
                                 <!-- <img [src]="project.imageFileInfo.path" [alt]="project.name"> -->
-                                <img [src]="project.imageFileInfo?.path || 'assets/JSoftware_default_coming_soon.png'"
+                                <img [src]="mediaUrl(project.imageFileInfo.path) || 'assets/JSoftware_default_coming_soon.png.png'"
                                      [alt]="project.name">
                                 <p class="project-catagory">
                                     {{ project.category }}

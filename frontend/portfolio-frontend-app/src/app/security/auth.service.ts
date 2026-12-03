@@ -46,14 +46,13 @@ export class AuthService
     }
 
     //public methods-------------------------------------------------------------------------
-    adminLogin(formData:AdminSchema):Observable<string>
+    adminLogin(formData:AdminSchema):Observable<LoginResponse>
     {
-        return this.http.post<string>(this.loginUrl,formData).pipe(
+        return this.http.post<LoginResponse>(this.loginUrl,formData).pipe(
             tap((response)=>
             {
-                localStorage.setItem(this.tokenKey,response)
-                console.log("session token:");
-                console.log(response);
+                localStorage.setItem(this.tokenKey, response.token);
+                this.adminSignal.set(true);
             })
         );
     }

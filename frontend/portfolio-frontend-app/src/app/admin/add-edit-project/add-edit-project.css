@@ -224,6 +224,106 @@
   white-space: pre;
 }
 
+/* ---------------------------------------------
+   Project Status (Live / In Dev)
+   --------------------------------------------- */
+
+.edit-status-fieldset {
+  min-width: 0;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.edit-status-legend {
+  width: auto;
+  float: none;
+  margin: 0 0 0.7rem;
+  padding: 0;
+  color: var(--pf-text-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.edit-status-options {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.edit-status-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.9rem;
+  min-width: 9rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.85rem;
+  background: rgba(6, 8, 22, 0.65);
+  color: var(--pf-text-secondary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.edit-status-option:hover {
+  background: rgba(255, 255, 255, 0.065);
+}
+
+.edit-status-option:focus-within {
+  outline: 2px solid var(--pf-electric-blue);
+  outline-offset: 3px;
+}
+
+.edit-status-option input[type="radio"] {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.edit-status-option i {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.edit-status-live input[type="radio"] {
+  accent-color: var(--pf-terminal-green);
+}
+
+.edit-status-live i {
+  color: var(--pf-terminal-green);
+}
+
+.edit-status-live.is-selected {
+  color: var(--pf-text-primary);
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.09);
+  box-shadow: 0 0 1.15rem rgba(34, 197, 94, 0.08);
+}
+
+.edit-status-in-dev input[type="radio"] {
+  accent-color: var(--pf-electric-blue);
+}
+
+.edit-status-in-dev i {
+  color: var(--pf-electric-blue);
+}
+
+.edit-status-in-dev.is-selected {
+  color: var(--pf-text-primary);
+  border-color: rgba(59, 130, 246, 0.48);
+  background: rgba(59, 130, 246, 0.1);
+  box-shadow: 0 0 1.15rem rgba(59, 130, 246, 0.1);
+}
+
 /* File Uploads */
 .resource-upload-field { width: 100%; }
 
@@ -496,6 +596,9 @@
 }
 
 @media (max-width: 520px) {
+  .edit-status-options { flex-direction: column; }
+  .edit-status-option { width: 100%; }
+
   .edit-project-page { padding: 1rem; }
   .edit-form-card { padding: 1rem; }
 
@@ -507,4 +610,119 @@
   }
 
   .selected-file p { font-size: 0.72rem; }
+}
+
+.edit-project-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.section-heading-field { flex: 1; }
+.edit-project-fields:disabled { opacity: 0.7; }
+.saved-file-row a, .gallery-file-entry a { color: var(--pf-electric-blue); }
+
+
+/* =========================================================
+   SECTION VISIBILITY SWITCHES
+   Each switch controls the public page, not editor content.
+   ========================================================= */
+.edit-field-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.edit-section-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  flex: 0 0 auto;
+  cursor: pointer;
+  color: var(--pf-text-muted);
+  user-select: none;
+}
+
+.edit-section-switch-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+
+.edit-section-switch input[type="checkbox"] {
+  position: absolute;
+  right: 1.8rem;
+  width: 2.7rem;
+  height: 1.5rem;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.edit-section-switch-track {
+  position: relative;
+  display: inline-block;
+  width: 2.7rem;
+  height: 1.5rem;
+  flex: 0 0 2.7rem;
+  border-radius: 999px;
+  background: rgba(156, 163, 175, 0.23);
+  box-shadow: inset 0 0 0 1px rgba(156, 163, 175, 0.28);
+  transition: background 180ms ease, box-shadow 180ms ease;
+}
+
+.edit-section-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: #f3f4f6;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.24);
+  transition: transform 180ms ease;
+}
+
+.edit-section-switch.is-on .edit-section-switch-track {
+  background: rgba(59, 130, 246, 0.85);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.2);
+}
+
+.edit-section-switch.is-on .edit-section-switch-track::after {
+  transform: translateX(1.2rem);
+}
+
+.edit-section-switch:has(input:focus-visible) .edit-section-switch-track {
+  outline: 2px solid var(--pf-electric-blue);
+  outline-offset: 3px;
+}
+
+.edit-section-switch-state {
+  min-width: 1.55rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--pf-text-muted);
+}
+
+.edit-section-switch.is-on .edit-section-switch-state {
+  color: #93c5fd;
+}
+
+@media (max-width: 768px) {
+  .edit-field-heading-row {
+    align-items: flex-start;
+  }
+  .edit-section-switch {
+    justify-content: flex-start;
+  }
 }

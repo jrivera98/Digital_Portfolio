@@ -1,4 +1,5 @@
 import { Component,signal, output, DestroyRef, inject, computed } from '@angular/core';
+import { projectMediaUrl } from '../models/project-media';
 import { Project } from '../models/project.model';
 import { form, FormField } from '@angular/forms/signals';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
@@ -27,6 +28,8 @@ interface filterSchema
 })
 export class Projects 
 {
+  mediaUrl = projectMediaUrl;
+
   private projectInfoList$!: Observable<Project[]>;
   projectList:Project[] = [];
   categoryList:Array<string> = [];

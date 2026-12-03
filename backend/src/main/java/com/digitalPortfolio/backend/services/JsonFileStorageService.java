@@ -63,6 +63,7 @@ public class JsonFileStorageService
        initJsonFile(this.jobExpJsonPath);
 
        initJsonFile(this.learningExpJsonPath);
+       initJsonFile(this.resourceJsonPath);
 
        //ADMIN
        initJsonFile(this.adminAuthJsonPath);
@@ -262,6 +263,7 @@ public class JsonFileStorageService
     //update project info by given id
     public synchronized String updateProjectRecordById(String id, ProjectInfo updatedInfo)
     {
+        updatedInfo.setId(id);
         List<ProjectInfo> records = findAll(this.projectsJsonPath, new TypeReference<List<ProjectInfo>>() {});
 
         //remove old record
@@ -275,6 +277,9 @@ public class JsonFileStorageService
     //add project info to file
     public synchronized String addProjectRecord(ProjectInfo newRec)
     {
+        if (newRec.getId() == null || newRec.getId().isBlank()) {
+            newRec.setId(java.util.UUID.randomUUID().toString());
+        }
         List<ProjectInfo> records = findAll(this.projectsJsonPath, new TypeReference<List<ProjectInfo>>() {});
 
         records.add(newRec);

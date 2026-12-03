@@ -1,5 +1,3 @@
-
-
 package com.digitalPortfolio.backend.config;
 
 import java.util.List;
@@ -71,6 +69,8 @@ public class SecurityConfig
             .authorizeHttpRequests(auth -> auth
                 // Browser preflight requests
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/images/**", "/videos/**", "/documents/**").permitAll()
+                .requestMatchers(HttpMethod.HEAD, "/images/**", "/videos/**", "/documents/**").permitAll()
 
                 //auth endpoints should be public
                 .requestMatchers(HttpMethod.POST,"/api/auth/login").permitAll()

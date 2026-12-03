@@ -1,264 +1,169 @@
-import { Component, inject,AfterViewInit, input, output, signal } from '@angular/core';
-import { Project } from '../../models/project.model';
+import { Component, inject, signal } from '@angular/core';
+import { Project, ProjectStatus, ProjectSectionVisibility, projectSectionVisibility, projectSectionTitles } from '../../models/project.model';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { ProjectsInfo } from '../../../assets/data/info';
-import { resolve } from '@angular/compiler-cli';
-import sizeOf from 'image-size';
-import { convertToObject } from 'typescript';
 import { LiveDemo } from './live-demo/live-demo';
 import { Observable, shareReplay } from 'rxjs';
 import { Api } from '../../services/api';
-import { normalizeExtraEntryPoints } from '@angular-devkit/build-angular/src/tools/webpack/utils/helpers';
+import { normalizeProject, projectMediaUrl } from '../../models/project-media';
 import { NgClass } from '@angular/common';
-
-interface ImgDimensions{
-  height:number;
-  width:number;
-  type?: string;
-}
 
 @Component({
   selector: 'app-project-detail',
-  imports: [RouterLink,LiveDemo,NgClass],
+  imports: [RouterLink, LiveDemo, NgClass],
   templateUrl: './project-detail.html',
   styleUrl: './project-detail.css',
 })
 export class ProjectDetail {
+  mediaUrl = projectMediaUrl;
 
-  //signals
-  // projectDetailInfo = input.required<Project>();
-  private projectId:string|null = "";
-  private projectCategory:string|null = "";
-  private isLandscape:boolean = false;
+  get sectionTitles() {
+    return projectSectionTitles(this.selectedProject!);
+  }
+
+  private projectId: string | null = '';
+  private projectCategory: string | null = '';
+  private isLandscape = signal(false);
   private route = inject(ActivatedRoute);
-  private selected$!:Observable<Project>;
-  private selectedProject?:Project;
+  private selected$!: Observable<Project>;
+  private selectedProject?: Project;
   private isProjectLoaded = signal(false);
   private activeGalleryIndex = signal(0);
 
-  testPro = "assets/projects/pro.png"
-  testLand = "assets/projects/process.png"
+  constructor(private projectService: Api) {}
 
-  private allProjects = ProjectsInfo;
-  // project: any;
-
-  // private setProjectDetailInfo()
-  // {
-  //   //return project value not the signal
-  //   // return this.projectDetailInfo();
-
-  //   //return this.users.find((user)=>user.id ===this.selectedId)!;
-
-  //   let currentProjectGroup = this.allProjects.find((projectGroup)=>projectGroup.projectCategory === this.projectCategory)!; 
-
-  //   this.selectedProject = currentProjectGroup.projects.find((project)=> project.id === this.projectId);
-  // }
-
-  constructor(private projectService:Api){};
-
-  ngOnInit()
-  {
-    console.log("detail page open!");
-    // console.log(this.projectDetailInfo());
-
+  ngOnInit(): void {
     this.isProjectLoaded.set(false);
 
-
-    //get id from url
-    this.route.paramMap.subscribe(params => 
-    {
+    this.route.paramMap.subscribe(params => {
       this.projectCategory = params.get('Category');
       this.projectId = params.get('id');
-      //this.projectId = this.route.snapshot.paramMap.get('id');
     });
 
-    console.log(this.projectCategory);
-    console.log(this.projectId);
+    this.selected$ = this.projectService.getProjectById(this.projectId!).pipe(
+      shareReplay(1)
+    );
 
-    // this.setProjectDetailInfo();
-    //set selected project details
-    // this.selectedProject =
-    this.selected$ = this.projectService.getProjectById(this.projectId!).pipe(shareReplay(1));
-    
-    this.selected$.subscribe(
-    {
-      next: (selection)=>
-      {
-        console.log("selection");
-        console.log(selection);
-
-        this.selectedProject ={...selection};
-
-        console.log(this.selectedProject);
-
+    this.selected$.subscribe({
+      next: selection => {
+        // Preserve the status from the server even if normalization omits unknown fields.
+        // Older records without a status previously appeared as Live.
+        this.selectedProject = {
+          ...normalizeProject(selection),
+          ...projectSectionVisibility(selection),
+          status: selection.status === 'In Dev' ? 'In Dev' : 'Live',
+        };
+        this.activeGalleryIndex.set(0);
+        this.isArchitectureLandscape();
+        this.isProjectLoaded.set(true);
+      },
+      error: error => {
+        console.error('Failed to load project details', error);
+        this.selectedProject = undefined;
         this.isProjectLoaded.set(true);
       }
     });
-
-    // this.isArchitectureLandscape();
-    this.isArchitectureLandscape();
-
   }
-  // export class ProjectDetail implements AfterViewInit {
-  // constructor(private route: ActivatedRoute) {}
 
-  ngAfterViewInit() 
-  {
-  
-    this.route.fragment.subscribe(fragment => 
-    {
-      if (fragment) 
-      {
-          // Scroll to the element smoothly
-          document.getElementById(fragment)
-            ?.scrollIntoView({ behavior: 'smooth' });
-      } 
-      else 
-      {
-          // No fragment → start at top
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+  ngAfterViewInit(): void {
+    this.route.fragment.subscribe(fragment => {
+      if (fragment) {
+        document.getElementById(fragment)?.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     });
   }
 
-// private methods----------------------------------------------------------------------
-  private isArchitectureLandscape(): void 
-  {
-    const imagePath = this.selectedProject?.sysFlowDiagramFileInfo;
+  // Private methods -----------------------------------------------------
+  private isArchitectureLandscape(): void {
+    const imagePath = this.selectedProject?.sysFlowDiagramFileInfo?.path;
 
-    console.log('selected project:', this.selectedProject);
-    console.log('image path:', imagePath);
-
-    // if (!imagePath || imagePath.trim() === '') 
-    if (imagePath?.path== '') 
-    {
-      console.warn('No architecture image path found.');
-      this.isLandscape = false;
+    if (!imagePath) {
+      this.isLandscape.set(false);
       return;
     }
 
     const img = new Image();
-
     img.onload = () => {
-      console.log('IMAGE LOADED');
-      console.log('Width:', img.naturalWidth);
-      console.log('Height:', img.naturalHeight);
-
-      this.isLandscape = img.naturalWidth > img.naturalHeight;
+      this.isLandscape.set(img.naturalWidth > img.naturalHeight);
     };
-
-    img.onerror = (error) => {
-      console.error('IMAGE FAILED TO LOAD:', imagePath);
-      console.error(error);
-      this.isLandscape = false;
+    img.onerror = () => {
+      this.isLandscape.set(false);
     };
-
-    if (imagePath?.path != undefined)
-    {
-      img.src = imagePath.path;
-      console.log('image src set to:', img.src);
-
-    }
+    img.src = this.mediaUrl(imagePath);
   }
 
-  //getter ----------------------------------------------------------------------------
-  get getisLandscape ():boolean
-  {
-
-    // this.isLandscape = true;
-    // this.isLandscape = false;
-
-    console.log("getisLandscape"+this.isLandscape)
-    return this.isLandscape;
+  // Getters -------------------------------------------------------------
+  get getisLandscape(): boolean {
+    return this.isLandscape();
   }
 
-  get isVideoDemoAvailable():boolean
-  {
-    const videoDemoPath = this.selectedProject?.videoFileInfo?.path;
-
-    if (!videoDemoPath) return false;
-    else return true;
+  get isVideoDemoAvailable(): boolean {
+    return !!this.selectedProject?.videoFileInfo?.path;
   }
 
-  get getProjectDetailInfo()
-  {
-     return this.selectedProject;
+  get getProjectDetailInfo(): Project | undefined {
+    return this.selectedProject;
   }
 
-  get shouldStackLogsandPlans():boolean
-  {
-    if (!this.getProjectDetailInfo) 
-    {
-      return false;
-    }
+  /** Older JSON records without a status retain the previous Live appearance. */
+  get projectStatus(): ProjectStatus {
+    return this.selectedProject?.status === 'In Dev' ? 'In Dev' : 'Live';
+  }
 
-    const logUpdates = this.getProjectDetailInfo.logUpdates || [];
-    const futureUpdates = this.getProjectDetailInfo.futureUpdates || [];
+  /** A missing flag on a legacy JSON project means the section is visible. */
+  isSectionEnabled(section: keyof ProjectSectionVisibility): boolean {
+    return this.selectedProject?.[section] !== false;
+  }
 
+  get shouldStackLogsandPlans(): boolean {
+    if (!this.selectedProject) return false;
+
+    const logUpdates = this.isSectionEnabled('logUpdatesEn') ? (this.selectedProject.logUpdates || []) : [];
+    const futureUpdates = this.isSectionEnabled('futureUpdatesEn') ? (this.selectedProject.futureUpdates || []) : [];
     const totItems = logUpdates.length + futureUpdates.length;
-
     const totTextLength = logUpdates.join(' ').length + futureUpdates.join(' ').length;
 
     return totItems > 10 || totTextLength > 650;
   }
 
-  get codeSnippets()
-  {
-    // const codeSnippets = this.selectedProject?.codeSnippets;
-
+  get codeSnippets() {
     return this.selectedProject?.codeSnippets;
   }
 
-  get checkProjectLoaded()
-  {
+  get checkProjectLoaded() {
     return this.isProjectLoaded;
   }
 
-  //public methods -------------------------------------------------------
-
-  previousGalleryImage(): void 
-  {
-    const images = this.selectedProject?.imageFileInfo.path;
-
+  // Public methods ------------------------------------------------------
+  previousGalleryImage(): void {
+    const images = this.selectedProject?.galleryImagesInfo;
     if (!images || images.length <= 1) return;
 
-    this.activeGalleryIndex.update((currentIndex) =>
+    this.activeGalleryIndex.update(currentIndex =>
       currentIndex === 0 ? images.length - 1 : currentIndex - 1
     );
   }
 
-  nextGalleryImage(): void 
-  {
-    const images = this.selectedProject?.imageFileInfo.path;
-
+  nextGalleryImage(): void {
+    const images = this.selectedProject?.galleryImagesInfo;
     if (!images || images.length <= 1) return;
 
-    this.activeGalleryIndex.update((currentIndex) =>
+    this.activeGalleryIndex.update(currentIndex =>
       currentIndex === images.length - 1 ? 0 : currentIndex + 1
     );
   }
 
-  getGalleryCardClass(index: number): string 
-  {
-    const images = this.selectedProject?.imageFileInfo.path;
-
-    if (!images || images.length === 0) {
-      return 'gallery-card-hidden';
-    }
+  getGalleryCardClass(index: number): string {
+    const images = this.selectedProject?.galleryImagesInfo;
+    if (!images || images.length === 0) return 'gallery-card-hidden';
 
     const total = images.length;
     const activeIndex = this.activeGalleryIndex();
-
     let offset = index - activeIndex;
 
-    // Wrap the offset so the carousel loops cleanly
-    if (offset > total / 2) {
-      offset -= total;
-    }
-
-    if (offset < -total / 2) {
-      offset += total;
-    }
+    if (offset > total / 2) offset -= total;
+    if (offset < -total / 2) offset += total;
 
     if (offset === 0) return 'gallery-card-active';
     if (offset === -1) return 'gallery-card-left';
@@ -268,5 +173,4 @@ export class ProjectDetail {
 
     return 'gallery-card-hidden';
   }
-
 }

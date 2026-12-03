@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import { ENVIRONMENT,ADMIN_API_URLS } from '../../environment/environment';
 import { HttpClient } from '@angular/common/http';
-import { Observable, shareReplay } from 'rxjs';
+import { Observable, map, shareReplay, tap } from 'rxjs';
 import { AboutInfo } from '../models/AboutInfo';
 import { JobExperienceItem } from '../models/job-experience-item.model';
 import { EmailSchema } from '../models/email-info';
 import { LearningExperienceItem } from '../models/learning-experience-item';
 import { Project } from '../models/project.model';
+import { normalizeProject } from '../models/project-media';
 
 interface StoredFileResponse
 {
@@ -69,6 +70,7 @@ export class Api
     if(!this.projectsCache$)
     {
       this.projectsCache$ = this.http.get<Project[]>(this.projectsUrl).pipe(
+        map(projects => projects.map(normalizeProject)),
         shareReplay({
           bufferSize:1,
           refCount:false
@@ -87,7 +89,7 @@ export class Api
 
   getProjectById(id:string):Observable<Project>
   {
-    return this.http.get<Project>(this.projectsUrl+"/project/"+id);
+    return this.http.get<Project>(this.projectsUrl+"/project/"+id).pipe(map(normalizeProject));
   }
 
   getLessonById(id:string):Observable<LearningExperienceItem>
@@ -111,7 +113,7 @@ export class Api
   addProject(newProject:Project):Observable<Map<string,Object>>
   {
     const addUrl = ADMIN_API_URLS.addProjectUrl;
-    return this.http.post<Map<string,Object>>(addUrl,newProject);
+    return this.http.post<Map<string,Object>>(addUrl,newProject).pipe(tap(() => this.refreshProjects()));
   }
   
   addJob(newJOb:JobExperienceItem):Observable<Map<string,Object>>
@@ -132,7 +134,7 @@ export class Api
     return this.http.post<StoredFileResponse>(addUrl,newFile);
   }
 
-  uploadFiles(newFiles:Array<FormData>):Observable<Array<StoredFileResponse>>
+  uploadFiles(newFiles:FormData):Observable<Array<StoredFileResponse>>
   {
     const addUrl:string = ADMIN_API_URLS.addFilesUrl;
     return this.http.post<Array<StoredFileResponse>>(addUrl,newFiles);
@@ -156,7 +158,7 @@ export class Api
     const editUrl = ADMIN_API_URLS.editProjectInfoUrl+"/"+id;
     console.log("test link");
     console.log(editUrl);
-    return this.http.put<string>(editUrl,updatedInfo);
+    return this.http.put<string>(editUrl,updatedInfo).pipe(tap(() => this.refreshProjects()));
   }
 
   //Delete--------------------------------------------------------------------------------------------

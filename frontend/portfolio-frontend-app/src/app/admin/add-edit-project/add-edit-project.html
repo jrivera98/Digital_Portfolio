@@ -10,8 +10,8 @@
 
             @if(isEdit)
             {
-                <button class="edit-cancel-top-btn" type="button" (click)="deleteProject($event)">
-                    Delete Job
+                <button class="edit-cancel-top-btn" type="button" [disabled]="isSaving()" (click)="deleteProject($event)">
+                    Delete Project
                 </button>
 
             }
@@ -24,6 +24,8 @@
         </div>
 
         <form class="edit-project-form" (submit)="submitProject($event)">
+            <fieldset class="edit-project-fields" [disabled]="isSaving()">
+            <p class="edit-card-description">Section headings are saved for this project and shown on its public page. Leave a heading blank to use its default.</p>
 
             <!-- Main Project Info -->
             <div class="edit-form-card">
@@ -101,6 +103,31 @@
                     </div>
                 </div>
 
+                <!-- Admin-controlled project status -->
+                <fieldset class="edit-status-fieldset">
+                    <legend class="edit-status-legend">Project Status</legend>
+                    <div class="edit-status-options">
+                        <label class="edit-status-option edit-status-live"
+                               [class.is-selected]="projectModel().status === 'Live'">
+                            <input type="radio" value="Live" [formField]="projectForm.status">
+                            <i class="bi bi-check-circle" aria-hidden="true"></i>
+                            <span>Live</span>
+                        </label>
+
+                        <label class="edit-status-option edit-status-in-dev"
+                               [class.is-selected]="projectModel().status === 'In Dev'">
+                            <input type="radio" value="In Dev" [formField]="projectForm.status">
+                            <i class="bi bi-check-circle" aria-hidden="true"></i>
+                            <span>In Dev</span>
+                        </label>
+                    </div>
+                    @if (projectForm.status().touched()) {
+                        @for (error of projectForm.status().errors(); track $index) {
+                            <span class="edit-field-error">{{ error.message }}</span>
+                        }
+                    }
+                </fieldset>
+
                 <div class="edit-form-field full-width">
                     <label>Short Description / Tagline</label>
                     <textarea rows="3" [formField]="projectForm.shortDescription"></textarea>
@@ -112,7 +139,16 @@
                 </div>
 
                 <div class="edit-form-field full-width">
-                    <label>Long Description / Overview</label>
+                    <div class="edit-field-heading-row">
+                        <label>Long Description / Overview</label>
+                        <label class="edit-section-switch" [class.is-on]="projectModel().longDescriptionEn">
+                            <span class="edit-section-switch-label">Show on project page</span>
+                            <input type="checkbox" [formField]="projectForm.longDescriptionEn"
+                                [attr.aria-label]="'Show Overview on project page'">
+                            <span class="edit-section-switch-track" aria-hidden="true"></span>
+                            <span class="edit-section-switch-state">{{ projectModel().longDescriptionEn ? 'On' : 'Off' }}</span>
+                        </label>
+                    </div>
                     <textarea rows="5" [formField]="projectForm.longDescription"></textarea>
                     @if (projectForm.longDescription().touched()) {
                         @for (error of projectForm.longDescription().errors(); track $index) {
@@ -122,7 +158,18 @@
                 </div>
 
                 <div class="edit-form-field full-width">
-                    <label>Problem Statement</label>
+                    <div class="edit-field-heading-row">
+                        <label for="problem-heading">Section heading</label>
+                        <label class="edit-section-switch" [class.is-on]="projectModel().problemStatmentEn">
+                            <span class="edit-section-switch-label">Show on project page</span>
+                            <input type="checkbox" [formField]="projectForm.problemStatmentEn"
+                                [attr.aria-label]="'Show Problem Statement on project page'">
+                            <span class="edit-section-switch-track" aria-hidden="true"></span>
+                            <span class="edit-section-switch-state">{{ projectModel().problemStatmentEn ? 'On' : 'Off' }}</span>
+                        </label>
+                    </div>
+                    <input id="problem-heading" type="text" [formField]="projectForm.sectionTitles.problemStatment" placeholder="Issue this fixes">
+                    <label>{{ projectModel().sectionTitles.problemStatment || 'Issue this fixes' }}</label>
                     <textarea rows="5" [formField]="projectForm.problemStatment"></textarea>
                     @if (projectForm.problemStatment().touched()) {
                         @for (error of projectForm.problemStatment().errors(); track $index) {
@@ -135,7 +182,18 @@
             <!-- Responsibilities -->
             <div class="edit-form-card">
                 <div class="edit-card-header">
-                    <h2>Responsibilities / My Role</h2>
+                    <div class="edit-form-field section-heading-field">
+                        <h2>{{ projectModel().sectionTitles.responsibilities || 'My Role' }}</h2>
+                        <label for="heading-responsibilities">Section heading</label>
+                        <input id="heading-responsibilities" type="text" [formField]="projectForm.sectionTitles.responsibilities" placeholder="My Role">
+                    </div>
+                    <label class="edit-section-switch" [class.is-on]="projectModel().responsibilitiesEn">
+                            <span class="edit-section-switch-label">Show on project page</span>
+                            <input type="checkbox" [formField]="projectForm.responsibilitiesEn"
+                                [attr.aria-label]="'Show Responsibilities on project page'">
+                            <span class="edit-section-switch-track" aria-hidden="true"></span>
+                            <span class="edit-section-switch-state">{{ projectModel().responsibilitiesEn ? 'On' : 'Off' }}</span>
+                        </label>
                     <button class="edit-array-add-btn" type="button" (click)="addFeature('responsibilities')">
                         Add Role <i class="bi bi-plus-lg"></i>
                     </button>
@@ -167,7 +225,14 @@
             <!-- Skills -->
             <div class="edit-form-card">
                 <div class="edit-card-header">
-                    <h2>Skills / Tech Stack</h2>
+                    <h2>Tech Stack</h2>
+                    <label class="edit-section-switch" [class.is-on]="projectModel().skillsEn">
+                            <span class="edit-section-switch-label">Show on project page</span>
+                            <input type="checkbox" [formField]="projectForm.skillsEn"
+                                [attr.aria-label]="'Show Tech Stack on project page'">
+                            <span class="edit-section-switch-track" aria-hidden="true"></span>
+                            <span class="edit-section-switch-state">{{ projectModel().skillsEn ? 'On' : 'Off' }}</span>
+                        </label>
                     <button class="edit-array-add-btn" type="button" (click)="addFeature('skills')">
                         Add Skill <i class="bi bi-plus-lg"></i>
                     </button>
@@ -199,7 +264,18 @@
             <!-- Features -->
             <div class="edit-form-card">
                 <div class="edit-card-header">
-                    <h2>Features</h2>
+                    <div class="edit-form-field section-heading-field">
+                        <h2>{{ projectModel().sectionTitles.features || 'Features' }}</h2>
+                        <label for="heading-features">Section heading</label>
+                        <input id="heading-features" type="text" [formField]="projectForm.sectionTitles.features" placeholder="Features">
+                    </div>
+                    <label class="edit-section-switch" [class.is-on]="projectModel().featuresEn">
+                            <span class="edit-section-switch-label">Show on project page</span>
+                            <input type="checkbox" [formField]="projectForm.featuresEn"
+                                [attr.aria-label]="'Show Features on project page'">
+                            <span class="edit-section-switch-track" aria-hidden="true"></span>
+                            <span class="edit-section-switch-state">{{ projectModel().featuresEn ? 'On' : 'Off' }}</span>
+                        </label>
                     <button class="edit-array-add-btn" type="button" (click)="addFeature('projectFeatures')">
                         Add Feature <i class="bi bi-plus-lg"></i>
                     </button>
@@ -231,7 +307,18 @@
             <!-- Challenges -->
             <div class="edit-form-card">
                 <div class="edit-card-header">
-                    <h2>Challenges</h2>
+                    <div class="edit-form-field section-heading-field">
+                        <h2>{{ projectModel().sectionTitles.challenges || 'Challenges' }}</h2>
+                        <label for="heading-challenges">Section heading</label>
+                        <input id="heading-challenges" type="text" [formField]="projectForm.sectionTitles.challenges" placeholder="Challenges">
+                    </div>
+                    <label class="edit-section-switch" [class.is-on]="projectModel().challengesEn">
+                            <span class="edit-section-switch-label">Show on project page</span>
+                            <input type="checkbox" [formField]="projectForm.challengesEn"
+                                [attr.aria-label]="'Show Challenges on project page'">
+                            <span class="edit-section-switch-track" aria-hidden="true"></span>
+                            <span class="edit-section-switch-state">{{ projectModel().challengesEn ? 'On' : 'Off' }}</span>
+                        </label>
                     <button class="edit-array-add-btn" type="button" (click)="addFeature('challenges')">
                         Add Challenge <i class="bi bi-plus-lg"></i>
                     </button>
@@ -263,7 +350,18 @@
             <!-- Decisions -->
             <div class="edit-form-card">
                 <div class="edit-card-header">
-                    <h2>Technical Decisions</h2>
+                    <div class="edit-form-field section-heading-field">
+                        <h2>{{ projectModel().sectionTitles.decisions || 'Technical Decisions' }}</h2>
+                        <label for="heading-decisions">Section heading</label>
+                        <input id="heading-decisions" type="text" [formField]="projectForm.sectionTitles.decisions" placeholder="Technical Decisions">
+                    </div>
+                    <label class="edit-section-switch" [class.is-on]="projectModel().decisionsEn">
+                            <span class="edit-section-switch-label">Show on project page</span>
+                            <input type="checkbox" [formField]="projectForm.decisionsEn"
+                                [attr.aria-label]="'Show Decisions on project page'">
+                            <span class="edit-section-switch-track" aria-hidden="true"></span>
+                            <span class="edit-section-switch-state">{{ projectModel().decisionsEn ? 'On' : 'Off' }}</span>
+                        </label>
                     <button class="edit-array-add-btn" type="button" (click)="addFeature('decisions')">
                         Add Decision <i class="bi bi-plus-lg"></i>
                     </button>
@@ -296,6 +394,13 @@
             <div class="edit-form-card">
                 <div class="edit-card-header">
                     <h2>Code Snippets</h2>
+                    <label class="edit-section-switch" [class.is-on]="projectModel().codeSnippetsEn">
+                            <span class="edit-section-switch-label">Show on project page</span>
+                            <input type="checkbox" [formField]="projectForm.codeSnippetsEn"
+                                [attr.aria-label]="'Show Code Snippets on project page'">
+                            <span class="edit-section-switch-track" aria-hidden="true"></span>
+                            <span class="edit-section-switch-state">{{ projectModel().codeSnippetsEn ? 'On' : 'Off' }}</span>
+                        </label>
                     <button class="edit-array-add-btn" type="button" (click)="addFeature('codeSnippet')">
                         Add Code Snippet <i class="bi bi-plus-lg"></i>
                     </button>
@@ -353,7 +458,18 @@
             <!-- Log Updates -->
             <div class="edit-form-card">
                 <div class="edit-card-header">
-                    <h2>Log Updates</h2>
+                    <div class="edit-form-field section-heading-field">
+                        <h2>{{ projectModel().sectionTitles.logUpdates || 'Update Logs' }}</h2>
+                        <label for="heading-logUpdates">Section heading</label>
+                        <input id="heading-logUpdates" type="text" [formField]="projectForm.sectionTitles.logUpdates" placeholder="Update Logs">
+                    </div>
+                    <label class="edit-section-switch" [class.is-on]="projectModel().logUpdatesEn">
+                            <span class="edit-section-switch-label">Show on project page</span>
+                            <input type="checkbox" [formField]="projectForm.logUpdatesEn"
+                                [attr.aria-label]="'Show Log Updates on project page'">
+                            <span class="edit-section-switch-track" aria-hidden="true"></span>
+                            <span class="edit-section-switch-state">{{ projectModel().logUpdatesEn ? 'On' : 'Off' }}</span>
+                        </label>
                     <button class="edit-array-add-btn" type="button" (click)="addFeature('logUpdates')">
                         Add Log Update <i class="bi bi-plus-lg"></i>
                     </button>
@@ -385,7 +501,18 @@
             <!-- Future Updates -->
             <div class="edit-form-card">
                 <div class="edit-card-header">
-                    <h2>Future Updates</h2>
+                    <div class="edit-form-field section-heading-field">
+                        <h2>{{ projectModel().sectionTitles.futureUpdates || 'Future Plans' }}</h2>
+                        <label for="heading-futureUpdates">Section heading</label>
+                        <input id="heading-futureUpdates" type="text" [formField]="projectForm.sectionTitles.futureUpdates" placeholder="Future Plans">
+                    </div>
+                    <label class="edit-section-switch" [class.is-on]="projectModel().futureUpdatesEn">
+                            <span class="edit-section-switch-label">Show on project page</span>
+                            <input type="checkbox" [formField]="projectForm.futureUpdatesEn"
+                                [attr.aria-label]="'Show Future Updates on project page'">
+                            <span class="edit-section-switch-track" aria-hidden="true"></span>
+                            <span class="edit-section-switch-state">{{ projectModel().futureUpdatesEn ? 'On' : 'Off' }}</span>
+                        </label>
 
                     <button
                         class="edit-array-add-btn"
@@ -470,7 +597,7 @@
                     <div class="edit-form-field full-grid resource-upload-field">
                         <label>Project Main Image</label>
                         <div class="file-upload-row">
-                            <input id="mainProjectImgName" class="fileUpload" type="file" accept="image/*" (change)="onFileSelected($event)">
+                            <input id="mainProjectImgName" class="fileUpload" type="file" accept="image/jpeg,image/png,image/gif,image/webp" (change)="onFileSelected($event)">
                             <button id="mainProjectImgBtn" class="file-selection-remove-btn" type="button"
                                 aria-label="Deselect project main image" title="Deselect selected image"
                                 (click)="removeSelectedFile($event)">
@@ -479,15 +606,12 @@
                         </div>
 
                         @if (mainProjectImgName) {
+                            <p class="edit-card-description">Selected: {{ mainProjectImgName }}</p>
+                        }
+                        @if (projectModel().imageFileInfo.path) {
                             <div class="saved-file-row">
-                                <div class="selected-file">
-                                    <i class="bi bi-file-earmark-image"></i>
-                                    <p>{{ mainProjectImgName }}</p>
-                                </div>
-                                <button id="mainProjectImgDelBtn" class="saved-file-delete-btn" type="button"
-                                    (click)="deleteSavedFile(mainProjectImgName, $event)">
-                                    Delete File
-                                </button>
+                                <a [href]="mediaUrl(projectModel().imageFileInfo.path)" target="_blank" rel="noopener noreferrer">View saved file</a>
+                                <button class="saved-file-delete-btn" type="button" (click)="removeSavedFile('imageFileInfo')">Remove from project</button>
                             </div>
                         }
                     </div>
@@ -495,7 +619,7 @@
                     <div class="edit-form-field full-grid resource-upload-field">
                         <label>Video File Path</label>
                         <div class="file-upload-row">
-                            <input id="projectVideoName" class="fileUpload" type="file" accept="video/*" (change)="onFileSelected($event)">
+                            <input id="projectVideoName" class="fileUpload" type="file" accept="video/mp4,video/webm,video/ogg" (change)="onFileSelected($event)">
                             <button id="projectVideoBtn" class="file-selection-remove-btn" type="button"
                                 aria-label="Deselect project video" title="Deselect selected video"
                                 (click)="removeSelectedFile($event)">
@@ -504,15 +628,12 @@
                         </div>
 
                         @if (projectVideoName) {
+                            <p class="edit-card-description">Selected: {{ projectVideoName }}</p>
+                        }
+                        @if (projectModel().videoFileInfo.path) {
                             <div class="saved-file-row">
-                                <div class="selected-file">
-                                    <i class="bi bi-camera-video"></i>
-                                    <p>{{ projectVideoName }}</p>
-                                </div>
-                                <button id="projectVideoDelBtn" class="saved-file-delete-btn" type="button"
-                                    (click)="deleteSavedFile(projectVideoName, $event)">
-                                    Delete File
-                                </button>
+                                <a [href]="mediaUrl(projectModel().videoFileInfo.path)" target="_blank" rel="noopener noreferrer">View saved file</a>
+                                <button class="saved-file-delete-btn" type="button" (click)="removeSavedFile('videoFileInfo')">Remove from project</button>
                             </div>
                         }
                     </div>
@@ -520,7 +641,7 @@
                     <div class="edit-form-field full-grid resource-upload-field">
                         <label>System Flow Diagram Path</label>
                         <div class="file-upload-row">
-                            <input id="sysFlowImgName" class="fileUpload" type="file" accept="image/*" (change)="onFileSelected($event)">
+                            <input id="sysFlowImgName" class="fileUpload" type="file" accept="image/jpeg,image/png,image/gif,image/webp" (change)="onFileSelected($event)">
                             <button id="sysFlowImgBtn" class="file-selection-remove-btn" type="button"
                                 aria-label="Deselect system flow diagram" title="Deselect selected diagram"
                                 (click)="removeSelectedFile($event)">
@@ -529,15 +650,12 @@
                         </div>
 
                         @if (sysFlowImgName) {
+                            <p class="edit-card-description">Selected: {{ sysFlowImgName }}</p>
+                        }
+                        @if (projectModel().sysFlowDiagramFileInfo.path) {
                             <div class="saved-file-row">
-                                <div class="selected-file">
-                                    <i class="bi bi-diagram-3"></i>
-                                    <p>{{ sysFlowImgName }}</p>
-                                </div>
-                                <button id="sysFlowImgDelBtn" class="saved-file-delete-btn" type="button"
-                                    (click)="deleteSavedFile(sysFlowImgName, $event)">
-                                    Delete File
-                                </button>
+                                <a [href]="mediaUrl(projectModel().sysFlowDiagramFileInfo.path)" target="_blank" rel="noopener noreferrer">View saved file</a>
+                                <button class="saved-file-delete-btn" type="button" (click)="removeSavedFile('sysFlowDiagramFileInfo')">Remove from project</button>
                             </div>
                         }
                     </div>
@@ -549,21 +667,27 @@
                 <div class="edit-card-header">
                     <div>
                         <h2>Gallery Images</h2>
-                        <p class="edit-card-description">Select an image to add it to the project gallery.</p>
+                        <p class="edit-card-description">Select multiple images to add to the gallery. Existing images are kept unless removed. Changes take effect when you save.</p>
                     </div>
                 </div>
 
                 <div class="gallery-upload-row">
-                    <input class="fileUpload gallery-file-upload" type="file" accept="image/*"
+                    <input id="galleryImages" aria-label="Gallery images" class="fileUpload gallery-file-upload" type="file" multiple accept="image/jpeg,image/png,image/gif,image/webp"
                         (change)="addToGallery($event)">
                 </div>
 
                 <div class="gallery-file-list">
-                    @for (galleryImage of projectForm.galleryImagesInfo; track galleryImage; let i = $index) {
+                    @for (file of galleryFiles(); track $index; let i = $index) {
+                        <div class="gallery-file-entry">
+                            <div class="selected-file"><p>{{ file.name }} (selected)</p></div>
+                            <button class="edit-array-remove-btn" type="button" [attr.aria-label]="'Deselect ' + file.name" (click)="removePendingGalleryImage(i)"><i class="bi bi-x-lg"></i></button>
+                        </div>
+                    }
+                    @for (galleryImage of projectModel().galleryImagesInfo; track $index; let i = $index) {
                         <div class="gallery-file-entry">
                             <div class="selected-file">
                                 <i class="bi bi-images"></i>
-                                <p>{{ galleryImage }}</p>
+                                <a [href]="mediaUrl(galleryImage.path)" target="_blank" rel="noopener noreferrer">Gallery image {{ i + 1 }}</a>
                             </div>
                             <button class="edit-array-remove-btn" type="button"
                                 [attr.aria-label]="'Remove gallery image ' + (i + 1)"
@@ -576,11 +700,15 @@
                 </div>
             </div>
 
+            @if (saveError()) {
+                <p class="edit-field-error" role="alert">{{ saveError() }}</p>
+            }
             <!-- Bottom Actions -->
             <div class="edit-form-actions">
                 <button class="edit-secondary-btn" type="button" (click)="cancelEdit()">Cancel</button>
-                <button class="edit-primary-btn" type="submit">Submit Changes</button>
+                <button class="edit-primary-btn" type="submit">{{ isSaving() ? 'Saving...' : 'Save Project' }}</button>
             </div>
+            </fieldset>
         </form>
     </div>
 </section>

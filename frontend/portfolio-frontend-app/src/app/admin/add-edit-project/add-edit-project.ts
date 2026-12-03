@@ -1,11 +1,17 @@
 import { Component, inject, signal } from '@angular/core';
-import { applyEach, form, FormField, readonly, required, validate } from '@angular/forms/signals';
+import { applyEach, form, FormField, readonly, required } from '@angular/forms/signals';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Project } from '../../models/project.model';
-import { Observable } from 'rxjs';
+import { DEFAULT_PROJECT_SECTION_TITLES, DEFAULT_PROJECT_SECTION_VISIBILITY, Project, ProjectStatus, ProjectSectionTitles, ProjectSectionVisibility, projectSectionTitles, projectSectionVisibility } from '../../models/project.model';
+import { Observable, firstValueFrom } from 'rxjs';
+import { normalizeProject, projectMediaUrl } from '../../models/project-media';
 import { Api } from '../../services/api';
 import { shareReplay } from 'rxjs/operators';
 import { ResourceInfo } from '../../models/resource';
+
+type EditableProject = Project & {
+  status: ProjectStatus;
+  sectionTitles: ProjectSectionTitles;
+} & ProjectSectionVisibility;
 
 @Component({
   selector: 'app-add-edit-project',
@@ -24,18 +30,22 @@ export class AddEditProject
   private mainProjectImgFile:File | null = null;
   private projectVideoFile:File | null = null;
   private sysFlowImgFile:File | null = null;  
-  private mainProjectImgFileInfo=signal<ResourceInfo>({id:'',path:''});
-  private projectVideoFileInfo=signal<ResourceInfo>({id:'',path:''});
-  private sysFlowImgFileInfo=signal<ResourceInfo>({id:'',path:''});
-  
+  private initialResourceIds = new Set<string>();
+  galleryFiles = signal<File[]>([]);
+  isSaving = signal(false);
+  saveError = signal('');
+  mediaUrl = projectMediaUrl;
 
-  projectModel = signal<Project>(
+  projectModel = signal<EditableProject>(
   {
+    sectionTitles: { ...DEFAULT_PROJECT_SECTION_TITLES },
+    ...DEFAULT_PROJECT_SECTION_VISIBILITY,
     id:"",
     workFor:"",
     category:"",
     name:"",
     role:"",
+    status:"In Dev", // Default for newly created projects
     start:"",
     end:"",
     shortDescription:"", //tagline
@@ -46,12 +56,7 @@ export class AddEditProject
     features:[],
     challenges:[],
     decisions:[],
-    codeSnippets:[
-    {
-      title: "",
-      language: "",
-      code: ""
-    }],
+    codeSnippets:[],
     logUpdates:[],
     futureUpdates:[],
 
@@ -75,52 +80,59 @@ export class AddEditProject
     required(validationSchema.category, { message: "Category is required" });
     required(validationSchema.name, { message: "Project name is required" });
     required(validationSchema.role, { message: "Role is required" });
+    required(validationSchema.status, { message: "Project status is required" });
     required(validationSchema.start, { message: "Start date is required" });
     required(validationSchema.end, { message: "End date is required" });
     required(validationSchema.shortDescription, { message: "Short description is required" });
-    required(validationSchema.longDescription, { message: "Long description is required" });
-    required(validationSchema.problemStatment, { message: "Problem statement is required" });
+    required(validationSchema.longDescription, {
+      message: "Long description is required",
+      when: ({ valueOf }) => valueOf(validationSchema.longDescriptionEn),
+    });
+    required(validationSchema.problemStatment, {
+      message: "Problem statement is required",
+      when: ({ valueOf }) => valueOf(validationSchema.problemStatmentEn),
+    });
 
     // Responsibilities / My Role
     applyEach(validationSchema.responsibilities, (responsibility) => {
-      required(responsibility, { message: "Responsibility is required" });
+      required(responsibility, { message: "Responsibility is required", when: ({ valueOf }) => valueOf(validationSchema.responsibilitiesEn) });
     });
 
     // Skills / Tech Stack
     applyEach(validationSchema.skills, (skill) => {
-      required(skill, { message: "Skill is required" });
+      required(skill, { message: "Skill is required", when: ({ valueOf }) => valueOf(validationSchema.skillsEn) });
     });
 
     // Features
     applyEach(validationSchema.features, (feature) => {
-      required(feature, { message: "Feature is required" });
+      required(feature, { message: "Feature is required", when: ({ valueOf }) => valueOf(validationSchema.featuresEn) });
     });
 
     // Challenges
     applyEach(validationSchema.challenges, (challenge) => {
-      required(challenge, { message: "Challenge is required" });
+      required(challenge, { message: "Challenge is required", when: ({ valueOf }) => valueOf(validationSchema.challengesEn) });
     });
 
     // Decisions
     applyEach(validationSchema.decisions, (decision) => {
-      required(decision, { message: "Decision is required" });
+      required(decision, { message: "Decision is required", when: ({ valueOf }) => valueOf(validationSchema.decisionsEn) });
     });
 
     // Code Snippets
     applyEach(validationSchema.codeSnippets, (snippet) => {
-      required(snippet.title, { message: "Code snippet title is required" });
-      required(snippet.language, { message: "Code snippet language is required" });
-      required(snippet.code, { message: "Code snippet code is required" });
+      required(snippet.title, { message: "Code snippet title is required", when: ({ valueOf }) => valueOf(validationSchema.codeSnippetsEn) });
+      required(snippet.language, { message: "Code snippet language is required", when: ({ valueOf }) => valueOf(validationSchema.codeSnippetsEn) });
+      required(snippet.code, { message: "Code snippet code is required", when: ({ valueOf }) => valueOf(validationSchema.codeSnippetsEn) });
     });
 
     // Log Updates
     applyEach(validationSchema.logUpdates, (logUpdate) => {
-      required(logUpdate, { message: "Log update is required" });
+      required(logUpdate, { message: "Log update is required", when: ({ valueOf }) => valueOf(validationSchema.logUpdatesEn) });
     });
 
     // Future Updates
     applyEach(validationSchema.futureUpdates, (futureUpdate) => {
-      required(futureUpdate, { message: "Future update is required" });
+      required(futureUpdate, { message: "Future update is required", when: ({ valueOf }) => valueOf(validationSchema.futureUpdatesEn) });
     });
 
     // Resource Paths
@@ -166,7 +178,15 @@ export class AddEditProject
         {
           next:(info)=>
           {
-            this.projectModel.set(info);
+            const project: EditableProject = {
+              ...normalizeProject(info),
+              // Read from the original API response even if normalizeProject omits status.
+              status: this.getSavedProjectStatus(info),
+              ...projectSectionVisibility(info),
+              sectionTitles: projectSectionTitles(info),
+            };
+            this.projectModel.set(project);
+            this.initialResourceIds = this.resourceIds(project);
           }
         })
       }
@@ -187,12 +207,12 @@ export class AddEditProject
 
   get projectVideoName()
   {
-    return ""
+    return this.projectVideoFile?.name;
   }
 
   get sysFlowImgName()
   {
-    return ""
+    return this.sysFlowImgFile?.name;
   }
 
   get isEdit()
@@ -202,66 +222,28 @@ export class AddEditProject
   }
 
   //private methods-----------------------------------------------------------------------
-  private editProject(event:Event)
-  {
-    event.preventDefault();
-
-    if(this.projectForm().valid())
-    {
-      const formData = this.projectForm().value();
-      console.log("formData");
-      console.log(formData);
-
-      // call edit service
-      this.apiService.editProjectInfo(this.projectId!,this.projectForm().value()).subscribe(
-      {
-        next: (response) => 
-        {
-          this.projectForm().reset();
-
-          alert('Info was updated!');
-          console.log(response);
-
-          this.router.navigate(['/']);
-        },
-        error: (error) => 
-        {
-          alert('An error occurred.');
-          console.error(error);
-        }
-      });
-    }
+  private getSavedProjectStatus(project: Project): ProjectStatus {
+    const savedStatus = (project as Project & { status?: string | null }).status;
+    // Existing projects without a saved status previously displayed as Live.
+    return savedStatus === 'In Dev' ? 'In Dev' : 'Live';
   }
 
-  private addProject(event:Event)
-  {
-    event.preventDefault();
+  private resourceIds(project: Project): Set<string> {
+    return new Set([
+      project.imageFileInfo,
+      project.videoFileInfo,
+      project.sysFlowDiagramFileInfo,
+      ...project.galleryImagesInfo,
+    ].map(resource => resource.id).filter(id => !!id));
+  }
 
-    if(this.projectForm().valid())
-    {
-      const formData = this.projectForm().value();
-      console.log("formData");
-      console.log(formData);
-
-      // call edit service
-      this.apiService.addProject(this.projectForm().value()).subscribe(
-      {
-        next: (response) => 
-        {
-          this.projectForm().reset();
-
-          alert('Info was added!');
-          console.log(response);
-
-          // this.router.navigate(['/']);
-        },
-        error: (error) => 
-        {
-          alert('An error occurred.');
-          console.error(error);
-        }
-      });
-    }
+  private async deleteResources(resourceIds: Iterable<string>): Promise<void> {
+    const results = await Promise.allSettled(
+      Array.from(resourceIds, id => firstValueFrom(this.apiService.deleteFile(id)))
+    );
+    results.forEach(result => {
+      if (result.status === 'rejected') console.warn('Failed to clean up a project resource.', result.reason);
+    });
   }
 
   private addCodeSnippet()
@@ -288,12 +270,7 @@ export class AddEditProject
 
       return{
         ...current,
-        codeSnippets: updatedInfo.length > 0 ? updatedInfo : [
-        {
-          title: "",
-          language: "",
-          code: ""
-        }]
+        codeSnippets: updatedInfo
       };
     }); 
   }
@@ -318,7 +295,7 @@ export class AddEditProject
 
       return{
         ...current,
-        responsibilities: updatedInfo.length > 0 ? updatedInfo : [""]
+        responsibilities: updatedInfo
       };
     });  
   }
@@ -341,7 +318,7 @@ export class AddEditProject
 
       return{
         ...current,
-        skills: updatedInfo.length > 0 ? updatedInfo : [""]
+        skills: updatedInfo
       };
     });
   }
@@ -364,7 +341,7 @@ export class AddEditProject
 
       return{
         ...current,
-        features: updatedInfo.length > 0 ? updatedInfo : [""]
+        features: updatedInfo
       };
     });
   }
@@ -387,7 +364,7 @@ export class AddEditProject
 
       return{
         ...current,
-        challenges: updatedInfo.length > 0 ? updatedInfo : [""]
+        challenges: updatedInfo
       };
     });
   }
@@ -410,7 +387,7 @@ export class AddEditProject
 
       return{
         ...current,
-        decisions: updatedInfo.length > 0 ? updatedInfo : [""]
+        decisions: updatedInfo
       };
     });
   }
@@ -433,7 +410,7 @@ export class AddEditProject
 
       return{
         ...current,
-        logUpdates: updatedInfo.length > 0 ? updatedInfo : [""]
+        logUpdates: updatedInfo
       };
     });
   }
@@ -456,7 +433,7 @@ export class AddEditProject
 
       return{
         ...current,
-        futureUpdates: updatedInfo.length > 0 ? updatedInfo : [""]
+        futureUpdates: updatedInfo
       };
     });
   }
@@ -484,278 +461,123 @@ export class AddEditProject
 
   }
 
-  private uploadFiles(event:Event)
-  {
-     // event.preventDefault();
-
-    // if (!this.selectedFile) 
-    // {
-    //   alert('Please select an image or PDF file.');
-    //   return;
-    // }
-
-    const formData = new FormData();
-    const formDataList:Array<FormData> = [];
-
-    if(this.mainProjectImgFile)
-    {
-      formData.append(
-      'file',
-      this.mainProjectImgFile,
-      this.mainProjectImgFile.name);
-
-      formDataList.push(formData);
-    }
-
-    if(this.projectVideoFile)
-    {
-      formData.append(
-      'file',
-      this.projectVideoFile,
-      this.projectVideoFile.name);
-
-      formDataList.push(formData);
-    }
-
-    if(this.sysFlowImgFile)
-    {
-      formData.append(
-      'file',
-      this.sysFlowImgFile,
-      this.sysFlowImgFile.name);
-
-      formDataList.push(formData);
-    }
-    
-    this.apiService.uploadFiles(formDataList).subscribe(
-    {
-      next: (response) => 
-      {
-        console.log('File uploaded:', response);
-
-        response.forEach((next)=>
-        {
-          if(this.mainProjectImgFile)
-          {
-            if(next.fileName.includes(this.mainProjectImgFile.name))
-            {
-              this.mainProjectImgFileInfo.set({id:next.id,path:next.fileUrl});
-            }
-          }
-          else if(this.projectVideoFile)
-          {
-            if(next.fileName.includes(this.projectVideoFile.name))
-            {
-              this.projectVideoFileInfo.set({id:next.id,path:next.fileUrl});
-            }
-          }
-          else if(this.sysFlowImgFile)
-          {
-            if(next.fileName.includes(this.sysFlowImgFile.name))
-            {
-              this.sysFlowImgFileInfo.set({id:next.id,path:next.fileUrl});
-            }
-          }
-        });      
-
-        // this.formatDataToSubmit();
-
-        alert('File(s) uploaded successfully.');
-
-        if(this.pageAction=="edit") this.editProject(event);
-        else if(this.pageAction=="add") this.addProject(event);
-      },
-      error: (error) =>
-      {
-        console.error('File upload failed:', error);
-        alert('File upload failed.');
-      }
-    });
-  }
-  //public methods------------------------------------------------------------------------
-  public cancelEdit()
-  {
-    this.router.navigate(['/']);
+  public cancelEdit() {
+    if (!this.isSaving()) this.router.navigate(['/']);
   }
 
-  public submitProject(event:Event)
-  {
+  public async submitProject(event: Event): Promise<void> {
     event.preventDefault();
-
-    if(this.mainProjectImgFile || this.projectVideoFile || this.sysFlowImgFile)
-    {
-      console.log("test condiction1")
-
-      this.uploadFiles(event);
+    if (this.isSaving()) return;
+    this.saveError.set('');
+    if (!this.projectForm().valid()) {
+      this.projectForm().errorSummary().forEach(error => error.fieldTree().markAsTouched());
+      this.saveError.set('Please complete the required fields before saving.');
+      return;
     }
-    else if(!this.mainProjectImgFile && !this.projectVideoFile && !this.sysFlowImgFile)
-    {
-      console.log("test condiction2")
 
-      if(this.pageAction=="edit") this.editProject(event);
-      else if(this.pageAction=="add") this.addProject(event);
+    const uploads: { field: 'imageFileInfo' | 'videoFileInfo' | 'sysFlowDiagramFileInfo' | 'galleryImagesInfo'; file: File }[] = [];
+    if (this.mainProjectImgFile) uploads.push({ field: 'imageFileInfo', file: this.mainProjectImgFile });
+    if (this.projectVideoFile) uploads.push({ field: 'videoFileInfo', file: this.projectVideoFile });
+    if (this.sysFlowImgFile) uploads.push({ field: 'sysFlowDiagramFileInfo', file: this.sysFlowImgFile });
+    uploads.push(...this.galleryFiles().map(file => ({ field: 'galleryImagesInfo' as const, file })));
+    if (uploads.reduce((total, upload) => total + upload.file.size, 0) > 200 * 1024 * 1024) {
+      this.saveError.set('Select less than 200 MB of files per save. You can add more gallery images in another edit.');
+      return;
+    }
+
+    this.isSaving.set(true);
+    const projectBeforeUpload = this.projectModel();
+    const uploadedResources: ResourceInfo[] = [];
+    let projectSaved = false;
+    try {
+      if (uploads.length) {
+        const data = new FormData();
+        for (const upload of uploads) data.append('files', upload.file, upload.file.name);
+        const responses = await firstValueFrom(this.apiService.uploadFiles(data));
+        if (responses.length !== uploads.length) throw new Error('The server did not return all uploaded files.');
+        this.projectModel.update(current => {
+          const updated = { ...current, galleryImagesInfo: [...current.galleryImagesInfo] };
+          responses.forEach((response, index) => {
+            const resource: ResourceInfo = { id: response.id, path: response.fileUrl };
+            uploadedResources.push(resource);
+            const field = uploads[index].field;
+            if (field === 'galleryImagesInfo') updated.galleryImagesInfo.push(resource);
+            else updated[field] = resource;
+          });
+          return updated;
+        });
+      }
+      this.projectModel.update(current => ({ ...current, sectionTitles: projectSectionTitles(current) }));
+      const project = this.projectModel();
+      if (this.isEdit) await firstValueFrom(this.apiService.editProjectInfo(this.projectId!, project));
+      else await firstValueFrom(this.apiService.addProject(project));
+      projectSaved = true;
+
+      const currentResourceIds = this.resourceIds(project);
+      await this.deleteResources(
+        Array.from(this.initialResourceIds).filter(id => !currentResourceIds.has(id))
+      );
+      this.initialResourceIds = currentResourceIds;
+      this.mainProjectImgFile = this.projectVideoFile = this.sysFlowImgFile = null;
+      this.galleryFiles.set([]);
+      (event.target as HTMLFormElement).querySelectorAll<HTMLInputElement>('input[type=file]')
+        .forEach(input => input.value = '');
+      await this.router.navigate(['/']);
+    } catch (error: any) {
+      if (!projectSaved && uploadedResources.length) {
+        await this.deleteResources(uploadedResources.map(resource => resource.id));
+        this.projectModel.set(projectBeforeUpload);
+      }
+      const message = typeof error?.error === 'string' ? error.error : error?.error?.message;
+      this.saveError.set(message || error?.message || 'The project could not be saved. Please try again.');
+    } finally {
+      this.isSaving.set(false);
     }
   }
 
-  public onFileSelected(event: Event): void 
-  {
+  private validFile(file: File, video = false): boolean {
+    const types = video ? ['video/mp4', 'video/webm', 'video/ogg'] : ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+    if (!types.includes(file.type)) {
+      this.saveError.set(video ? 'Choose an MP4, WEBM, or OGG video.' : 'Choose JPG, PNG, GIF, or WEBP images.');
+      return false;
+    }
+    if (!file.size || file.size > 100 * 1024 * 1024) {
+      this.saveError.set('Each file must contain data and be no larger than 100 MB.');
+      return false;
+    }
+    return true;
+  }
+
+  public onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
-    const idName = input.id;
-    console.log(idName);
-
-    if (!file) 
-    {
-      console.log("no file");
-      return;
-    }
-
-    const isImage = file.type.startsWith('image/');
-    const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
-    const isVideo = file.type === 'video/' || file.name.toLowerCase().endsWith('.mp4');
-    let selectedFileType = null;
-
-    if (!isImage && !isPdf && !isVideo) 
-    {
-      alert('Please select a vaild file format ;image,PDF, video file.');
+    this.saveError.set('');
+    if (!file) return;
+    if (!this.validFile(file, input.id === 'projectVideoName')) {
       input.value = '';
+      if (input.id === 'mainProjectImgName') this.mainProjectImgFile = null;
+      if (input.id === 'projectVideoName') this.projectVideoFile = null;
+      if (input.id === 'sysFlowImgName') this.sysFlowImgFile = null;
       return;
     }
-
-    if(idName=="mainProjectImgName") 
-    {
-      console.log("id is mainProjectImgName");
-
-      this.mainProjectImgFile = null;
-      this.mainProjectImgFile = file;
-
-      //
-      // this.projectVideoFile = null;
-
-
-    }
-    else if(idName=="projectVideoName") 
-    {
-      console.log("id is projectVideoName");
-
-      this.projectVideoFile = null;
-      this.projectVideoFile = file;
-
-    }
-    else if(idName=="sysFlowImgName") 
-    {
-      console.log("id is sysFlowImgName");
-
-      this.sysFlowImgFile = null;
-      this.sysFlowImgFile = file;
-
-    }
-
-    // if (isImage) 
-    // {
-    //   selectedFileType = 'image';
-
-    //   // const reader = new FileReader();
-
-    //   // reader.readAsDataURL(file);
-    // } 
-    // else if(isPdf)
-    // {
-    //   selectedFileType = 'pdf';
-    // }
-    // else //video
-    // {
-    //   selectedFileType = 'video';
-    // }
-    // console.log("onFileSelected",selectedFileType)
+    if (input.id === 'mainProjectImgName') this.mainProjectImgFile = file;
+    if (input.id === 'projectVideoName') this.projectVideoFile = file;
+    if (input.id === 'sysFlowImgName') this.sysFlowImgFile = file;
   }
 
-  public removeSelectedFile(event:Event):void
-  {
-
-    const btn = event.target as HTMLButtonElement;
-    const idName = btn.id;
-    let inputEleId:string = "";
-
-    if(idName=="mainProjectImgBtn") 
-    {
-      this.mainProjectImgFile = null;
-      inputEleId = "mainProjectImgName";
-    }
-    else if(idName=="projectVideoBtn") 
-    {
-      this.projectVideoFile = null;
-      inputEleId = "projectVideoName";
-    }
-    else if(idName=="sysFlowImgBtn") 
-    {
-      this.sysFlowImgFile = null;
-      inputEleId = "sysFlowImgName";
-    }
-
-    const fileInput = document.getElementById(inputEleId) as HTMLInputElement | null;
-
-    if (fileInput) {
-      fileInput.value = '';
-    }
+  public removeSelectedFile(event: Event): void {
+    const id = (event.currentTarget as HTMLButtonElement).id;
+    let inputId = '';
+    if (id === 'mainProjectImgBtn') { this.mainProjectImgFile = null; inputId = 'mainProjectImgName'; }
+    if (id === 'projectVideoBtn') { this.projectVideoFile = null; inputId = 'projectVideoName'; }
+    if (id === 'sysFlowImgBtn') { this.sysFlowImgFile = null; inputId = 'sysFlowImgName'; }
+    const input = document.getElementById(inputId) as HTMLInputElement | null;
+    if (input) input.value = '';
   }
 
-  public deleteSavedFile(filePath:string, event:Event)
-  {
-    event.preventDefault();
-
-    const btn = event.target as HTMLButtonElement;
-    const idName = btn.id;
-
-    if(!filePath)
-    {
-      alert('No file retrieved.');
-      return;
-    }
-
-    let fileId:string = "";
-
-    if(idName=="mainProjectImgDelBtn") 
-    {
-      fileId = this.mainProjectImgFileInfo().id;
-    }
-    else if(idName=="projectVideoDelBtn") 
-    {
-      fileId = this.projectVideoFileInfo().id;
-    }
-    else if(idName=="sysFlowImgDelBtn") 
-    {
-      fileId = this.sysFlowImgFileInfo().id;
-    }
-
-    console.log(fileId);
-
-    this.apiService.deleteFile(fileId).subscribe(
-    {
-      next:(response)=>
-      {
-        // alert(response);
-        console.log(response);
-      
-        if(idName=="mainProjectImgDelBtn") 
-        {
-          this.mainProjectImgFileInfo.set({id:'',path:''});
-        }
-        else if(idName=="projectVideoDelBtn") 
-        {
-          this.projectVideoFileInfo.set({id:'',path:''});
-        }
-        else if(idName=="sysFlowImgDelBtn") 
-        {
-          this.sysFlowImgFileInfo.set({id:'',path:''});
-        }
-
-      },
-      error:(error)=>
-      {
-        console.error('File delete failed:', error);
-      }
-    })
+  public removeSavedFile(field: 'imageFileInfo' | 'videoFileInfo' | 'sysFlowDiagramFileInfo'): void {
+    // Apply removal with the project save so cancelling leaves the published project intact.
+    this.projectModel.update(current => ({ ...current, [field]: { id: '', path: '' } }));
   }
 
   public deleteProject(event:Event)
@@ -839,10 +661,22 @@ export class AddEditProject
     }
   }
   //----------------------------------
-  public addToGallery(event:Event)
-  {}
+  public addToGallery(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const files = Array.from(input.files ?? []);
+    this.saveError.set('');
+    if (files.every(file => this.validFile(file))) {
+      this.galleryFiles.update(current => [...current, ...files]);
+    }
+    input.value = '';
+  }
   
-  public removeGalleryImage(index:number)
-  {}
+  public removeGalleryImage(index: number): void {
+    this.projectModel.update(current => ({ ...current, galleryImagesInfo: current.galleryImagesInfo.filter((_, i) => i !== index) }));
+  }
+
+  public removePendingGalleryImage(index: number): void {
+    this.galleryFiles.update(current => current.filter((_, i) => i !== index));
+  }
 
 }
