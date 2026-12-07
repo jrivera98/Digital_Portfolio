@@ -10,7 +10,7 @@
             </button>
         </div> -->
         
-        @if(getProjectDetailInfo != undefined)
+        @if(getProjectDetailInfo != undefined && projectVisible)
         {
         <!-- <dialog open> -->
         <div class="container-fluid project-detail-container">
@@ -28,6 +28,12 @@
                 <p class="project-detail-subtitle">
                     {{getProjectDetailInfo.shortDescription}}
                 </p>
+                @if (isAdminPreview) {
+                    <p class="project-detail-admin-preview">
+                        <i class="bi bi-eye-slash" aria-hidden="true"></i>
+                        Hidden project — visible to admins only
+                    </p>
+                }
             </div>
 
             <!-- summary row -->
@@ -45,9 +51,11 @@
                 </div>
 
                 <div class="col-12 col-lg-3 project-detail-sum-col status-col"
-                     [class.status-in-dev]="projectStatus === 'In Dev'">
+                     [class.status-in-dev]="projectStatus === 'In Dev'"
+                     [class.status-archived]="projectStatus === 'Archived'">
                     <div class="status-icon">
-                        <i class="bi bi-check-circle" aria-hidden="true"></i>
+                        <i [class]="projectStatus === 'Archived' ? 'bi bi-archive' : 'bi bi-check-circle'"
+                           aria-hidden="true"></i>
                     </div>
 
                     <div class="status-content">
@@ -379,7 +387,7 @@
         }
         @else 
         {
-            <h2>Project is not found!</h2>
+            <h2>Project is unavailable.</h2>
             <i></i>
         }
 

@@ -1,11 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
-import { Project, ProjectStatus, ProjectSectionVisibility, projectSectionVisibility, projectSectionTitles } from '../../models/project.model';
+import { Project, ProjectStatus, ProjectSectionVisibility, projectSectionVisibility, projectSectionTitles, isProjectVisible } from '../../models/project.model';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { LiveDemo } from './live-demo/live-demo';
 import { Observable, shareReplay } from 'rxjs';
 import { Api } from '../../services/api';
 import { normalizeProject, projectMediaUrl } from '../../models/project-media';
 import { NgClass } from '@angular/common';
+import { AuthService } from '../../security/auth.service';
 
 @Component({
   selector: 'app-project-detail',
@@ -29,7 +30,7 @@ export class ProjectDetail {
   private isProjectLoaded = signal(false);
   private activeGalleryIndex = signal(0);
 
-  constructor(private projectService: Api) {}
+  constructor(private projectService: Api, private authService: AuthService) {}
 
   ngOnInit(): void {
     this.isProjectLoaded.set(false);
@@ -50,7 +51,8 @@ export class ProjectDetail {
         this.selectedProject = {
           ...normalizeProject(selection),
           ...projectSectionVisibility(selection),
-          status: selection.status === 'In Dev' ? 'In Dev' : 'Live',
+          status: selection.status === 'In Dev' || selection.status === 'Archived' ? selection.status : 'Live',
+          projectEn: isProjectVisible(selection),
         };
         this.activeGalleryIndex.set(0);
         this.isArchitectureLandscape();
@@ -108,7 +110,18 @@ export class ProjectDetail {
 
   /** Older JSON records without a status retain the previous Live appearance. */
   get projectStatus(): ProjectStatus {
-    return this.selectedProject?.status === 'In Dev' ? 'In Dev' : 'Live';
+    return this.selectedProject?.status === 'In Dev' || this.selectedProject?.status === 'Archived'
+      ? this.selectedProject.status
+      : 'Live';
+  }
+
+  /** Admins can inspect hidden projects; visitors cannot. */
+  get projectVisible(): boolean {
+    return !!this.selectedProject && (isProjectVisible(this.selectedProject) || this.authService.isAdmin());
+  }
+
+  get isAdminPreview(): boolean {
+    return !!this.selectedProject && !isProjectVisible(this.selectedProject) && this.authService.isAdmin();
   }
 
   /** A missing flag on a legacy JSON project means the section is visible. */

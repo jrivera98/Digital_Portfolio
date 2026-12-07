@@ -19,7 +19,10 @@ public class ProjectInfo {
     private String category;
     private String name;
     private String role;
-    private String status = "Live";
+    private String status = "Live"; // Live, In Dev, Archived
+    // Controls whether the project is published. Independent from status/section flags.
+    // Default true for legacy JSON records missing this property.
+    private boolean projectEn = true;
     private String start;
     private String end;
     private String shortDescription;

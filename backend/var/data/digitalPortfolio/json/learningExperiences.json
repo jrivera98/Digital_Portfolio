@@ -14,8 +14,8 @@
 }, {
   "id" : "le3",
   "workFor" : "Professional Development",
-  "courseName" : "Generative AI Training — RAG, Vector Databases & Cloud Scaling",
-  "courseDescription" : "Participated in a five-session Generative AI course covering vector databases, retrieval-augmented generation, combined vector and graph retrieval, and approaches to scaling AI applications in the cloud.",
+  "courseName" : "Generative AI Training — RAG, Vector Databases",
+  "courseDescription" : "Participated in Company training in Generative AI course covering vector databases, retrieval-augmented generation, combined vector and graph retrieval, and approaches to scaling AI applications in the cloud.",
   "category" : "Training",
   "start" : "2025",
   "end" : "Present",
@@ -23,5 +23,5 @@
     "id" : "",
     "path" : ""
   },
-  "skills" : [ "Generative AI", "Vector Databases", "RAG", "Vector & Graph Retrieval", "Cloud Scaling Concepts" ]
+  "skills" : [ "Generative AI", "Vector Databases", "RAG", "Routing System", "Op Intel System" ]
 } ]

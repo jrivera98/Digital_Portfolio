@@ -182,98 +182,86 @@
                             tabindex="0"
                             >
 
-                                <div class="projects-layout">
+                                
+<div class="projects-layout">
 
-                                    <!-- Featured Project -->
-                                    @if (projectCategory.projects.length > 0) {
-                                    <div class="project-card project-card-featured">
-                                        <div class="project-image-wrap">
-                                            <img
-                                                class="project-image"
-                                               
-                                                [alt]="projectCategory.projects[0].name"
-                                            />
-                                            <!--  [src]="projectCategory.projects[0].imageUrl" TOOK OF BE I CHANGED STRUCTURE -->
-                                        </div>
+    <!-- Featured Project -->
+    @if (projectCategory.projects.length > 0) {
+        <div class="project-card project-card-featured">
 
-                                        <div class="project-content">
-                                            <p class="project-featured-label"> Featured</p>
+            <div class="project-content">
+                <p class="project-featured-label">Featured</p>
 
-                                            <h4>{{ projectCategory.projects[0].name }}</h4>
+                <h4>{{ projectCategory.projects[0].name }}</h4>
 
-                                            <p class="project-description">
-                                                {{ projectCategory.projects[0].shortDescription }}
-                                            </p>
+                <p class="project-description">
+                    {{ projectCategory.projects[0].shortDescription }}
+                </p>
 
-                                            <div class="project-skills-container">
-                                                @for (skillTag of projectCategory.projects[0].skills; track $index) {
-                                                <span class="project-skill-tag">{{ skillTag }}</span>
-                                                }
-                                            </div>
+                <div class="project-skills-container">
+                    @for (skillTag of projectCategory.projects[0].skills; track $index) {
+                        <span class="project-skill-tag">
+                            {{ skillTag }}
+                        </span>
+                    }
+                </div>
 
-                                            <div class="project-btn-row">
-                                                @if(projectCategory.projects[0].liveDemoPath!=="")
-                                                {
-                                                    <a
-                                                    class="pf-btn pf-btn-primary pf-btn-small"
-                                                    routerLink = "/project/{{projectCategory.projectCategory}}/{{projectCategory.projects[0].id}}"
-                                                    fragment="live-demo"
-                                                    >
-                                                    Live Demo
-                                                    </a>
-                                                }
-                                                <a
-                                                class="pf-btn pf-btn-secondary pf-btn-small"
-                                                [href]="projectCategory.projects[0].githubUrl || '#'"
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                >
-                                                GitHub
-                                                </a>
+                <div class="project-btn-row">
+                    @if (projectCategory.projects[0].liveDemoPath !== "") {
+                        <a
+                            class="pf-btn pf-btn-primary pf-btn-small"
+                            routerLink="/project/{{projectCategory.projectCategory}}/{{projectCategory.projects[0].id}}"
+                            fragment="live-demo"
+                        >
+                            Live Demo
+                        </a>
+                    }
 
-                                                <a
-                                                class="pf-btn pf-btn-secondary pf-btn-small"
-                                                routerLink="/project/{{projectCategory.projectCategory}}/{{projectCategory.projects[0].id}}"
-                                                >
-                                                Read More
-                                                <i class="bi bi-arrow-right"></i>
-                                                </a>
-                                                <!-- <button type="button" class="pf-btn pf-btn-secondary" routerLink="/project/{{projectCategory.projectCategory}}/{{projectCategory.projects[0].id}}">Read More</button> -->
-                                            </div>
-                                        </div>
-                                    </div>
-                                    }
+                    <a
+                        class="pf-btn pf-btn-secondary pf-btn-small"
+                        [href]="projectCategory.projects[0].githubUrl || '#'"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        GitHub
+                    </a>
 
-                                    <!-- Supporting Projects -->
-                                    <div class="project-side-list">
-                                    @for (project of projectCategory.projects.slice(1, 3); track $index) {
-                                        <div class="project-card project-card-small">
-                                        <div class="project-small-image-wrap">
-                                            <img
-                                            class="project-small-image"
-                                           
-                                            [alt]="project.name"
-                                            />
-                                            <!--  [src]="project.imageUrl" TOOK OUT BECAUSE OF ERROR ONCE I CHANGED STRUST OF PROJECTS -->
-                                        </div>
+                    <a
+                        class="pf-btn pf-btn-secondary pf-btn-small"
+                        routerLink="/project/{{projectCategory.projectCategory}}/{{projectCategory.projects[0].id}}"
+                    >
+                        Read More
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
 
-                                        <div class="project-small-content">
-                                            <h4>{{ project.name }}</h4>
-                                            <p>{{ project.shortDescription }}</p>
-                                        </div>
+    <!-- Supporting Projects -->
+    <div class="project-side-list">
+        @for (project of projectCategory.projects.slice(1, 3); track $index) {
+            <div class="project-card project-card-small">
 
-                                        <a
-                                            class="project-arrow-btn"
-                                            routerLink="/project/{{projectCategory.projectCategory}}/{{project.id}}"
-                                            aria-label="View project case study"
-                                        >
-                                            <i class="bi bi-arrow-right"></i>
-                                        </a>
-                                        </div>
-                                    }
-                                    </div>
+                <div class="project-small-content">
+                    <h4>{{ project.name }}</h4>
+                    <p>{{ project.shortDescription }}</p>
+                </div>
 
-                                </div>
+                <a
+                    class="project-arrow-btn"
+                    routerLink="/project/{{projectCategory.projectCategory}}/{{project.id}}"
+                    aria-label="View project case study"
+                >
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+        }
+    </div>
+
+</div>
+
 
                             </div>
                         }

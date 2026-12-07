@@ -13,7 +13,7 @@ export const DEFAULT_PROJECT_SECTION_TITLES = {
 export type ProjectSectionTitles = typeof DEFAULT_PROJECT_SECTION_TITLES;
 
 // Public project lifecycle status. Optional on Project for legacy JSON records.
-export type ProjectStatus = 'Live' | 'In Dev';
+export type ProjectStatus = 'Live' | 'In Dev' | 'Archived';
 
 export function projectSectionTitles(project: Project): ProjectSectionTitles {
     const titles = { ...DEFAULT_PROJECT_SECTION_TITLES };
@@ -66,6 +66,11 @@ export function projectSectionVisibility(project: Partial<Project>): ProjectSect
     };
 }
 
+/** A missing value on legacy JSON projects is treated as visible. */
+export function isProjectVisible(project: Pick<Project, 'projectEn'>): boolean {
+    return project.projectEn !== false;
+}
+
 export interface Project 
 {
     sectionTitles?: Partial<ProjectSectionTitles>;
@@ -75,6 +80,7 @@ export interface Project
     "name":string;
     "role":string;
     "status"?:ProjectStatus; // Legacy records may not have this field yet
+    "projectEn"?: boolean; // Show this project publicly; defaults to true for legacy records
     "start":string;
     "end":string;
     "shortDescription":string; //tagline

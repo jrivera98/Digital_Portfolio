@@ -9,6 +9,7 @@ import { shareReplay } from 'rxjs/operators';
 import { ResourceInfo } from '../../models/resource';
 
 type EditableProject = Project & {
+  projectEn: boolean;
   status: ProjectStatus;
   sectionTitles: ProjectSectionTitles;
 } & ProjectSectionVisibility;
@@ -46,6 +47,7 @@ export class AddEditProject
     name:"",
     role:"",
     status:"In Dev", // Default for newly created projects
+    projectEn:true, // New projects are published by default
     start:"",
     end:"",
     shortDescription:"", //tagline
@@ -182,6 +184,7 @@ export class AddEditProject
               ...normalizeProject(info),
               // Read from the original API response even if normalizeProject omits status.
               status: this.getSavedProjectStatus(info),
+              projectEn: info.projectEn !== false,
               ...projectSectionVisibility(info),
               sectionTitles: projectSectionTitles(info),
             };
@@ -225,7 +228,7 @@ export class AddEditProject
   private getSavedProjectStatus(project: Project): ProjectStatus {
     const savedStatus = (project as Project & { status?: string | null }).status;
     // Existing projects without a saved status previously displayed as Live.
-    return savedStatus === 'In Dev' ? 'In Dev' : 'Live';
+    return savedStatus === 'In Dev' || savedStatus === 'Archived' ? savedStatus : 'Live';
   }
 
   private resourceIds(project: Project): Set<string> {
@@ -680,3 +683,4 @@ export class AddEditProject
   }
 
 }
+

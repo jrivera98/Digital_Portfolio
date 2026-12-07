@@ -8,19 +8,34 @@
                 <p>Project details, descriptions, tech stack, resources, code snippets, and future updates.</p>
             </div>
 
-            @if(isEdit)
-            {
-                <button class="edit-cancel-top-btn" type="button" [disabled]="isSaving()" (click)="deleteProject($event)">
-                    Delete Project
-                </button>
+            <!-- Whole-project visibility is independent of the Live / In Dev / Archived status. -->
+            <div class="edit-project-header-actions">
+                <label class="edit-project-visibility-toggle" [class.is-on]="projectModel().projectEn">
+                    <span class="edit-project-visibility-label">
+                        {{ projectModel().projectEn ? 'Project Visible' : 'Project Hidden' }}
+                    </span>
+                    <input
+                        type="checkbox"
+                        [formField]="projectForm.projectEn"
+                        aria-label="Show project on the public website"
+                    >
+                    <span class="edit-project-visibility-track" aria-hidden="true"></span>
+                    <span class="edit-project-visibility-state">{{ projectModel().projectEn ? 'On' : 'Off' }}</span>
+                </label>
 
-            }
-            @else
-            {
-                <button class="edit-cancel-top-btn" type="button" (click)="cancelEdit()">
-                    Cancel
-                </button>
-            }
+                @if(isEdit)
+                {
+                    <button class="edit-cancel-top-btn" type="button" [disabled]="isSaving()" (click)="deleteProject($event)">
+                        Delete Project
+                    </button>
+                }
+                @else
+                {
+                    <button class="edit-cancel-top-btn" type="button" (click)="cancelEdit()">
+                        Cancel
+                    </button>
+                }
+            </div>
         </div>
 
         <form class="edit-project-form" (submit)="submitProject($event)">
@@ -119,6 +134,13 @@
                             <input type="radio" value="In Dev" [formField]="projectForm.status">
                             <i class="bi bi-check-circle" aria-hidden="true"></i>
                             <span>In Dev</span>
+                        </label>
+
+                        <label class="edit-status-option edit-status-archived"
+                               [class.is-selected]="projectModel().status === 'Archived'">
+                            <input type="radio" value="Archived" [formField]="projectForm.status">
+                            <i class="bi bi-archive" aria-hidden="true"></i>
+                            <span>Archived</span>
                         </label>
                     </div>
                     @if (projectForm.status().touched()) {

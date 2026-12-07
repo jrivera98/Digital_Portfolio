@@ -29,6 +29,10 @@ export const routes: Routes = [
         component:ProjectDetail
     },
     {
+        path: 'project/:id',
+        component:ProjectDetail
+    },
+    {
         path:'job/:id',
         component:JobExp
     },

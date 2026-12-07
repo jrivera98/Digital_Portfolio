@@ -70,7 +70,7 @@
                         <div class="project-card">
                             <div class="project-img">
                                 <!-- <img [src]="project.imageFileInfo.path" [alt]="project.name"> -->
-                                <img [src]="mediaUrl(project.imageFileInfo.path) || 'assets/JSoftware_default_coming_soon.png.png'"
+                                <img [src]="project.imageFileInfo.path || 'src/assets/JSoftware_default_coming_soon.png'"
                                      [alt]="project.name">
                                 <p class="project-catagory">
                                     {{ project.category }}
@@ -78,7 +78,12 @@
                             </div>
 
                             <div class="card-content">
-                                <h6>{{project.name}}</h6>
+                                <h6>
+                                    {{project.name}}
+                                    @if (canEdit() && !isProjectVisible(project)) {
+                                        <span class="project-hidden-badge">Hidden</span>
+                                    }
+                                </h6>
                                 <p>{{project.shortDescription}}</p>
 
                                 <div class="project-skills-container">
@@ -124,7 +129,7 @@
 
                                 @if(canEdit())
                                 {
-                                    <button id="detail-page-btn" class="project-action-link" type="button" (click)="onProjectEdit(project.id)" routerLink="/project/{{project.category}}/{{project.id}}">
+                                    <button id="detail-page-btn" class="project-action-link" type="button" (click)="onProjectEdit(project.id)">
                                         <i class="bi bi-pencil"></i>
                                     </button>
                                 }

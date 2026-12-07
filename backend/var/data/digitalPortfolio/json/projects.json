@@ -1,24 +1,132 @@
 [ {
-  "id" : "f2",
-  "workFor" : "Professional Development",
-  "category" : "Full Stack Apps",
-  "name" : "Digital Portfolio V2",
-  "role" : "Frontend Developer",
+  "id" : "a2",
+  "workFor" : "AI Workshop",
+  "category" : "AI Projects",
+  "name" : "MaaS Smart Routing Assistant",
+  "role" : "Developer",
   "status" : "Live",
+  "projectEn" : true,
   "start" : "2026",
   "end" : "2026",
-  "shortDescription" : "A responsive Angular portfolio website rebuilt completely from scratch, with a custom Midnight Neon design system and structured professional content.",
-  "longDescription" : "Digital Portfolio V2 is my current professional website, built from scratch between May and July 2026 rather than modified from the unpublished first version. I developed a separate codebase, a new visual identity, and reusable Angular components to present my experience, technical skills, education, and projects. The website uses the Midnight Neon design system, with a dark interface, blue-to-violet-to-magenta accents, responsive layouts, and structured content that can be updated as my work evolves.",
-  "problemStatment" : "I wanted a professional website that reflects both my enterprise engineering background and my newer AI and application projects, while remaining easy to navigate and maintain.",
-  "responsibilities" : [ "Started a new Angular codebase instead of redesigning or extending Digital Portfolio V1.", "Designed the Midnight Neon visual system and responsive page layouts.", "Built reusable sections and components for the introduction, background, skills, experience, projects, and contact information.", "Structured portfolio content as reusable data rather than embedding every description directly in templates.", "Refined the site’s navigation, project presentation, and desktop/mobile styling." ],
-  "skills" : [ "Angular", "TypeScript", "HTML5", "CSS3", "SCSS", "Bootstrap", "Responsive Design", "Reusable UI Components" ],
-  "features" : [ "Responsive professional landing page and navigation.", "About, professional strengths, and career metrics sections.", "Skills and experience presentation.", "Project gallery and individual project details.", "Custom Midnight Neon visual design." ],
-  "challenges" : [ "Balancing a distinctive visual style with readable, professional content.", "Organizing large amounts of resume and project data consistently across reusable UI components." ],
-  "decisions" : [ "Rebuilt V2 independently, with its own code and design.", "Chose Angular and TypeScript for the frontend.", "Combined Bootstrap utilities with custom SCSS/CSS styling.", "Organized website content in structured data for easier maintenance." ],
-  "codeSnippets" : [ ],
-  "logUpdates" : [ "Started the V2 rebuild in May 2026.", "Developed a new Midnight Neon design system and responsive Angular components.", "Completed the principal website development work in July 2026." ],
+  "shortDescription" : "A mobility-focused AI system combining transit graph modeling, Graph Attention Networks, and LLM interaction for routing and demand insights.",
+  "longDescription" : "In March 2026, I worked on a Mobility-as-a-Service routing project using a Pune, India transit scenario. The team organized stations, routes, transfer points, timetables, and rider-activity data into graph-based representations. We used PyTorch Geometric and Graph Attention Network modeling for congestion and feeder-demand prediction, alongside an LLM powered interface for transit-related questions and routing insights.",
+  "problemStatment" : "Multimodal transit planning requires considering routes, transfers, congestion, and first-mile or last-mile connections. The project explored how graph learning and a language-model interface could help make these relationships more useful to riders and planners.",
+  "responsibilities" : [ "Worked with a team to model transit stations, edges, timetables, and rider-activity data.", "Helped engineer graph node and edge features and represent transfer connections.", "Worked with Graph Attention Networks ,GAT in PyTorch Geometric for transit prediction tasks", "Developed assistant logic for routing-related intent classification and parameter extraction.", "Explored local Qwen models via Ollama for transit questions and recommendations." ],
+  "skills" : [ "Python", "PyTorch", "PyTorch Geometric", "GAT", "NetworkX", "Pandas", "NumPy", "LangChain", "REST APIs", "Ollama", "Qwen2.5" ],
+  "features" : [ "Transit graph and station/route modeling.", "Transfer-aware routing support.", "Graph-based congestion and feeder-demand prediction.", "LLM assistant for transit and routing queries.", "First-mile and last-mile planning use cases." ],
+  "challenges" : [ "Representing transfer stations and their relationships accurately.", "Integrating graph predictions with an LLM-based assistant.", "Coordinating structured transit datasets and route modeling." ],
+  "decisions" : [ "Used graph data structures to represent connected transit routes.", "Applied Graph Attention Network modeling to the transport graph.", "Separated routing and model logic from natural-language interaction.", "Tested local Qwen models through Ollama." ],
+  "codeSnippets" : [ {
+    "id" : null,
+    "title" : "Transit Nodes Edges and Attr",
+    "language" : "python",
+    "code" : "station_ids = station_features_df[\"station_id\"].tolist()\nstation_to_idx = {\n    station_id: idx\n    for idx, station_id in enumerate(station_ids)\n}\n# edge index\nvalid_edges = route_edges_df[\n    route_edges_df[\"station_id_from\"].isin(station_to_idx) &\n    route_edges_df[\"station_id_to\"].isin(station_to_idx)\n]\nsource_nodes = valid_edges[\"station_id_from\"].map(station_to_idx)\ntarget_nodes = valid_edges[\"station_id_to\"].map(station_to_idx)\nedge_pairs = list(zip(source_nodes, target_nodes))\n# Add reverse edges\nedge_pairs += [(dst, src) for src, dst in edge_pairs]\nedge_index = torch.tensor(edge_pairs, dtype=torch.long).t().contiguous()\n# adding edge attributes\nedge_feature_cols = [\n    col for col in route_edges_df.columns\n    if col not in [\"station_id_from\", \"station_id_to\"]\n    and pd.api.types.is_numeric_dtype(route_edges_df[col])\n]\nedge_attr = None\nif edge_feature_cols:\n    edge_values = valid_edges[edge_feature_cols].values\n    edge_values = pd.concat(\n        [pd.DataFrame(edge_values), pd.DataFrame(edge_values)],\n        ignore_index=True\n    ).values\n    edge_attr = torch.tensor(edge_values, dtype=torch.float)"
+  }, {
+    "id" : null,
+    "title" : "Congestion and Feeder Demand Prediction",
+    "language" : "python",
+    "code" : "import torch\nimport torch.nn as nn\nimport torch.nn.functional as F\nfrom torch_geometric.nn import GATv2Conv\n\nclass MultiTaskGAT(nn.Module):\n    def __init__(self, in_channels, hidden_channels, edge_features,congestion_classes=3, feeder_classes=4):\n        super().__init__()\n        self.conv1 = GATv2Conv(in_channels, hidden_channels, heads=8, edge_dim=edge_features)\n        self.conv2 = GATv2Conv(hidden_channels * 8,hidden_channels,heads=1,concat=False,edge_dim=edge_features)\n\n        self.congestion_head = nn.Linear(hidden_channels, congestion_classes)\n        self.feeder_head = nn.Linear(hidden_channels, feeder_classes)\n\n    def forward(self, x, edge_index, edge_attr):\n        x = F.dropout(x, p=0.2, training=self.training)\n        x = F.elu(self.conv1(x, edge_index, edge_attr))\n        x = F.dropout(x, p=0.2, training=self.training)\n        x = F.elu(self.conv2(x, edge_index, edge_attr))\n\n        congestion_logits = self.congestion_head(x)\n        feeder_logits = self.feeder_head(x)\n\n        return congestion_logits, feeder_logits"
+  }, {
+    "id" : null,
+    "title" : "Hourly Transit Demand Feature",
+    "language" : "python",
+    "code" : "#count train stops at station per hr\ntrains_stopping = (\n    timetable_df.groupby([\"station_name\", \"hour\"])\n    .size()\n    .reset_index(name=\"trains_stopping\")\n)\n#define  swipe based features\n# Boardings = people swiping into a station during an hour\nboardings = (\n    swipes_df.groupby([\"Swipe In station\", \"swipe_hour\"])\n    .size()\n    .reset_index(name=\"expected_boardings\")\n    .rename(columns={\"Swipe In station\": \"station_name\", \"swipe_hour\": \"hour\"})\n)\n# Alightings = people whose end station is that station during an hour\nalightings = (\n    swipes_df.groupby([\"End Station\", \"boarding_hour\"])\n    .size()\n    .reset_index(name=\"expected_alightings\")\n    .rename(columns={\"End Station\": \"station_name\", \"boarding_hour\": \"hour\"})\n)\n# Feeder requests = people requesting feeder service for that end station during an hour\nfeeder_requests = (\n    swipes_df[\n        swipes_df[\"Feeder Service (Y/N)\"]\n        .astype(str)\n        .str.strip()\n        .str.upper()\n        .isin([\"Y\", \"YES\", \"TRUE\", \"1\"])\n    ]\n    .groupby([\"End Station\", \"boarding_hour\"])\n    .size()\n    .reset_index(name=\"feeder_requests\")\n    .rename(columns={\"End Station\": \"station_name\", \"boarding_hour\": \"hour\"})\n)"
+  } ],
+  "logUpdates" : [ "Worked on the MaaS project in March 2026.", "Used Pune, India as the transit scenario.", "Organized station, edge, swipe, and timetable datasets for graph modeling." ],
   "futureUpdates" : [ ],
-  "sectionTitles" : null,
+  "sectionTitles" : {
+    "problemStatment" : "The Problem at Hand",
+    "responsibilities" : "Contributions",
+    "features" : "Features",
+    "challenges" : "Challenges",
+    "decisions" : "Technical Decisions",
+    "logUpdates" : "Update Logs",
+    "futureUpdates" : "Future Plans"
+  },
+  "longDescriptionEn" : true,
+  "problemStatmentEn" : true,
+  "responsibilitiesEn" : true,
+  "skillsEn" : true,
+  "featuresEn" : true,
+  "challengesEn" : true,
+  "decisionsEn" : true,
+  "codeSnippetsEn" : true,
+  "logUpdatesEn" : false,
+  "futureUpdatesEn" : false,
+  "imageFileInfo" : {
+    "id" : "34308c94-649d-4924-a94a-806dcbe03ddc",
+    "path" : "/images/34308c94-649d-4924-a94a-806dcbe03ddc-logo.png"
+  },
+  "videoFileInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "sysFlowDiagramFileInfo" : {
+    "id" : "1548a5f5-e09a-4943-afb6-afb20905ef9d",
+    "path" : "/images/1548a5f5-e09a-4943-afb6-afb20905ef9d-sys-arch.png"
+  },
+  "galleryImagesInfo" : [ {
+    "id" : "8688e27b-d26f-45fe-a1c0-c939f20e5636",
+    "path" : "/images/8688e27b-d26f-45fe-a1c0-c939f20e5636-feat.png"
+  }, {
+    "id" : "febcff30-597b-4fe7-935d-0b55ff2d8bf2",
+    "path" : "/images/febcff30-597b-4fe7-935d-0b55ff2d8bf2-logo.png"
+  }, {
+    "id" : "2209340b-2923-4e51-94f2-add54a50227a",
+    "path" : "/images/2209340b-2923-4e51-94f2-add54a50227a-sys-arch.png"
+  } ],
+  "liveDemoPath" : "",
+  "imageUrl" : "assets/images/projects/maas-routing.png",
+  "liveDemoUrl" : "",
+  "githubUrl" : "",
+  "videoURL" : "",
+  "sysFlowDiagramPath" : "assets/projects/pro.png",
+  "galleryImages" : [ ]
+}, {
+  "id" : "a1",
+  "workFor" : "Self Learning",
+  "category" : "AI Projects",
+  "name" : "PulseOps AI",
+  "role" : "AI Developer",
+  "status" : "Live",
+  "projectEn" : true,
+  "start" : "2026",
+  "end" : "2026",
+  "shortDescription" : "An operational decision-support AI project using historical alerts, logs, staffing data, and RAG to inform forecasting and resource allocation.",
+  "longDescription" : "Developed in April 2026, PulseOps AI is an Operational Intelligence Assistant. It explores how historical operations data can support staffing and incident-response decisions. I built a retrieval and analytics workflow using alert records, log summaries, and staffing data to identify workload patterns and higher-risk time windows. The assistant combines structured analysis, vector retrieval, and locally run language models to produce grounded answers for forecasting, resource allocation, and schedule-related questions.",
+  "problemStatment" : "Operations teams often work across separate alerts, log records, and staffing schedules when deciding how to allocate resources. I wanted to explore a RAG and LLM system that could combine this evidence and make operational patterns easier to interpret.",
+  "responsibilities" : [ "Designed the operational assistant and its forecast, resource-allocation, and scheduling query flows.", "Prepared structured datasets for alerts, log summaries, staffing, and operational scenarios.", "Developed analytics pipelines to examine alert spikes, workload patterns, and higher-risk time windows.", "Implemented retrieval-augmented responses using embeddings and structured operational context.", "Built intent and parameter handling for natural-language requests.", "Tested locally run Qwen models and adjusted prompts for response quality and speed." ],
+  "skills" : [ "Python", "Pandas", "NumPy", "LangChain", "RAG", "Embeddings", "ChromaDB", "Vector Retrieval", "Structured Analytics", "Ollama", "Qwen" ],
+  "features" : [ "Natural-language operational questions.", "Alert and log-context retrieval.", "Analysis of alert trends and workload patterns.", "Forecast and staffing/resource-allocation support.", "Command-line assistant workflow." ],
+  "challenges" : [ "Structuring operational data for useful retrieval.", "Balancing local-model response quality and execution speed.", "Combining structured analytics with LLM-generated explanations." ],
+  "decisions" : [ "Used retrieval-augmented generation to ground responses in project data.", "Combined vector-based retrieval with structured operational analytics.", "Used locally run Qwen models via Ollama.", "Focused the first assistant scope on forecasting, resource allocation, and scheduling." ],
+  "codeSnippets" : [ {
+    "id" : null,
+    "title" : "Daily Alert Aggregation and Statistical Spike Detection",
+    "language" : "python",
+    "code" : "K_SENSITIVITY_THRESHOLD = 2\n\ndef get_alerts_by_date(alerts_df,date):\n    date_dt = pd.to_datetime(date,format=\"%Y-%m-%d\", errors=\"coerce\").date()\n    return alerts_df[alerts_df[\"date\"]== date_dt]\n\ndef get_alerts_by_day_range(alerts_df,start_date,num_of_days):\n    alert_count_ls = []  #list of alerts count each days count is save\n\n    start_date_dt = pd.to_datetime(start_date,format=\"%Y-%m-%d\", errors=\"coerce\").date()\n\n    for day in range(num_of_days):\n        new_date = start_date_dt + datetime.timedelta(days=day)\n        alert_count_ls.append(len(get_alerts_by_date(alerts_df,new_date)))\n\n    return sum(alert_count_ls), alert_count_ls #return sum of all alert for the given week, and a list of said alerts\n\ndef is_std_dev_spiked(ls_of_prev_val,current_val):\n    if not len(ls_of_prev_val) ==0:\n        avg = sum(ls_of_prev_val)/len(ls_of_prev_val)\n        variance = sum((x - avg) ** 2 for x in ls_of_prev_val) / len(ls_of_prev_val)\n        std_dev = math.sqrt(variance)\n        threshold_value = avg + (K_SENSITIVITY_THRESHOLD * std_dev)\n\n        return (True if current_val>threshold_value else False), threshold_value, std_dev\n    else:\n        return False, 0, 0"
+  }, {
+    "id" : null,
+    "title" : "Workload-Based Staffing",
+    "language" : "python",
+    "code" : "CAPACITY_PER_RESOURCE = 5\nSURGE_ADJUSTMENT = 1.2\n\ndef cal_resource_recommandation(p1_alert_ct,p2_alert_ct,p3_alert_ct,actual_resources_on_shift,spike_en):\n    weighted_alerts = (p1_alert_ct*3)+(p2_alert_ct*2)+(p3_alert_ct*1)\n\n    req_res =  weighted_alerts / CAPACITY_PER_RESOURCE\n    recommanded_res = math.ceil(req_res)\n\n    if spike_en:\n        recommanded_res = recommanded_res * SURGE_ADJUSTMENT\n\n    res_gap = recommanded_res -actual_resources_on_shift\n\n    return recommanded_res,res_gap"
+  }, {
+    "id" : null,
+    "title" : "Intent Classification and Staffing Parameter Extraction",
+    "language" : "python",
+    "code" : "query_intent = classifier_chain.invoke({\"input_query\":query})\nprint(f\"\\nQuestion type: {query_intent}\\n\")\n\nextracted_res = para_extraction_chain.invoke({\"input_query\":query})\n\nif hasattr(extracted_res, \"content\"):\n    extracted_res = json.loads(extracted_res.content)\nelse:\n    raise ValueError(\"Unexpected response format from extraction chain\")\n\nif extracted_res[\"shift\"] not in (None, \"\"):\n    question_schema[\"shift\"] = extracted_res[\"shift\"]\nelse:\n    question_schema[\"shift\"] = fallback_extract_shift(extracted_res[\"raw_question\"],extracted_res[\"shift\"],extracted_res[\"start_time\"])\n\nif extracted_res[\"actual_resources_on_shift\"] not in (\"\", None,\"null\",0):\n    question_schema[\"actual_resources_on_shift\"] = extracted_res[\"actual_resources_on_shift\"]\nelif extracted_res[\"shift\"] not in (\"\", None,0):\n    question_schema[\"actual_resources_on_shift\"] = MAX_ONCALL_RESOURCES_AMT if question_schema[\"shift\"] not in (\"Onshore Shift\",\"Offshore Shift\") else 5\nelse: #set default 5\n    question_schema[\"actual_resources_on_shift\"] = 5"
+  } ],
+  "logUpdates" : [ "Developed the operational-intelligence project in April 2026.", "Organized historical alert, log, and staffing data for analysis.", "Explored local Qwen variants for practical response times." ],
+  "futureUpdates" : [ ],
+  "sectionTitles" : {
+    "problemStatment" : "Company Solutions",
+    "responsibilities" : "My Role",
+    "features" : "Support Goals",
+    "challenges" : "Challenges",
+    "decisions" : "Technical Decisions",
+    "logUpdates" : "Update Logs",
+    "futureUpdates" : "Future Plans"
+  },
   "longDescriptionEn" : true,
   "problemStatmentEn" : true,
   "responsibilitiesEn" : true,
@@ -28,10 +136,88 @@
   "decisionsEn" : true,
   "codeSnippetsEn" : true,
   "logUpdatesEn" : true,
+  "futureUpdatesEn" : false,
+  "imageFileInfo" : {
+    "id" : "912cdf1c-942a-46b6-ba9b-4a22df3a6efd",
+    "path" : "/images/912cdf1c-942a-46b6-ba9b-4a22df3a6efd-Pulse_logo-1.png"
+  },
+  "videoFileInfo" : {
+    "id" : "ed85a58d-8bd1-426a-86c3-d139200c99f4",
+    "path" : "/videos/ed85a58d-8bd1-426a-86c3-d139200c99f4-demo_2_trimmed.mp4"
+  },
+  "sysFlowDiagramFileInfo" : {
+    "id" : "f299134e-5445-467a-a873-bbbe6dfee569",
+    "path" : "/images/f299134e-5445-467a-a873-bbbe6dfee569-sys_archi.png"
+  },
+  "galleryImagesInfo" : [ {
+    "id" : "a81cd502-a084-47e6-9b67-ed0da5d5344e",
+    "path" : "/images/a81cd502-a084-47e6-9b67-ed0da5d5344e-forecast-query_1.jpg"
+  }, {
+    "id" : "2a12afa8-4566-43d9-a266-11fed2421bf9",
+    "path" : "/images/2a12afa8-4566-43d9-a266-11fed2421bf9-forecast-query_3.jpg"
+  }, {
+    "id" : "74cbb080-313b-42e6-b66d-39088e61e1fd",
+    "path" : "/images/74cbb080-313b-42e6-b66d-39088e61e1fd-forecast-query_4.jpg"
+  }, {
+    "id" : "12e3b818-dc16-40d0-ae93-62d3e8ffbf88",
+    "path" : "/images/12e3b818-dc16-40d0-ae93-62d3e8ffbf88-Pulse_logo-1.png"
+  }, {
+    "id" : "f20c0a60-4e51-4e1b-af58-f720fe703351",
+    "path" : "/images/f20c0a60-4e51-4e1b-af58-f720fe703351-Pulse_overview.png"
+  }, {
+    "id" : "bd2b294d-e2ad-48e9-8225-186c1f705b40",
+    "path" : "/images/bd2b294d-e2ad-48e9-8225-186c1f705b40-sys_archi.png"
+  } ],
+  "liveDemoPath" : "",
+  "imageUrl" : "assets/images/projects/pulseops-ai.png",
+  "liveDemoUrl" : "",
+  "githubUrl" : "",
+  "videoURL" : "",
+  "sysFlowDiagramPath" : "assets/projects/process.png",
+  "galleryImages" : [ "assets/projects/process.png" ]
+}, {
+  "id" : "f2",
+  "workFor" : "Professional Development",
+  "category" : "Full Stack Apps",
+  "name" : "Digital Portfolio V2",
+  "role" : "Frontend Developer",
+  "status" : "In Dev",
+  "projectEn" : true,
+  "start" : "2026",
+  "end" : "2026",
+  "shortDescription" : "Its the well built site you are looking at now. A responsive Angular portfolio website rebuilt completely from scratch, with a custom Midnight Neon design system and structured professional content.",
+  "longDescription" : "Digital Portfolio V2 is my current professional website, built between May and July 2026 rather than modified my first version here. I developed a separate codebase, a new visual features to present my experience, technical skills, education, and projects. The website uses the Midnight Neon design system, with a dark interface, blue-to-violet-to-magenta accents, responsive layouts, and structured content that can be updated as my work evolves.",
+  "problemStatment" : "I wanted a professional website that reflects both my enterprise engineering background and my newer AI and application projects, while remaining easy to navigate and maintain.",
+  "responsibilities" : [ "Started a new Angular codebase instead of redesigning or extending Digital Portfolio V1.", "Designed the Midnight Neon visual system and responsive page layouts.", "Built reusable sections and components for the introduction, background, skills, experience, projects, and contact information.", "Structured portfolio content as reusable data rather than embedding every description directly in templates.", "Refined the site’s navigation, project presentation, and desktop/mobile styling." ],
+  "skills" : [ "Angular", "TypeScript", "HTML5", "CSS3", "SCSS", "Bootstrap", "Responsive Design", "Reusable UI Components" ],
+  "features" : [ "Responsive professional landing page and navigation.", "About, professional strengths, and career metrics sections.", "Skills and experience presentation.", "Project gallery and individual project details.", "Custom Midnight Neon visual design." ],
+  "challenges" : [ "Balancing a distinctive visual style with readable, professional content.", "Organizing large amounts of resume and project data consistently across reusable UI components." ],
+  "decisions" : [ "Rebuilt V2 independently, with its own code and design.", "Chose Angular and TypeScript for the frontend.", "Combined Bootstrap utilities with custom SCSS/CSS styling.", "Organized website content in structured data for easier maintenance." ],
+  "codeSnippets" : [ ],
+  "logUpdates" : [ "Started the V2 rebuild in May 2026.", "Developed a new Midnight Neon design system and responsive Angular components.", "Completed the principal website development work in July 2026." ],
+  "futureUpdates" : [ "New Project in development now. To be updated on the website" ],
+  "sectionTitles" : {
+    "problemStatment" : "Issue this fixes",
+    "responsibilities" : "My Role",
+    "features" : "Built With",
+    "challenges" : "Challenges",
+    "decisions" : "Technical Decisions",
+    "logUpdates" : "Update Logs",
+    "futureUpdates" : "Future Plans"
+  },
+  "longDescriptionEn" : true,
+  "problemStatmentEn" : false,
+  "responsibilitiesEn" : false,
+  "skillsEn" : true,
+  "featuresEn" : true,
+  "challengesEn" : false,
+  "decisionsEn" : false,
+  "codeSnippetsEn" : false,
+  "logUpdatesEn" : false,
   "futureUpdatesEn" : true,
   "imageFileInfo" : {
-    "id" : "",
-    "path" : "assets/images/projects/digital-portfolio-v2.png"
+    "id" : "11d292f6-6c82-4976-ae51-38d156a86d0d",
+    "path" : "/images/11d292f6-6c82-4976-ae51-38d156a86d0d-Screenshot-2026-12-03-023806dX.png"
   },
   "videoFileInfo" : {
     "id" : "",
@@ -50,257 +236,84 @@
   "sysFlowDiagramPath" : null,
   "galleryImages" : [ ]
 }, {
-  "id" : "a3",
-  "workFor" : "Self Learning",
-  "category" : "AI Projects",
-  "name" : "AI Document Intelligence Agents",
-  "role" : "Project Planning",
-  "status" : "Live",
-  "start" : "2026",
-  "end" : "Present",
-  "shortDescription" : "A document-grounded AI assistant concept begun in May 2026; currently in planning, with development deferred until SPG Protect is completed.",
-  "longDescription" : "I began planning AI Document Intelligence Agents in May 2026 as a separate project exploring document-aware AI workflows. The concept is to retrieve relevant information from a selected document collection and use that context to support question answering through large language models. My work so far has been limited to early project planning: no application or retrieval pipeline has been developed. The project remains in progress conceptually but is paused while I prioritize SPG Protect.",
-  "problemStatment" : "Document-based information can be difficult to locate and synthesize manually. This project will explore whether retrieval-augmented AI can answer questions from relevant source material rather than relying only on a model’s general knowledge.",
-  "responsibilities" : [ "Began planning the document-intelligence concept and its intended use case.", "Identified retrieval-augmented question answering as a direction to explore.", "Deferred implementation while prioritizing SPG Protect." ],
-  "skills" : [ ],
-  "features" : [ "Planned: document-based question answering.", "Planned: retrieval of relevant passages for LLM responses.", "Planned: vector-based semantic search; implementation not started." ],
-  "challenges" : [ ],
-  "decisions" : [ "Kept this as a separate project from other AI assistants.", "Paused development until after SPG Protect is completed." ],
-  "codeSnippets" : [ ],
-  "logUpdates" : [ "Planning began in May 2026.", "No software implementation has begun." ],
-  "futureUpdates" : [ "Resume requirements and architecture planning after SPG Protect.", "Develop and evaluate an initial document retrieval and question-answering prototype." ],
-  "sectionTitles" : null,
-  "longDescriptionEn" : true,
-  "problemStatmentEn" : true,
-  "responsibilitiesEn" : true,
-  "skillsEn" : true,
-  "featuresEn" : true,
-  "challengesEn" : true,
-  "decisionsEn" : true,
-  "codeSnippetsEn" : true,
-  "logUpdatesEn" : true,
-  "futureUpdatesEn" : true,
-  "imageFileInfo" : {
-    "id" : "",
-    "path" : "assets/images/projects/document-ai.png"
-  },
-  "videoFileInfo" : {
-    "id" : "",
-    "path" : ""
-  },
-  "sysFlowDiagramFileInfo" : {
-    "id" : "",
-    "path" : ""
-  },
-  "galleryImagesInfo" : [ ],
-  "liveDemoPath" : "",
-  "imageUrl" : "assets/images/projects/document-ai.png",
-  "liveDemoUrl" : "",
-  "githubUrl" : "",
-  "videoURL" : "",
-  "sysFlowDiagramPath" : "",
-  "galleryImages" : [ ]
-}, {
-  "id" : "a2",
-  "workFor" : "AI Workshop",
-  "category" : "AI Projects",
-  "name" : "MaaS Smart Routing Assistant",
-  "role" : "AI Developer (Team Project)",
-  "status" : "Live",
-  "start" : "2026",
-  "end" : "2026",
-  "shortDescription" : "A mobility-focused AI project combining transit graph modeling, Graph Attention Networks, and LLM interaction for routing and demand insights.",
-  "longDescription" : "In March 2026, I worked on a Mobility-as-a-Service routing project using a Pune, India transit scenario. The team organized stations, routes, transfer points, timetables, and rider-activity data into graph-based representations. We used PyTorch Geometric and Graph Attention Network modeling for congestion and feeder-demand prediction, alongside an LLM-powered interface for transit-related questions and routing insights.",
-  "problemStatment" : "Multimodal transit planning requires considering routes, transfers, congestion, and first-mile or last-mile connections. The project explored how graph learning and a language-model interface could help make these relationships more useful to riders and planners.",
-  "responsibilities" : [ "Worked with a team to model transit stations, edges, timetables, and rider-activity data.", "Helped engineer graph node and edge features and represent transfer connections.", "Worked with GAT/GATv2 concepts in PyTorch Geometric for transit prediction tasks.", "Developed assistant logic for routing-related intent classification and parameter extraction.", "Explored local Qwen models via Ollama for transit questions and recommendations." ],
-  "skills" : [ "Python", "PyTorch", "PyTorch Geometric", "Graph Attention Networks (GAT)", "NetworkX", "Pandas", "NumPy", "LangChain", "REST APIs", "Ollama", "Qwen2.5" ],
-  "features" : [ "Transit graph and station/route modeling.", "Transfer-aware routing support.", "Graph-based congestion and feeder-demand prediction.", "LLM assistant for transit and routing queries.", "First-mile and last-mile planning use cases." ],
-  "challenges" : [ "Representing transfer stations and their relationships accurately.", "Integrating graph predictions with an LLM-based assistant.", "Coordinating structured transit datasets and route modeling." ],
-  "decisions" : [ "Used graph data structures to represent connected transit routes.", "Applied Graph Attention Network modeling to the transport graph.", "Separated routing and model logic from natural-language interaction.", "Tested local Qwen models through Ollama." ],
-  "codeSnippets" : [ ],
-  "logUpdates" : [ "Worked on the MaaS project in March 2026.", "Used Pune, India as the transit scenario.", "Organized station, edge, swipe, and timetable datasets for graph modeling." ],
-  "futureUpdates" : [ ],
-  "sectionTitles" : null,
-  "longDescriptionEn" : true,
-  "problemStatmentEn" : true,
-  "responsibilitiesEn" : true,
-  "skillsEn" : true,
-  "featuresEn" : true,
-  "challengesEn" : true,
-  "decisionsEn" : true,
-  "codeSnippetsEn" : true,
-  "logUpdatesEn" : true,
-  "futureUpdatesEn" : true,
-  "imageFileInfo" : {
-    "id" : "",
-    "path" : "assets/images/projects/maas-routing.png"
-  },
-  "videoFileInfo" : {
-    "id" : "",
-    "path" : ""
-  },
-  "sysFlowDiagramFileInfo" : {
-    "id" : "",
-    "path" : "assets/projects/pro.png"
-  },
-  "galleryImagesInfo" : [ ],
-  "liveDemoPath" : "",
-  "imageUrl" : "assets/images/projects/maas-routing.png",
-  "liveDemoUrl" : "",
-  "githubUrl" : "",
-  "videoURL" : "",
-  "sysFlowDiagramPath" : "assets/projects/pro.png",
-  "galleryImages" : [ ]
-}, {
-  "id" : "e1",
-  "workFor" : "University of New Haven — Engineering Capstone",
-  "category" : "Engineering Projects",
-  "name" : "Blood Leak Detection Sensor",
-  "role" : "Computer Engineering Team Member",
-  "status" : "Live",
-  "start" : "2020",
-  "end" : "2020",
-  "shortDescription" : "A multidisciplinary capstone prototype for detecting blood leaks, developed for Strain Measurement Devices.",
-  "longDescription" : "Worked on a multidisciplinary engineering team that designed and prototyped a blood leak detection sensor for Strain Measurement Devices, a company specializing in custom sensor solutions. My contributions included developing an experimental testing protocol and designing the circuit and printed circuit board layout.",
-  "problemStatment" : "The capstone required a sensor prototype and testing process for identifying blood leaks in a practical engineering application.",
-  "responsibilities" : [ "Collaborated with the multidisciplinary capstone team on sensor development and prototyping.", "Formulated an experimental testing protocol.", "Designed circuit elements and the PCB layout." ],
-  "skills" : [ "Sensor Prototyping", "Circuit Design", "PCB Layout", "Experimental Testing", "Multidisciplinary Engineering" ],
-  "features" : [ "Blood leak detection sensor prototype.", "Circuit and PCB design.", "Experimental test protocol." ],
-  "challenges" : [ ],
-  "decisions" : [ ],
-  "codeSnippets" : [ ],
-  "logUpdates" : [ "Completed as a computer engineering capstone project in 2020." ],
-  "futureUpdates" : [ ],
-  "sectionTitles" : null,
-  "longDescriptionEn" : true,
-  "problemStatmentEn" : true,
-  "responsibilitiesEn" : true,
-  "skillsEn" : true,
-  "featuresEn" : true,
-  "challengesEn" : true,
-  "decisionsEn" : true,
-  "codeSnippetsEn" : true,
-  "logUpdatesEn" : true,
-  "futureUpdatesEn" : true,
-  "imageFileInfo" : {
-    "id" : "",
-    "path" : ""
-  },
-  "videoFileInfo" : {
-    "id" : "",
-    "path" : ""
-  },
-  "sysFlowDiagramFileInfo" : {
-    "id" : "",
-    "path" : ""
-  },
-  "galleryImagesInfo" : [ ],
-  "liveDemoPath" : "",
-  "imageUrl" : "",
-  "liveDemoUrl" : "",
-  "githubUrl" : "",
-  "videoURL" : "",
-  "sysFlowDiagramPath" : "",
-  "galleryImages" : [ ]
-}, {
-  "id" : "e2",
-  "workFor" : "University of New Haven — Engineering Capstone",
-  "category" : "Engineering Projects",
-  "name" : "Aerosol Particle Analyzer Safety System",
-  "role" : "Computer Engineering Team Member",
-  "status" : "Live",
-  "start" : "2020",
-  "end" : "2020",
-  "shortDescription" : "A capstone safety-system project integrating a four-way valve automation subsystem with an aerosol particle mass analyzer.",
-  "longDescription" : "Collaborated with a multidisciplinary engineering team on a research safety system associated with an aerosol particle mass analyzer for a University of New Haven professor. I designed and developed a four-way valve automation subsystem, including its circuitry, PCB layout, and firmware. The research project was funded by the National Science Foundation.",
-  "problemStatment" : "The research apparatus needed a safety system to coordinate its aerosol particle analysis equipment and valve controls.",
-  "responsibilities" : [ "Collaborated with the multidisciplinary team to develop the analyzer safety system.", "Designed the four-way valve automation subsystem.", "Developed the supporting circuit, PCB layout, and firmware." ],
-  "skills" : [ "Embedded Firmware", "Circuit Design", "PCB Layout", "Hardware Automation", "Systems Integration" ],
-  "features" : [ "Four-way valve automation subsystem.", "Hardware and firmware integration with the research safety system." ],
-  "challenges" : [ ],
-  "decisions" : [ ],
-  "codeSnippets" : [ ],
-  "logUpdates" : [ "Completed as a computer engineering capstone project in 2020." ],
-  "futureUpdates" : [ ],
-  "sectionTitles" : null,
-  "longDescriptionEn" : true,
-  "problemStatmentEn" : true,
-  "responsibilitiesEn" : true,
-  "skillsEn" : true,
-  "featuresEn" : true,
-  "challengesEn" : true,
-  "decisionsEn" : true,
-  "codeSnippetsEn" : true,
-  "logUpdatesEn" : true,
-  "futureUpdatesEn" : true,
-  "imageFileInfo" : {
-    "id" : "",
-    "path" : ""
-  },
-  "videoFileInfo" : {
-    "id" : "",
-    "path" : ""
-  },
-  "sysFlowDiagramFileInfo" : {
-    "id" : "",
-    "path" : ""
-  },
-  "galleryImagesInfo" : [ ],
-  "liveDemoPath" : "",
-  "imageUrl" : "",
-  "liveDemoUrl" : "",
-  "githubUrl" : "",
-  "videoURL" : "",
-  "sysFlowDiagramPath" : "",
-  "galleryImages" : [ ]
-}, {
   "id" : "a5",
   "workFor" : "Independent Development",
   "category" : "AI Projects",
   "name" : "Interview Helper",
   "role" : "Software Developer",
   "status" : "Live",
+  "projectEn" : true,
   "start" : "2026",
   "end" : "Present",
-  "shortDescription" : "A local AI interview-practice assistant with a desktop chat interface that tailors interview questions to a candidate’s own experience.",
+  "shortDescription" : "Is an AI interview-practice assistant with a desktop chat interface that tailors interview questions to a candidate’s own experience.",
   "longDescription" : "Interview Helper is an AI-assisted mock-interview application I started in November 2026. It is designed to ask questions grounded in the user’s professional background and to adapt its follow-up questions to what the user says during the session. I am developing a self-contained Python desktop interface for the conversation and using locally run language models and embeddings to support the interview workflow. Session feedback is part of the intended user experience, allowing candidates to identify what they understand well and where they need to improve.",
-  "problemStatment" : "Generic interview question lists are often disconnected from a candidate’s real work. The project explores how a conversational assistant can question someone about their specific projects and experiences instead.",
+  "problemStatment" : "Generic interview question lists are often disconnected from a candidate’s real work. The project explores how a conversational assistant can question someone about their specific projects and experiences instead. Got and Interview soon or just want to keep your skills sharp.",
   "responsibilities" : [ "Designed the experience-driven interview concept and conversational flow.", "Developed the Python desktop chat interface using Tkinter/CustomTkinter.", "Integrated local models through Ollama and explored LangChain-based workflows and embeddings.", "Worked on context handling and conversational follow-ups based on the user’s answers.", "Designed the session-feedback experience as part of the project scope." ],
-  "skills" : [ "Python", "Tkinter / CustomTkinter", "Pandas", "NumPy", "LangChain", "Ollama", "Qwen3 4B", "Llama 3.2 3B", "Qwen3 Embedding 0.6B", "Embeddings" ],
+  "skills" : [ "Python", "Tkinter", "Pandas", "NumPy", "LangChain", "Ollama", "Qwen3 4B", "Llama 3.2 3B", "Qwen3 Embedding 0.6B", "Vector RAG" ],
   "features" : [ "Desktop chat interface built for interview practice.", "Interview questions designed around a user’s own background and responses.", "Locally run language models for the interviewer workflow.", "Planned session feedback to highlight areas for improvement." ],
   "challenges" : [ ],
   "decisions" : [ "Designed the assistant to focus on user-provided experience rather than a fixed generic interview script.", "Selected a local-model workflow using Ollama.", "Used a custom Python desktop GUI rather than relying solely on a command-line interface." ],
-  "codeSnippets" : [ ],
+  "codeSnippets" : [ {
+    "id" : null,
+    "title" : "Context-Aware Interview Questions",
+    "language" : "python",
+    "code" : "category = None\ntry:\n    category = self.backend.getCategory(self.current_role)\nexcept Exception:\n    pass\nreferences = self._retrieve_reference_questions(\n    self.current_role, category, user_text or f\"Starting a {self.current_role} interview\"\n)\nhistory_text = self._history_as_text()\nif first_turn and not user_text:\n    instruction = (\n        \"The candidate selected a role without writing an introduction. \"\n        \"Greet them briefly and ask exactly one suitable opening interview question.\"\n    )\nelif first_turn:\n    instruction = (\n        \"Respond warmly, briefly acknowledge the introduction, \"\n        \"then ask exactly one interview question.\"\n    )\nelse:\n    instruction = (\n        \"Briefly react to the latest answer and ask exactly one \"\n        \"relevant next interview question.\"\n    )\nprompt = (\n    f\"You are a professional interviewer for a {self.current_role} interview.\\n\"\n    f\"Relevant category: {category}\\n\"\n    f\"Reference interview questions: {references}\\n\"\n    f\"Chat history: {history_text}\\n\"\n    f\"{instruction}\"\n)\nresult = str(self.response_chain.invoke({\"input_query\": prompt}))\nself.ui_queue.put((\"assistant\", result))\nself.ui_queue.put((\"status\", f\"Role: {self.current_role}\"))"
+  }, {
+    "id" : null,
+    "title" : "Chat Bubbles and Session History",
+    "language" : "python",
+    "code" : "def _append_message(self, role, message, bubble_color=None, store=True):\n    message = str(message)  # also converts LangChain's TextAccessor\n    row = len(self.chat_scroll.winfo_children())\n    outer = ctk.CTkFrame(self.chat_scroll, fg_color=BG)\n    outer.grid(row=row, column=0, sticky=\"ew\", padx=8, pady=4)\n    outer.grid_columnconfigure(0, weight=1)\n    is_user = role == \"user\"\n    color = bubble_color or (USER_BUBBLE if is_user else ASSISTANT_BUBBLE)\n    bubble = ctk.CTkFrame(\n        outer, width=1, height=1, fg_color=color, corner_radius=16\n    )\n    bubble.grid(row=0, column=0, sticky=\"e\" if is_user else \"w\")\n    bubble.pack_propagate(True)\n    label = tk.Label(\n        bubble, text=message, font=FONT_CHAT,\n        wraplength=self._message_wrap_width(), justify=\"left\", anchor=\"w\",\n        bg=color, fg=\"white\", borderwidth=0, highlightthickness=0,\n        padx=0, pady=0\n    )\n    label.pack(padx=13, pady=9)\n    self.message_labels.append(label)\n    if store:\n        self._ensure_session()\n        self.chat_history.append({\"role\": role, \"content\": message})\n        self.active_session[\"history\"] = list(self.chat_history)\n        if role == \"user\" and self.active_session[\"title\"] == \"New Chat\":\n            self.active_session[\"title\"] = (\n                message[:22] + (\"...\" if len(message) > 22 else \"\")\n            )\n            self.ui_queue.put((\"session_refresh\", None))\n        if role == \"assistant\" and self.current_role:\n            self.active_session[\"role\"] = self.current_role\n    self.after(50, lambda: self.chat_scroll._parent_canvas.yview_moveto(1.0))"
+  } ],
   "logUpdates" : [ "Began Interview Helper in November 2026.", "Developed a custom desktop chat GUI and worked with local language models and embeddings." ],
-  "futureUpdates" : [ ],
-  "sectionTitles" : null,
+  "futureUpdates" : [ "Create phone app for both IPhone and Android. Followed by Web app.", "Add Active Feedback feature. " ],
+  "sectionTitles" : {
+    "problemStatment" : "Why You Would Use",
+    "responsibilities" : "Responsibilities",
+    "features" : "App Features",
+    "challenges" : "Challenges",
+    "decisions" : "Technical Decisions",
+    "logUpdates" : "Update Logs",
+    "futureUpdates" : "Future Plans"
+  },
   "longDescriptionEn" : true,
   "problemStatmentEn" : true,
   "responsibilitiesEn" : true,
   "skillsEn" : true,
   "featuresEn" : true,
-  "challengesEn" : true,
+  "challengesEn" : false,
   "decisionsEn" : true,
   "codeSnippetsEn" : true,
-  "logUpdatesEn" : true,
+  "logUpdatesEn" : false,
   "futureUpdatesEn" : true,
   "imageFileInfo" : {
-    "id" : "",
-    "path" : ""
+    "id" : "fd02c21c-7869-4080-9583-1b4c8b927554",
+    "path" : "/images/fd02c21c-7869-4080-9583-1b4c8b927554-logo.png"
   },
   "videoFileInfo" : {
     "id" : "",
     "path" : ""
   },
   "sysFlowDiagramFileInfo" : {
-    "id" : "",
-    "path" : ""
+    "id" : "8ddf95a6-7775-4d6b-a3c2-6d5bed56ec73",
+    "path" : "/images/8ddf95a6-7775-4d6b-a3c2-6d5bed56ec73-arch.png"
   },
-  "galleryImagesInfo" : [ ],
+  "galleryImagesInfo" : [ {
+    "id" : "3af4a67d-0ce2-4068-a846-1a263a58d80f",
+    "path" : "/images/3af4a67d-0ce2-4068-a846-1a263a58d80f-arch.png"
+  }, {
+    "id" : "c29fae37-88c3-4934-af60-833ebcfc6003",
+    "path" : "/images/c29fae37-88c3-4934-af60-833ebcfc6003-logo.png"
+  }, {
+    "id" : "33dd39b8-1711-4162-b2b7-ae64ec16924f",
+    "path" : "/images/33dd39b8-1711-4162-b2b7-ae64ec16924f-notes.png"
+  }, {
+    "id" : "a620b702-1b11-4964-b298-e3af01ff4235",
+    "path" : "/images/a620b702-1b11-4964-b298-e3af01ff4235-screns.png"
+  } ],
   "liveDemoPath" : "",
   "imageUrl" : "",
   "liveDemoUrl" : "",
-  "githubUrl" : "",
+  "githubUrl" : "https://github.com/jrivera98/Interview_helper",
   "videoURL" : "",
   "sysFlowDiagramPath" : "",
   "galleryImages" : [ ]
@@ -309,35 +322,44 @@
   "workFor" : "Professional Development",
   "category" : "Full Stack Apps",
   "name" : "Digital Portfolio V1",
-  "role" : "Web Developer",
-  "status" : "Live",
+  "role" : "Developer",
+  "status" : "In Dev",
+  "projectEn" : true,
   "start" : "2022",
   "end" : "2022",
   "shortDescription" : "My first Digital Resume Website, built with a separate codebase back in 2022.",
-  "longDescription" : "Digital Portfolio V1 was the first professional website I built to present my background and work. It had its own codebase, visual style, and layout, all different from the portfolio that you are looking at today. I decided to revamp everything when taking on this project. I chose to start Digital Portfolio V2 independently with a completely new implementation and design.",
+  "longDescription" : "Digital Portfolio V1 was the first professional website I built to present my background and work. It had its own code, visual layout, all different from the portfolio that you are looking at today. I decided to revamp everything when updating this project. This project used Angular 19 same the framework.",
   "problemStatment" : "NA",
   "responsibilities" : [ "Designed and built the original portfolio website.", "Developed a separate implementation and visual theme from what became Digital Portfolio V2." ],
-  "skills" : [ ],
+  "skills" : [ "Angular", "TypeScript", "HTML", "CSS", "CSS", "Bootstrap", "Responsive Design", "Reusable UI Components" ],
   "features" : [ "will get" ],
   "challenges" : [ ],
   "decisions" : [ "Kept the original project separate instead of turning it into V2." ],
   "codeSnippets" : [ ],
   "logUpdates" : [ "Created as a separate portfolio project prior to V2.", "Not published." ],
   "futureUpdates" : [ ],
-  "sectionTitles" : null,
+  "sectionTitles" : {
+    "problemStatment" : "Issue this fixes",
+    "responsibilities" : "My Role",
+    "features" : "Features",
+    "challenges" : "Challenges",
+    "decisions" : "Technical Decisions",
+    "logUpdates" : "Update Logs",
+    "futureUpdates" : "Future Plans"
+  },
   "longDescriptionEn" : true,
-  "problemStatmentEn" : true,
-  "responsibilitiesEn" : true,
+  "problemStatmentEn" : false,
+  "responsibilitiesEn" : false,
   "skillsEn" : true,
-  "featuresEn" : true,
-  "challengesEn" : true,
-  "decisionsEn" : true,
-  "codeSnippetsEn" : true,
-  "logUpdatesEn" : true,
-  "futureUpdatesEn" : true,
+  "featuresEn" : false,
+  "challengesEn" : false,
+  "decisionsEn" : false,
+  "codeSnippetsEn" : false,
+  "logUpdatesEn" : false,
+  "futureUpdatesEn" : false,
   "imageFileInfo" : {
-    "id" : "",
-    "path" : "assets/images/projects/digital-portfolio.png"
+    "id" : "d337311b-abde-465b-aed7-7c61a5808036",
+    "path" : "/images/d337311b-abde-465b-aed7-7c61a5808036-home.png"
   },
   "videoFileInfo" : {
     "id" : "",
@@ -351,6 +373,89 @@
   "liveDemoPath" : "",
   "imageUrl" : "assets/images/projects/digital-portfolio.png",
   "liveDemoUrl" : "",
+  "githubUrl" : "https://github.com/jrivera98/professionalWebsite_old",
+  "videoURL" : "",
+  "sysFlowDiagramPath" : "",
+  "galleryImages" : [ ]
+}, {
+  "id" : "e1",
+  "workFor" : "University of New Haven — Engineering Capstone",
+  "category" : "Engineering Projects",
+  "name" : "Blood Leak Detection Sensor",
+  "role" : "Computer Engineering Team Member — Circuit Design & Embedded Systems",
+  "status" : "Live",
+  "projectEn" : true,
+  "start" : "2019",
+  "end" : "2020",
+  "shortDescription" : "A non-invasive, dual-wavelength optical sensor prototype designed to detect blood leakage in hemodialysis machines, developed for Strain Measurement Devices Inc.",
+  "longDescription" : "Collaborated with an eight-member multidisciplinary engineering team to research, design, prototype, and evaluate a non-invasive optical blood leak detection sensor for Strain Measurement Devices Inc. The project addressed patient safety during hemodialysis by developing a sensor capable of identifying potential blood contamination in the outgoing dialysate solution without directly contacting the fluid. The proposed solution utilized blue and infrared LED emitters, paired phototransistors, with comparative signal analysis to identify changes. My contributions focused on circuit design, PCB layout, experimental testing protocol development, circuit construction, hardware testing, and embedded programming using Arduino and C/C++. Preliminary experiments demonstrated an 83.1% reduction in blue-channel receiver voltage between the water-only baseline and the darkest simulated contamination sample, while the infrared reference channel decreased by approximately 3.1%. The team also developed a modular PCB design, protective housing. Although the COVID-19 pandemic interrupted final testing and production development, the project established preliminary proof of concept and provided documented engineering designs and recommendations for continued development.",
+  "problemStatment" : "During hemodialysis, a damaged dialyzer membrane can allow blood to leak into the outgoing dialysate solution. If undetected, this leakage can result in prolonged blood loss and significant patient safety risks. Strain Measurement Devices Inc. challenged our multidisciplinary engineering team to develop a compact, reliable, and cost-effective optical sensor that could detect small amounts of blood within dialysis tubing without directly contacting the fluid or requiring substantial modifications to existing dialysis equipment. The design needed to provide consistent measurements, distinguish potential blood contamination from normal variations in optical transmission, minimize false detections, and support eventual integration with medical device warning systems.",
+  "responsibilities" : [ "Designed electrical circuits for optical sensing using LED emitters, phototransistors, resistors, and microcontroller-based signal acquisition.", "Designed printed circuit board layouts to support the integration of optical sensing components and processing electronics.", "Developed a structured experimental testing protocol to evaluate sensor sensitivity, optical transmission, component performance, and output voltage behavior.", "Constructed and tested breadboard-based circuit prototypes to evaluate electrical configurations and optical sensing components.", "Wrote code using Arduino and C/C++ to retrieve and transmit analog sensor readings.", "Performed experimental testing involving different LED wavelengths, receiver components, resistance values, tubing conditions, and simulated blood contamination levels.", "Contributed to the analysis of preliminary experimental results to evaluate the feasibility of the comparative optical sensing approach." ],
+  "skills" : [ "Embedded Systems", "C/C++", "Arduino IDE & Uno", "Microcontroller Programming", "PCB Design & Layout", "Optical Sensor Design", "Hardware Testing & Debugging", "Data Analysis", "Oscilloscope & Multimeter Testing", "Hardware-Software Integration" ],
+  "features" : [ "Non-invasive optical sensing architecture designed to monitor dialysis outlet tubing without direct contact with the fluid.", "Dual-wavelength optical sensing design utilizing blue and infrared LED emitters.", "Blue LED detection channel operating at approximately 466 nm to measure changes in optical transmission associated with potential blood contamination.", "Infrared LED reference channel operating at approximately 860 nm to provide a comparatively stable reference measurement.", "Paired phototransistor receivers for measuring transmitted light intensity across both optical channels.", "Arduino-based analog sensor data acquisition and serial communication for experimental testing.", "Compact two-part protective housing designed to maintain optical component alignment and reduce ambient light interference.", "U-shaped tubing holder designed to accommodate quarter-inch-diameter dialysis tubing.", "Proposed microcontroller-based signal comparison for identifying potential blood leakage.", "Proposed visual warning LED, calibration control, and wired error signal for integration with dialysis machine warning systems.", "Cost-optimized production design with an estimated unit cost of $43.80." ],
+  "challenges" : [ "Identifying suitable optical wavelengths that could provide a measurable response to blood contamination while maintaining a reliable reference signal.", "Selecting receiver components with sufficient sensitivity across both blue and infrared wavelengths.", "Determining appropriate resistance values and electrical configurations to maintain useful analog phototransistor output.", "Accounting for changes in optical transmission caused by tubing material, fluid presence, and the lensing effect of water inside the tubing.", "Maintaining consistent alignment between LED emitters and phototransistor receivers to produce reliable measurements.", "Reducing the influence of ambient light, vibration, and component movement on experimental results.", "Designing a compact housing that accommodates optical components, electronics, and dialysis tubing without interfering with fluid flow.", "Balancing component performance, manufacturing feasibility, device size, and estimated production cost.", "Evaluating the feasibility of blood detection using red food coloring as a simulated contaminant rather than actual blood samples.", "Managing the interruption of laboratory testing and prototype development during the COVID-19 pandemic, which prevented complete performance validation." ],
+  "decisions" : [ "Selected an optical sensing approach over magnetic and dedicated color sensing alternatives due to its comparatively simple architecture, reduced component requirements, and suitability for the intended application.", "Selected the TLHB5800 blue LED as the primary detection emitter based on its wavelength, focused light beam, cost, and the optical absorption characteristics of blood.", "Selected the SFH 4550 infrared LED as a reference emitter because its wavelength was expected to experience comparatively lower absorption by blood.", "Selected identical phototransistor receivers for both optical channels to provide comparable receiver characteristics.", "Configured phototransistors to operate in active mode rather than switch mode to measure continuous changes in transmitted light intensity.", "Used comparative measurements from blue and infrared optical channels rather than relying exclusively on a single light intensity measurement.", "Used Arduino Uno for initial circuit prototyping, embedded programming, and real-time analog data acquisition.", "Used CoolTerm Serial Monitor to capture, timestamp, and export experimental measurements for subsequent analysis.", "Evaluated multiple receiver components, resistance configurations, and optical conditions through a structured experimental testing protocol.", "Designed a modular PCB architecture with a central processing board and four separate optical component boards to support component positioning and compact assembly.", "Designed a non-invasive plastic housing with a quarter-inch U-shaped tubing slot to secure the optical components around the dialysis outlet tube.", "Identified the PIC12F508 microcontroller as a proposed candidate for future development of a smaller, lower-cost embedded processing circuit.", "Prioritized affordable components and manufacturing methods to support the sponsor's eventual commercial product development objectives." ],
+  "codeSnippets" : [ {
+    "id" : null,
+    "title" : "Arduino — Optical Sensor Analog Data Acquisition",
+    "language" : "cpp",
+    "code" : "int analogPin = A0;\nint val = 0;\n\nvoid setup() {\n    Serial.begin(9600);\n}\n\nvoid loop() {\n    val = analogRead(analogPin);\n    Serial.println(val);\n}"
+  } ],
+  "logUpdates" : [ "August 2019 — Initiated the multidisciplinary senior engineering capstone project sponsored by Strain Measurement Devices Inc.", "Fall 2019 — Conducted preliminary research into optical sensing technologies, blood absorption characteristics, existing sensor designs, and relevant patents.", "Fall 2019 — Evaluated potential electrical components and established the comparative blue and infrared optical sensing approach.", "Spring 2020 — Developed experimental testing protocols, breadboard circuits, and Arduino-based sensor data acquisition programs.", "Spring 2020 — Conducted preliminary experiments using empty tubing, water-filled tubing, and varying levels of red food coloring to simulate potential blood contamination.", "Spring 2020 — Developed circuit schematics, modular PCB layouts, mechanical housing designs, and system engineering documentation.", "Spring 2020 — Preliminary testing recorded blue-channel receiver voltages of 4.9712 V for water and 0.8386 V for the darkest simulated contamination sample, representing an approximately 83.1% reduction.", "Spring 2020 — Infrared-channel receiver voltage remained comparatively stable, decreasing from 4.9209 V to 4.7664 V between the same test conditions, supporting the proposed reference-channel approach.", "Spring 2020 — Developed a bill of materials and estimated a production unit cost of $43.80.", "Spring 2020 — Laboratory testing and final prototype development were interrupted by the COVID-19 pandemic.", "May 18, 2020 — Submitted the final engineering capstone report documenting system requirements, electrical and mechanical designs, experimental procedures, preliminary findings, cost estimates, and recommendations.", "May 2020 — Completed the academic capstone phase, with the sponsor planning to transfer remaining development and validation activities to a subsequent engineering student team." ],
+  "futureUpdates" : [ "Complete the remaining experimental verification and repeatability testing originally interrupted by the COVID-19 pandemic.", "Validate the optical sensing approach using actual blood samples under appropriate controlled laboratory conditions.", "Establish minimum detectable blood concentration, detection thresholds, measurement accuracy, and false-positive rates.", "Evaluate sensor performance under dynamic fluid flow, vibration, component movement, and varying environmental lighting conditions.", "Further develop the embedded processing architecture and evaluate the proposed PIC12F508 microcontroller for the production design.", "Implement and validate automated signal comparison, calibration, and blood leak detection logic.", "Implement visual warning indicators and wired communication with the dialysis machine warning system.", "Manufacture and assemble the proposed custom PCB design and protective housing.", "Evaluate compatibility with different dialysis tubing diameters and equipment configurations.", "Complete production-readiness verification and applicable medical device safety and regulatory evaluations before clinical or commercial deployment." ],
+  "sectionTitles" : {
+    "problemStatment" : "Engineering Problem",
+    "responsibilities" : "My Contributions",
+    "features" : "System Design & Features",
+    "challenges" : "Engineering Challenges",
+    "decisions" : "Technical Decisions",
+    "logUpdates" : "Project Milestones & Results",
+    "futureUpdates" : "Recommendations & Future Development"
+  },
+  "longDescriptionEn" : true,
+  "problemStatmentEn" : true,
+  "responsibilitiesEn" : true,
+  "skillsEn" : true,
+  "featuresEn" : true,
+  "challengesEn" : true,
+  "decisionsEn" : true,
+  "codeSnippetsEn" : false,
+  "logUpdatesEn" : true,
+  "futureUpdatesEn" : false,
+  "imageFileInfo" : {
+    "id" : "97d4b875-10a9-46f3-8f15-b43e410d9d46",
+    "path" : "/images/97d4b875-10a9-46f3-8f15-b43e410d9d46-logo.png"
+  },
+  "videoFileInfo" : {
+    "id" : "",
+    "path" : ""
+  },
+  "sysFlowDiagramFileInfo" : {
+    "id" : "0d1ff37c-6744-4f35-8904-22227783b816",
+    "path" : "/images/0d1ff37c-6744-4f35-8904-22227783b816-sys_arch.png"
+  },
+  "galleryImagesInfo" : [ {
+    "id" : "438030fa-7f3d-4bda-a5cd-75ca981ec1e6",
+    "path" : "/images/438030fa-7f3d-4bda-a5cd-75ca981ec1e6-3d_model.png"
+  }, {
+    "id" : "7526d842-2f71-44e8-b941-3dc39987315f",
+    "path" : "/images/7526d842-2f71-44e8-b941-3dc39987315f-blood-leak-detection-c.png"
+  }, {
+    "id" : "cf413646-a271-456d-a401-b96b898f44a6",
+    "path" : "/images/cf413646-a271-456d-a401-b96b898f44a6-base-pcb-v3-1.jpg"
+  }, {
+    "id" : "c511d606-36cf-438b-9469-c7a356ccb947",
+    "path" : "/images/c511d606-36cf-438b-9469-c7a356ccb947-base-pcb-v3.jpg"
+  }, {
+    "id" : "d087bfb7-4906-4629-b9d6-becf29c9e162",
+    "path" : "/images/d087bfb7-4906-4629-b9d6-becf29c9e162-led-pcb.jpg"
+  }, {
+    "id" : "8b029acc-d85b-429f-b8e8-6c47aacbc225",
+    "path" : "/images/8b029acc-d85b-429f-b8e8-6c47aacbc225-transistor.jpg"
+  } ],
+  "liveDemoPath" : "",
+  "imageUrl" : "",
+  "liveDemoUrl" : "",
   "githubUrl" : "",
   "videoURL" : "",
   "sysFlowDiagramPath" : "",
@@ -361,7 +466,8 @@
   "category" : "Full Stack Apps",
   "name" : "SPG Protect",
   "role" : "Software Developer",
-  "status" : "Live",
+  "status" : "In Dev",
+  "projectEn" : false,
   "start" : "2026",
   "end" : "Present",
   "shortDescription" : "Currently in Development. It is a Windows desktop application for protecting creators’ images with password-based access, watermarking, and owner-managed permissions.",
@@ -442,33 +548,34 @@
   "sysFlowDiagramPath" : "",
   "galleryImages" : [ ]
 }, {
-  "id" : "a1",
-  "workFor" : "Self Learning",
-  "category" : "AI Projects",
-  "name" : "PulseOps AI",
-  "role" : "AI Developer",
-  "status" : "Live",
-  "start" : "2026",
-  "end" : "2026",
-  "shortDescription" : "An operational decision-support AI project using historical alerts, logs, staffing data, and RAG to inform forecasting and resource allocation.",
-  "longDescription" : "Developed in April 2026, PulseOps AI is an Operational Intelligence Assistant. It explores how historical operations data can support staffing and incident-response decisions. I built a retrieval and analytics workflow using alert records, log summaries, and staffing data to identify workload patterns and higher-risk time windows. The assistant combines structured analysis, vector retrieval, and locally run language models to produce grounded answers for forecasting, resource allocation, and schedule-related questions.",
-  "problemStatment" : "Operations teams often work across separate alerts, log records, and staffing schedules when deciding how to allocate resources. I wanted to explore a RAG and LLM system that could combine this evidence and make operational patterns easier to interpret.",
-  "responsibilities" : [ "Designed the operational assistant and its forecast, resource-allocation, and scheduling query flows.", "Prepared structured datasets for alerts, log summaries, staffing, and operational scenarios.", "Developed analytics pipelines to examine alert spikes, workload patterns, and higher-risk time windows.", "Implemented retrieval-augmented responses using embeddings and structured operational context.", "Built intent and parameter handling for natural-language requests.", "Tested locally run Qwen models and adjusted prompts for response quality and speed." ],
-  "skills" : [ "Python", "Pandas", "NumPy", "LangChain", "RAG", "Embeddings", "ChromaDB", "Vector Retrieval", "Structured Analytics", "Ollama", "Qwen" ],
-  "features" : [ "Natural-language operational questions.", "Alert and log-context retrieval.", "Analysis of alert trends and workload patterns.", "Forecast and staffing/resource-allocation support.", "Command-line assistant workflow." ],
-  "challenges" : [ "Structuring operational data for useful retrieval.", "Balancing local-model response quality and execution speed.", "Combining structured analytics with LLM-generated explanations." ],
-  "decisions" : [ "Used retrieval-augmented generation to ground responses in project data.", "Combined vector-based retrieval with structured operational analytics.", "Used locally run Qwen models via Ollama.", "Focused the first assistant scope on forecasting, resource allocation, and scheduling." ],
+  "id" : "e2",
+  "workFor" : "University of New Haven — Engineering Capstone",
+  "category" : "Engineering Projects",
+  "name" : "Aerosol Particle Analyzer Safety System",
+  "role" : "Computer Engineer",
+  "status" : "Archived",
+  "projectEn" : true,
+  "start" : "2019",
+  "end" : "2020",
+  "shortDescription" : "An automated safety system designed to protect a $55,000 aerosol particle mass analyzer through environmental controls, embedded valve automation, and centralized system management.",
+  "longDescription" : "Collaborated with a multidisciplinary engineering team known as the Partial MASSters to design an automated safety system for an Aerosol Particle Mass Analyzer (APM) used by Dr. Chong Qiu at the University of New Haven for environmental aerosol research funded by the National Science Foundation (NSF). The project aimed to protect a sensitive research instrument valued at approximately $55,000 from potentially damaging operating conditions, including excessive differential pressure and unsuitable temperatures. The proposed system incorporated a structural support frame, a temperature-controlled chamber, automated valve controls, and a centralized tablet interface for equipment operation and system status monitoring. My primary responsibility was designing and developing the four-way valve automation subsystem, including its electrical circuitry, custom printed circuit board layout, and embedded firmware. This subsystem supported the project's broader objective of integrating hardware and software to simplify research equipment operation while maintaining safe operating conditions.",
+  "problemStatment" : "The Aerosol Particle Mass Analyzer used in environmental aerosol research is a sensitive and expensive scientific instrument that can sustain damage when operated outside its required temperature conditions or when differential pressure exceeds 3 kPa. The client required an automated safety system that would protect the instrument, provide a suitable operating environment, coordinate connected valve operations, and simplify equipment management through a centralized control interface. The engineering challenge involved integrating mechanical structures, environmental controls, electrical circuitry, embedded firmware, and valve automation into a cohesive system while considering cost, reliability, and usability.",
+  "responsibilities" : [ "Collaborated with a multidisciplinary engineering team to develop an automated safety system for an environmental aerosol research instrument.", "Designed and developed the four-way valve automation subsystem as part of the larger equipment protection system.", "Designed the electrical circuitry required to support automated valve control.", "Developed the custom printed circuit board layout for the valve automation subsystem.", "Developed embedded firmware to support electronic valve operation and automation.", "Integrated electrical hardware and embedded software within the valve control subsystem.", "Collaborated with team members to align the valve subsystem with the broader system automation and equipment protection requirements.", "Contributed to the development of an engineering solution addressing the client's operational, safety, and equipment management requirements." ],
+  "skills" : [ "Embedded Firmware Development", "Microcontroller Programming", "PCB Design & Layout", "Hardware Automation", "Valve Control Systems", "Hardware-Software Integration", "Safety System Design", "Prototyping" ],
+  "features" : [ "Automated safety-system design intended to protect a scientific research instrument valued at approximately $55,000.", "Four-way valve automation subsystem developed to support electronic control of connected research equipment.", "Custom electrical circuitry for the valve automation subsystem.", "Custom printed circuit board layout for integrating valve control electronics.", "Embedded firmware supporting automated valve operations.", "Hardware and software integration within the valve automation subsystem.", "Proposed centralized tablet interface for controlling valves connected to the Aerosol Particle Mass Analyzer.", "Proposed one-touch system automation to simplify equipment operation.", "Proposed valve and system status monitoring through the centralized tablet interface.", "Temperature-controlled chamber designed to maintain suitable operating conditions for the research instrument.", "Structural support frame designed to accommodate the analyzer and its associated control unit.", "System design addressing the instrument's differential pressure safety constraint of 3 kPa.", "Potential applicability to other sensitive vacuum-pressure research equipment." ],
+  "challenges" : [ "Designing a safety system for a sensitive scientific instrument with a high equipment replacement cost.", "Addressing the instrument's differential pressure safety constraint of 3 kPa.", "Accommodating the temperature requirements necessary for safe analyzer operation.", "Developing an automated four-way valve control subsystem that supports the broader equipment safety objectives.", "Integrating electrical circuitry, printed circuit board design, and embedded firmware into a unified valve control subsystem.", "Coordinating the electrical subsystem with the proposed centralized tablet-based control interface.", "Balancing automated equipment control with the need for accessible system status information.", "Coordinating mechanical, electrical, and software requirements across a multidisciplinary engineering team.", "Considering material costs, development effort, and potential commercial feasibility during system design." ],
+  "decisions" : [ "Adopted an automated safety-system approach to simplify the operation and protection of the Aerosol Particle Mass Analyzer.", "Incorporated a four-way valve automation subsystem to support electronically controlled valve operations.", "Combined dedicated electrical circuitry with embedded firmware to implement the valve automation subsystem.", "Developed a custom printed circuit board layout to consolidate the valve subsystem's electrical components.", "Proposed a centralized tablet interface for controlling connected valves and displaying system status.", "Prioritized one-touch automation to simplify interaction with the research equipment.", "Incorporated a temperature-controlled chamber into the proposed system design to address the analyzer's environmental operating requirements.", "Included a structural support frame to accommodate the analyzer and its associated control unit.", "Used the instrument's temperature and differential pressure constraints as primary considerations in the safety-system design.", "Considered broader applications of the automated safety-system concept for other vacuum-pressure instruments." ],
   "codeSnippets" : [ ],
-  "logUpdates" : [ "Developed the operational-intelligence project in April 2026.", "Organized historical alert, log, and staffing data for analysis.", "Explored local Qwen variants for practical response times." ],
+  "logUpdates" : [ "2019–2020 — Participated in the University of New Haven multidisciplinary engineering project as a member of the Partial MASSters team.", "Established project requirements based on the operational and safety needs of Dr. Chong Qiu's environmental aerosol research equipment.", "Identified temperature conditions and the 3 kPa differential pressure limit as key equipment protection requirements.", "Developed the electrical circuitry, PCB layout, and embedded firmware for the four-way valve automation subsystem.", "Contributed to the proposed integrated safety-system design incorporating structural support, temperature control, valve automation, and centralized tablet-based operation.", "Developed a preliminary commercial proposal estimating $650 in material costs and $23,030 in labor costs.", "Evaluated potential commercialization as both an integrated analyzer safety system and a standalone protection system for vacuum-pressure equipment.", "2020 — Completed the academic engineering project." ],
   "futureUpdates" : [ ],
   "sectionTitles" : {
-    "problemStatment" : "Company Solutions",
-    "responsibilities" : "My Role",
-    "features" : "Support Goals",
-    "challenges" : "Challenges",
+    "problemStatment" : "Engineering Problem",
+    "responsibilities" : "My Role & Contributions",
+    "features" : "System Design & Features",
+    "challenges" : "Engineering Challenges",
     "decisions" : "Technical Decisions",
-    "logUpdates" : "Update Logs",
-    "futureUpdates" : "Future Plans"
+    "logUpdates" : "Project Milestones",
+    "futureUpdates" : "Recommendations & Future Development"
   },
   "longDescriptionEn" : true,
   "problemStatmentEn" : true,
@@ -481,32 +588,101 @@
   "logUpdatesEn" : true,
   "futureUpdatesEn" : false,
   "imageFileInfo" : {
+    "id" : "f958d77d-d953-483b-a376-15c399f49148",
+    "path" : "/images/f958d77d-d953-483b-a376-15c399f49148-logo.png"
+  },
+  "videoFileInfo" : {
     "id" : "",
     "path" : ""
   },
+  "sysFlowDiagramFileInfo" : {
+    "id" : "c198eed0-be81-4490-b79e-d0b89921fedd",
+    "path" : "/images/c198eed0-be81-4490-b79e-d0b89921fedd-sys_arch.png"
+  },
+  "galleryImagesInfo" : [ {
+    "id" : "6ae8bee5-ee12-425f-9edd-fbc86ce744ca",
+    "path" : "/images/6ae8bee5-ee12-425f-9edd-fbc86ce744ca-APM.jpg"
+  }, {
+    "id" : "7c915f0c-ca04-40ae-85e1-ee1d268cf486",
+    "path" : "/images/7c915f0c-ca04-40ae-85e1-ee1d268cf486-m1.jpg"
+  }, {
+    "id" : "14521761-e1e7-4cce-875a-1c424013d483",
+    "path" : "/images/14521761-e1e7-4cce-875a-1c424013d483-m2.jpg"
+  }, {
+    "id" : "96deeb8c-db22-4e23-83da-d968631b1d2e",
+    "path" : "/images/96deeb8c-db22-4e23-83da-d968631b1d2e-m3.jpg"
+  }, {
+    "id" : "56cc3ec1-0288-4023-9811-67caef3af2f0",
+    "path" : "/images/56cc3ec1-0288-4023-9811-67caef3af2f0-m4.jpg"
+  }, {
+    "id" : "80b43dd6-b114-4f0a-bf35-50fe1c1a23eb",
+    "path" : "/images/80b43dd6-b114-4f0a-bf35-50fe1c1a23eb-pcb.jpg"
+  } ],
+  "liveDemoPath" : "",
+  "imageUrl" : "",
+  "liveDemoUrl" : "",
+  "githubUrl" : "",
+  "videoURL" : "",
+  "sysFlowDiagramPath" : "",
+  "galleryImages" : [ ]
+}, {
+  "id" : "a3",
+  "workFor" : "Self Learning",
+  "category" : "AI Projects",
+  "name" : "AI Document Intelligence Agents",
+  "role" : "Project Planning",
+  "status" : "In Dev",
+  "projectEn" : true,
+  "start" : "2026",
+  "end" : "Present",
+  "shortDescription" : "A document-grounded AI assistant concept begun in May 2026; currently in planning, with development deferred until SPG Protect is completed.",
+  "longDescription" : "I began planning AI Document Intelligence Agents in May 2026 as a separate project exploring document-aware AI workflows. The concept is to retrieve relevant information from a selected document collection and use that context to support question answering through large language models. My work so far has been limited to early project planning: no application or retrieval pipeline has been developed. The project remains in progress conceptually but is paused while I prioritize SPG Protect.",
+  "problemStatment" : "Document-based information can be difficult to locate and synthesize manually. This project will explore whether retrieval-augmented AI can answer questions from relevant source material rather than relying only on a model’s general knowledge.",
+  "responsibilities" : [ "Began planning the document-intelligence concept and its intended use case.", "Identified retrieval-augmented question answering as a direction to explore.", "Deferred implementation while prioritizing SPG Protect." ],
+  "skills" : [ ],
+  "features" : [ "Planned: document-based question answering.", "Planned: retrieval of relevant passages for LLM responses.", "Planned: vector-based semantic search; implementation not started." ],
+  "challenges" : [ ],
+  "decisions" : [ "Kept this as a separate project from other AI assistants.", "Paused development until after SPG Protect is completed." ],
+  "codeSnippets" : [ ],
+  "logUpdates" : [ "Planning began in May 2026.", "No software implementation has begun." ],
+  "futureUpdates" : [ "Resume requirements and architecture planning after SPG Protect.", "Develop and evaluate an initial document retrieval and question-answering prototype." ],
+  "sectionTitles" : {
+    "problemStatment" : "Issue this fixes",
+    "responsibilities" : "My Role",
+    "features" : "Features",
+    "challenges" : "Challenges",
+    "decisions" : "Technical Decisions",
+    "logUpdates" : "Update Logs",
+    "futureUpdates" : "Future Plans"
+  },
+  "longDescriptionEn" : true,
+  "problemStatmentEn" : true,
+  "responsibilitiesEn" : true,
+  "skillsEn" : true,
+  "featuresEn" : true,
+  "challengesEn" : true,
+  "decisionsEn" : true,
+  "codeSnippetsEn" : true,
+  "logUpdatesEn" : true,
+  "futureUpdatesEn" : true,
+  "imageFileInfo" : {
+    "id" : "",
+    "path" : "assets/images/projects/document-ai.png"
+  },
   "videoFileInfo" : {
-    "id" : "ed85a58d-8bd1-426a-86c3-d139200c99f4",
-    "path" : "/videos/ed85a58d-8bd1-426a-86c3-d139200c99f4-demo_2_trimmed.mp4"
+    "id" : "",
+    "path" : ""
   },
   "sysFlowDiagramFileInfo" : {
     "id" : "",
     "path" : ""
   },
-  "galleryImagesInfo" : [ {
-    "id" : "a81cd502-a084-47e6-9b67-ed0da5d5344e",
-    "path" : "/images/a81cd502-a084-47e6-9b67-ed0da5d5344e-forecast-query_1.jpg"
-  }, {
-    "id" : "2a12afa8-4566-43d9-a266-11fed2421bf9",
-    "path" : "/images/2a12afa8-4566-43d9-a266-11fed2421bf9-forecast-query_3.jpg"
-  }, {
-    "id" : "74cbb080-313b-42e6-b66d-39088e61e1fd",
-    "path" : "/images/74cbb080-313b-42e6-b66d-39088e61e1fd-forecast-query_4.jpg"
-  } ],
+  "galleryImagesInfo" : [ ],
   "liveDemoPath" : "",
-  "imageUrl" : "assets/images/projects/pulseops-ai.png",
+  "imageUrl" : "assets/images/projects/document-ai.png",
   "liveDemoUrl" : "",
   "githubUrl" : "",
   "videoURL" : "",
-  "sysFlowDiagramPath" : "assets/projects/process.png",
-  "galleryImages" : [ "assets/projects/process.png" ]
+  "sysFlowDiagramPath" : "",
+  "galleryImages" : [ ]
 } ]
